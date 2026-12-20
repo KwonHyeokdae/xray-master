@@ -30,9 +30,9 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
-                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-                        malgun: ['"Malgun Gothic"', '"맑은 고딕"', '"Apple SD Gothic Neo"', 'sans-serif']
+                        sans: ['"Malgun Gothic"', '"맑은 고딕"', '"Apple SD Gothic Neo"', '"Noto Sans KR"', 'Inter', 'sans-serif'],
+                        mono: ['"Malgun Gothic"', '"맑은 고딕"', '"Apple SD Gothic Neo"', '"Noto Sans KR"', 'ui-monospace', 'monospace'],
+                        malgun: ['"Malgun Gothic"', '"맑은 고딕"', '"Apple SD Gothic Neo"', '"Noto Sans KR"', 'sans-serif']
                     }
                 }
             }
@@ -45,6 +45,10 @@
             background-attachment: fixed;
             color: #450a0a;
             -webkit-tap-highlight-color: transparent;
+        }
+        /* 맑은 고딕 최우선 적용 (한글·영문·숫자·입력창 전체) */
+        body, button, input, select, textarea {
+            font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", Inter, sans-serif;
         }
         ::-webkit-scrollbar {
             width: 6px;
@@ -179,7 +183,7 @@
 
                 <div class="md:col-span-7 flex flex-wrap sm:flex-nowrap items-center gap-3 bg-yellow-200/80 p-3 rounded-xl border border-red-600/30">
                     <div class="flex items-center gap-2">
-                        <label class="text-[11px] font-bold text-red-950 whitespace-nowrap">기준 kVp</label>
+                        <label class="text-[11px] font-bold text-black whitespace-nowrap">기준 kVp</label>
                         <input type="number" id="calcBaseKvp" value="60" oninput="updateQuickCalc()" class="w-16 px-2 py-1 bg-white border-2 border-red-600/30 rounded-lg text-sm font-mono font-bold text-red-950 text-center focus:outline-none focus:border-red-600">
                     </div>
                     <div class="flex items-center gap-2">
@@ -191,8 +195,8 @@
                     </div>
                     <div class="flex items-center gap-3 ml-auto">
                         <div class="text-right">
-                            <span class="block text-[10px] font-bold text-red-900">보정 권장 kVp</span>
-                            <span id="calcResultKvp" class="text-base font-extrabold font-mono text-red-600">60</span>
+                            <span class="block text-[10px] font-bold text-black">보정 권장 kVp</span>
+                            <span id="calcResultKvp" class="text-base font-extrabold font-mono text-black">60</span>
                         </div>
                         <div class="text-right">
                             <span class="block text-[10px] font-bold text-red-900">보정 권장 mAs</span>
@@ -288,8 +292,8 @@
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-malgun">
                         <div class="space-y-1">
-                            <label class="text-[11px] text-red-950 font-bold">kVp (관전압)</label>
-                            <input type="number" id="editKvp" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-red-600 text-center tracking-tight focus:outline-none focus:border-red-600">
+                            <label class="text-[11px] text-black font-bold">kVp (관전압)</label>
+                            <input type="number" id="editKvp" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-black text-center tracking-tight focus:outline-none focus:border-red-600">
                         </div>
                         <div class="space-y-1">
                             <label class="text-[11px] text-red-950 font-bold">mA (관전류)</label>
@@ -304,8 +308,8 @@
                             <input type="number" id="editSid" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-red-950 text-center tracking-tight focus:outline-none focus:border-red-600">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[11px] text-red-700 font-extrabold">mAs (자동계산)</label>
-                            <div id="displayMas" class="w-full px-2.5 py-2.5 bg-red-600 border-2 border-red-700 rounded-xl text-2xl sm:text-3xl font-black text-yellow-100 text-center tracking-tight">
+                            <label class="text-[11px] text-black font-extrabold">mAs (자동계산)</label>
+                            <div id="displayMas" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-black text-center tracking-tight">
                                 2.0
                             </div>
                         </div>
@@ -421,8 +425,8 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3 bg-yellow-200/70 rounded-xl border border-red-600/30 font-malgun">
                     <div>
-                        <label class="block text-[11px] font-extrabold text-red-950 mb-1">kVp</label>
-                        <input type="number" id="newKvp" value="65" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-black text-red-600 text-center">
+                        <label class="block text-[11px] font-extrabold text-black mb-1">kVp</label>
+                        <input type="number" id="newKvp" value="65" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-black text-black text-center">
                     </div>
                     <div>
                         <label class="block text-[11px] font-extrabold text-red-950 mb-1">mA</label>
@@ -1314,8 +1318,8 @@
                         <div class="mt-4 pt-3 border-t border-red-600/20 space-y-2 text-center font-malgun">
                             <div class="grid grid-cols-4 gap-1.5">
                                 <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
-                                    <span class="block text-[10px] font-extrabold text-red-900 uppercase leading-none mb-0.5">kVp</span>
-                                    <span class="text-lg sm:text-xl font-black text-red-600 leading-tight">${p.kVp}</span>
+                                    <span class="block text-[10px] font-extrabold text-black uppercase leading-none mb-0.5">kVp</span>
+                                    <span class="text-lg sm:text-xl font-black text-black leading-tight">${p.kVp}</span>
                                 </div>
                                 <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
                                     <span class="block text-[10px] font-extrabold text-red-900 leading-none mb-0.5">mA</span>
@@ -1331,9 +1335,9 @@
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-1.5">
-                                <div class="bg-yellow-100/90 rounded-lg py-1 px-2 border border-red-600/20 flex items-center justify-center gap-1.5">
-                                    <span class="text-[10px] font-bold text-red-900">mAs</span>
-                                    <span class="text-sm font-black text-red-950">${mas}</span>
+                                <div class="bg-white rounded-lg py-1 px-2 border border-red-600/20 flex items-center justify-center gap-1.5">
+                                    <span class="text-[10px] font-bold text-black">mAs</span>
+                                    <span class="text-sm font-black text-black">${mas}</span>
                                 </div>
                                 <div class="bg-yellow-100/90 rounded-lg py-1 px-2 border border-red-600/20 flex items-center justify-center gap-1.5">
                                     <span class="text-[10px] font-bold text-red-900">Focal</span>
