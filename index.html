@@ -77,6 +77,9 @@
             box-shadow: 0 10px 24px -6px rgba(185, 28, 28, 0.28);
             transform: translateY(-2px);
         }
+        .protocol-row {
+            -webkit-tap-highlight-color: transparent;
+        }
     </style>
 
     <!-- PWA / 홈 화면 아이콘 (theme-color는 위 v9의 #facc15 유지) -->
@@ -146,7 +149,7 @@
             </div>
 
             <div class="flex items-center justify-between sm:justify-end gap-3 text-xs">
-                <span id="protocolCount" class="font-bold text-red-950 bg-yellow-100/90 px-3 py-1.5 rounded-lg border border-red-600/25">총 0개 프로토콜</span>
+                <span id="protocolCount" class="font-bold text-red-950 bg-yellow-100/90 px-3 py-1.5 rounded-lg border border-red-600/25">총 0개 프로토콜 (0개 부위)</span>
                 <button onclick="toggleQuickCalc()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-yellow-100 font-bold shadow-sm transition">
                     <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
                     체형 보정 계산기
@@ -211,8 +214,8 @@
             </p>
         </section>
 
-        <!-- 촬영 부위 카드 그리드 -->
-        <section id="protocolGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 촬영 부위 카드 그리드 (부위별 큰 카드 묶음) -->
+        <section id="protocolGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
             <!-- JS로 렌더링 -->
         </section>
 
@@ -1259,6 +1262,126 @@
             renderGrid();
         }
 
+        // 촬영법(Projection)을 AP / OBL / LAT / 특수 촬영으로 정리
+        function parseProjectionLabel(projection) {
+            const raw = String(projection || '').trim();
+            const lower = raw.toLowerCase();
+            const parenMatch = raw.match(/\(([^)]*)\)/);
+            const parenDetail = parenMatch ? parenMatch[1].trim() : '';
+            const head = raw.replace(/\([^)]*\)/g, '').trim();
+
+            let key = 'SPECIAL';
+            let label = '';
+
+            if (/^(ap|pa)\b/i.test(lower)) {
+                key = 'AP';
+                label = lower.startsWith('pa') ? 'PA' : 'AP';
+            } else if (/^oblique\b/i.test(lower)) {
+                key = 'OBL';
+                label = 'OBL';
+            } else if (/^lateral\b/i.test(lower)) {
+                key = 'LAT';
+                label = 'LAT';
+            } else if (/^axial\b/i.test(lower)) {
+                label = 'Axial';
+            } else if (/townes?/i.test(raw)) {
+                label = "Towne's";
+            } else if (/waters?/i.test(raw)) {
+                label = "Waters'";
+            } else if (/^skyline/i.test(lower)) {
+                label = 'Skyline';
+            } else if (/^rao\b/i.test(lower)) {
+                label = 'RAO';
+            } else if (/^lao\b/i.test(lower)) {
+                label = 'LAO';
+            } else {
+                label = head.replace(/\s*view$/i, '').trim() || raw;
+            }
+
+            let detail = parenDetail;
+            if (!detail) {
+                detail = head.replace(/^(AP|PA|Oblique|Lateral|Axial|RAO|LAO)\b/i, '').replace(/^[\s\/·,\-]+/, '').trim();
+            }
+            if (detail && detail.toLowerCase() === label.toLowerCase()) detail = '';
+
+            return { key, label, detail, full: raw };
+        }
+
+        // 같은 카테고리 + 같은 부위명끼리 순서대로 묶기
+        function groupProtocols(list) {
+            const groups = [];
+            const index = new Map();
+            list.forEach(p => {
+                const category = p.category || '';
+                const part = String(p.part || '').trim();
+                const gKey = category + '||' + part.toLowerCase();
+                if (!index.has(gKey)) {
+                    const group = { key: gKey, category, part, items: [] };
+                    index.set(gKey, group);
+                    groups.push(group);
+                }
+                index.get(gKey).items.push(p);
+            });
+            return groups;
+        }
+
+        // 한 부위 안에서 AP → OBL → LAT 순서로 앞줄, 나머지(4번째 이상·Axial·Skyline·Towne's·Waters'·RAO 등)는 아랫줄
+        function splitPartProjections(items) {
+            const slots = { AP: null, OBL: null, LAT: null };
+            const specials = [];
+            items.forEach(p => {
+                const meta = parseProjectionLabel(p.projection);
+                if (meta.key !== 'SPECIAL' && !slots[meta.key]) {
+                    slots[meta.key] = { p, meta };
+                } else {
+                    specials.push({ p, meta });
+                }
+            });
+            const main = ['AP', 'OBL', 'LAT'].filter(k => slots[k]).map(k => slots[k]);
+            return { main, specials };
+        }
+
+        function escapeAttr(v) {
+            return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderProtocolRow(p, meta) {
+            const isGridUsed = p.grid === 'Used';
+            const gridLabel = isGridUsed ? 'Grid' : 'Non';
+            const gridBadgeClass = isGridUsed
+                ? 'bg-red-600 text-yellow-100 border-red-700'
+                : 'bg-yellow-300 text-red-950 border-red-600/40';
+            const modifiedDot = p.isModified
+                ? '<span class="inline-block w-2 h-2 rounded-full bg-red-600 shrink-0" title="사용자 수정됨"></span>'
+                : '';
+            const numCell = value => `
+                <div class="bg-white/95 rounded-lg py-1.5 px-0.5 border border-red-600/20 shadow-sm text-center">
+                    <span class="block text-lg sm:text-xl xl:text-2xl font-extrabold text-black tabular-nums leading-tight">${value}</span>
+                </div>`;
+
+            return `
+                <button
+                    type="button"
+                    onclick="openDetailModal('${p.id}')"
+                    title="${escapeAttr(meta.full)} 조건 보기·수정"
+                    class="protocol-row group/row w-full text-left grid grid-cols-[minmax(80px,1.35fr)_repeat(4,minmax(0,1fr))] gap-1 sm:gap-1.5 items-center px-1 py-2 rounded-xl hover:bg-yellow-200/85 active:bg-yellow-300/80 transition cursor-pointer"
+                >
+                    <div class="min-w-0 pl-1">
+                        <div class="flex items-center gap-1">
+                            <span class="text-base sm:text-lg md:text-xl font-extrabold text-red-800 leading-tight">${meta.label}</span>
+                            ${modifiedDot}
+                        </div>
+                        ${meta.detail ? `<div class="text-[11px] sm:text-xs font-bold text-red-900/75 leading-tight break-words">${meta.detail}</div>` : ''}
+                        <span class="inline-block mt-1 px-1.5 py-px text-[9px] sm:text-[10px] font-extrabold rounded border ${gridBadgeClass} leading-tight">${gridLabel}</span>
+                    </div>
+                    ${numCell(p.kVp)}
+                    ${numCell(p.mA)}
+                    ${numCell(p.ms)}
+                    ${numCell(p.sid)}
+                </button>
+            `;
+        }
+
         function renderGrid() {
             const grid = document.getElementById('protocolGrid');
             const emptyState = document.getElementById('emptyState');
@@ -1274,7 +1397,9 @@
                 return matchCat && matchQuery;
             });
 
-            document.getElementById('protocolCount').textContent = `총 ${filtered.length}개 프로토콜`;
+            const groups = groupProtocols(filtered);
+
+            document.getElementById('protocolCount').textContent = `총 ${filtered.length}개 프로토콜 (${groups.length}개 부위)`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -1286,64 +1411,44 @@
             emptyState.classList.add('hidden');
             emptyState.classList.remove('flex');
 
-            grid.innerHTML = filtered.map(p => {
-                const mas = calculateMas(p.mA, p.ms);
-                const isGridUsed = p.grid === 'Used';
-                const gridLabel = isGridUsed ? 'Grid' : 'Non Grid';
-                const gridBadgeClass = isGridUsed
-                    ? 'bg-red-600 text-yellow-100 border-red-700'
-                    : 'bg-yellow-300 text-red-950 border-red-600/40';
+            grid.innerHTML = groups.map(group => {
+                const { main, specials } = splitPartProjections(group.items);
+                const anyModified = group.items.some(p => p.isModified);
+
+                const columnHeader = `
+                    <div class="grid grid-cols-[minmax(80px,1.35fr)_repeat(4,minmax(0,1fr))] gap-1 sm:gap-1.5 px-1 pb-1.5 border-b-2 border-red-600/40 font-malgun">
+                        <div class="pl-1 text-[11px] sm:text-xs font-extrabold text-red-950 tracking-wide">Projection</div>
+                        <div class="text-center text-[11px] sm:text-xs font-extrabold text-black">kVp</div>
+                        <div class="text-center text-[11px] sm:text-xs font-extrabold text-black">mA</div>
+                        <div class="text-center text-[11px] sm:text-xs font-extrabold text-black">ms</div>
+                        <div class="text-center text-[11px] sm:text-xs font-extrabold text-black">SID</div>
+                    </div>
+                `;
+
+                const specialsBlock = specials.length > 0 ? `
+                    <div class="flex items-center gap-2 px-1 pt-2 pb-0.5">
+                        <span class="text-[11px] sm:text-xs font-extrabold text-red-700 whitespace-nowrap">특수 · 추가 촬영</span>
+                        <span class="flex-1 h-px bg-red-600/30"></span>
+                    </div>
+                    ${specials.map(({ p, meta }) => renderProtocolRow(p, meta)).join('')}
+                ` : '';
 
                 return `
-                    <article
-                        onclick="openDetailModal('${p.id}')"
-                        class="group cursor-pointer glass-panel card-hover rounded-2xl p-4 transition-all duration-200 flex flex-col justify-between"
-                    >
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2.5">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-yellow-300/90 text-red-950 border border-red-600/20">${p.category}</span>
-                                    ${p.isModified ? '<span class="w-2 h-2 rounded-full bg-red-600" title="사용자 수정됨"></span>' : ''}
-                                </div>
-                                <span class="px-2 py-0.5 text-[10px] font-extrabold rounded-md border ${gridBadgeClass}">${gridLabel}</span>
+                    <article class="glass-panel card-hover rounded-2xl p-4 sm:p-5 transition-all duration-200 border-2 border-red-600/20 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="px-2.5 py-1 text-[11px] sm:text-xs font-extrabold rounded-lg bg-red-600 text-yellow-100 border border-red-700 shadow-sm whitespace-nowrap shrink-0">${group.category}</span>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold text-red-950 leading-tight truncate">${group.part}</h3>
+                                ${anyModified ? '<span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0" title="사용자 수정됨"></span>' : ''}
                             </div>
-
-                            <h3 class="text-lg font-extrabold text-red-950 group-hover:text-red-600 transition flex items-center justify-between">
-                                <span>${p.part} <span class="text-red-800/80 font-bold text-sm">/ ${p.projection}</span></span>
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-red-600/60 group-hover:text-red-600 group-hover:translate-x-0.5 transition"></i>
-                            </h3>
-                            <p class="text-xs font-medium text-red-900/75 mt-1 line-clamp-1">${p.cr}</p>
+                            <span class="text-[11px] sm:text-xs font-bold text-red-900/70 whitespace-nowrap shrink-0">촬영법 ${group.items.length}개</span>
                         </div>
 
-                        <div class="mt-4 pt-3 border-t border-red-600/20 space-y-2 text-center font-malgun">
-                            <div class="grid grid-cols-4 gap-1.5">
-                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
-                                    <span class="block text-[10px] font-extrabold text-black uppercase leading-none mb-0.5">kVp</span>
-                                    <span class="text-lg sm:text-xl font-black text-black leading-tight">${p.kVp}</span>
-                                </div>
-                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
-                                    <span class="block text-[10px] font-extrabold text-red-900 leading-none mb-0.5">mA</span>
-                                    <span class="text-lg sm:text-xl font-black text-red-950 leading-tight">${p.mA}</span>
-                                </div>
-                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
-                                    <span class="block text-[10px] font-extrabold text-red-900 leading-none mb-0.5">ms</span>
-                                    <span class="text-lg sm:text-xl font-black text-red-950 leading-tight">${p.ms}</span>
-                                </div>
-                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
-                                    <span class="block text-[10px] font-extrabold text-red-900 uppercase leading-none mb-0.5">SID</span>
-                                    <span class="text-base sm:text-lg font-extrabold text-red-950 leading-tight">${p.sid}</span>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-1.5">
-                                <div class="bg-white rounded-lg py-1 px-2 border border-red-600/20 flex items-center justify-center gap-1.5">
-                                    <span class="text-[10px] font-bold text-black">mAs</span>
-                                    <span class="text-sm font-black text-black">${mas}</span>
-                                </div>
-                                <div class="bg-yellow-100/90 rounded-lg py-1 px-2 border border-red-600/20 flex items-center justify-center gap-1.5">
-                                    <span class="text-[10px] font-bold text-red-900">Focal</span>
-                                    <span class="text-sm font-extrabold text-red-950">${p.focal === 'Small' ? 'S' : 'L'}</span>
-                                </div>
-                            </div>
+                        ${columnHeader}
+
+                        <div class="mt-1 space-y-0.5">
+                            ${main.map(({ p, meta }) => renderProtocolRow(p, meta)).join('')}
+                            ${specialsBlock}
                         </div>
                     </article>
                 `;
