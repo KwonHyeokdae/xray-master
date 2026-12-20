@@ -3,8 +3,8 @@
   "short_name": "X-RAY MASTER",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#0b1120",
+  "background_color": "#facc15",
+  "theme_color": "#facc15",
   "icons": [
     {
       "src": "icon-192.png",
