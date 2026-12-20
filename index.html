@@ -31,7 +31,8 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
-                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                        malgun: ['"Malgun Gothic"', '"맑은 고딕"', '"Apple SD Gothic Neo"', 'sans-serif']
                     }
                 }
             }
@@ -73,8 +74,8 @@
             transform: translateY(-2px);
         }
     </style>
-    <!-- PWA / 홈 화면 아이콘 -->
-    <meta name="theme-color" content="#0b1120">
+
+    <!-- PWA / 홈 화면 아이콘 (theme-color는 위 v9의 #facc15 유지) -->
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
     <link rel="manifest" href="manifest.json">
@@ -94,7 +95,7 @@
                         <div>
                             <div class="flex items-center gap-2">
                                 <h1 class="text-xl font-extrabold tracking-tight text-red-950">X-RAY <span class="text-red-600">MASTER</span></h1>
-                                <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-yellow-200 rounded-full shadow-sm">V7 PRO</span>
+                                <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-red-600 text-yellow-200 rounded-full shadow-sm">V9 PRO</span>
                             </div>
                             <p class="text-xs font-medium text-red-900/80">방사선사 실무용 촬영 가이드 및 조건 관리</p>
                         </div>
@@ -225,19 +226,28 @@
     </main>
 
     <!-- 푸터 -->
-    <footer class="border-t-2 border-red-700/40 bg-yellow-300/80 py-4 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer class="border-t-2 border-red-700/40 bg-yellow-300/80 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3 text-xs font-medium text-red-950/85">
             <!-- 참고·면책 안내 -->
-            <div class="mb-3 flex items-start gap-2 rounded-xl border border-red-700/25 bg-yellow-50/85 px-3.5 py-2.5 text-[11px] sm:text-xs leading-relaxed text-red-950/80">
+            <div class="flex items-start gap-2 rounded-xl border border-red-700/25 bg-yellow-50/85 px-3.5 py-2.5 text-[11px] sm:text-xs leading-relaxed text-red-950/80 font-malgun">
                 <i data-lucide="info" class="w-4 h-4 text-red-700 shrink-0 mt-0.5"></i>
                 <p>
                     <strong class="font-extrabold text-red-950">참고용 안내</strong> · 본 앱은 참고용 실무 가이드이며, 실제 촬영 조건은 각 병원 장비 특성과 담당자의 판단에 따릅니다.
                     각 프로토콜의 촬영 조건을 수정·저장하여 사용하실 수 있으니, 근무하시는 병원 장비에 맞게 조정해 활용하세요.
                 </p>
             </div>
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-red-950/80">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <p>© 2026 <strong class="text-red-950">X-RAY MASTER</strong>. 방사선사 실무용 가이드 (ALARA 원칙 준수).</p>
                 <p>본 앱의 촬영 조건은 참고용 표준값이며, 각 병원 장비(DR/CR) 및 환자 상태에 따라 조절하여 사용하십시오.</p>
+            </div>
+            <div class="pt-3 border-t border-red-700/25 font-malgun leading-relaxed">
+                <p class="font-bold text-red-950">♣︎ 참조사항: 본 촬영 가이드의 기준이 된 병원 X-ray 장비 기본정보는 다음과 같습니다.</p>
+                <ul class="mt-1 space-y-0.5 text-red-950/90">
+                    <li>• 장비 모델명: DK메디칼시스템 AccuRay D5 (DR 시스템)</li>
+                    <li>• 디텍터(Detector): 삼성 S4335-WV</li>
+                    <li>• 영상 프로그램(PACS): ViewRex3</li>
+                    <li>• 운영체제: Windows 11 Pro</li>
+                </ul>
             </div>
         </div>
     </footer>
@@ -276,22 +286,26 @@
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-malgun">
                         <div class="space-y-1">
                             <label class="text-[11px] text-red-950 font-bold">kVp (관전압)</label>
-                            <input type="number" id="editKvp" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-mono font-black text-red-600 text-center tracking-tight focus:outline-none focus:border-red-600">
+                            <input type="number" id="editKvp" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-red-600 text-center tracking-tight focus:outline-none focus:border-red-600">
                         </div>
                         <div class="space-y-1">
                             <label class="text-[11px] text-red-950 font-bold">mA (관전류)</label>
-                            <input type="number" id="editMa" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-mono font-black text-red-950 text-center tracking-tight focus:outline-none focus:border-red-600">
+                            <input type="number" id="editMa" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-red-950 text-center tracking-tight focus:outline-none focus:border-red-600">
                         </div>
                         <div class="space-y-1">
                             <label class="text-[11px] text-red-950 font-bold">ms (시간)</label>
-                            <input type="number" id="editMs" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-mono font-black text-red-950 text-center tracking-tight focus:outline-none focus:border-red-600">
+                            <input type="number" id="editMs" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-red-950 text-center tracking-tight focus:outline-none focus:border-red-600">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[11px] text-red-950 font-bold">SID (cm)</label>
+                            <input type="number" id="editSid" class="w-full px-2.5 py-2.5 bg-white border-2 border-red-600/40 rounded-xl text-2xl sm:text-3xl font-black text-red-950 text-center tracking-tight focus:outline-none focus:border-red-600">
                         </div>
                         <div class="space-y-1">
                             <label class="text-[11px] text-red-700 font-extrabold">mAs (자동계산)</label>
-                            <div id="displayMas" class="w-full px-2.5 py-2.5 bg-red-600 border-2 border-red-700 rounded-xl text-2xl sm:text-3xl font-mono font-black text-yellow-100 text-center tracking-tight">
+                            <div id="displayMas" class="w-full px-2.5 py-2.5 bg-red-600 border-2 border-red-700 rounded-xl text-2xl sm:text-3xl font-black text-yellow-100 text-center tracking-tight">
                                 2.0
                             </div>
                         </div>
@@ -301,10 +315,6 @@
                                 <option value="Non-Grid">Non Grid</option>
                                 <option value="Used">Grid</option>
                             </select>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[11px] text-red-950 font-bold">SID (cm)</label>
-                            <input type="number" id="editSid" class="w-full px-3 py-2 bg-white border-2 border-red-600/30 rounded-xl text-base font-mono font-bold text-red-950 focus:outline-none focus:border-red-600">
                         </div>
                     </div>
 
@@ -409,29 +419,29 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3 bg-yellow-200/70 rounded-xl border border-red-600/30">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3 bg-yellow-200/70 rounded-xl border border-red-600/30 font-malgun">
                     <div>
                         <label class="block text-[11px] font-extrabold text-red-950 mb-1">kVp</label>
-                        <input type="number" id="newKvp" value="65" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-mono font-black text-red-600 text-center">
+                        <input type="number" id="newKvp" value="65" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-black text-red-600 text-center">
                     </div>
                     <div>
                         <label class="block text-[11px] font-extrabold text-red-950 mb-1">mA</label>
-                        <input type="number" id="newMa" value="100" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-mono font-black text-red-950 text-center">
+                        <input type="number" id="newMa" value="100" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-black text-red-950 text-center">
                     </div>
                     <div>
                         <label class="block text-[11px] font-extrabold text-red-950 mb-1">ms</label>
-                        <input type="number" id="newMs" value="50" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-mono font-black text-red-950 text-center">
+                        <input type="number" id="newMs" value="50" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-black text-red-950 text-center">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-red-950 mb-1">SID (cm)</label>
+                        <input type="number" id="newSid" value="100" required class="w-full px-2 py-1.5 bg-white border-2 border-red-600/30 rounded-lg text-xl font-black text-red-950 text-center">
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold text-red-950 mb-1">Grid</label>
-                        <select id="newGrid" class="w-full px-2 py-1.5 bg-white border border-red-600/30 rounded-lg text-xs font-bold text-red-950">
+                        <select id="newGrid" class="w-full px-2 py-2 bg-white border border-red-600/30 rounded-lg text-xs font-bold text-red-950">
                             <option value="Non-Grid">Non Grid</option>
                             <option value="Used">Grid</option>
                         </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-red-950 mb-1">SID (cm)</label>
-                        <input type="number" id="newSid" value="100" required class="w-full px-2.5 py-1.5 bg-white border border-red-600/30 rounded-lg text-sm font-mono font-bold text-red-950">
                     </div>
                 </div>
 
@@ -1163,7 +1173,7 @@
             }
         ];
 
-        const STORAGE_KEY = 'xray_master_protocols_v7';
+        const STORAGE_KEY = 'xray_master_protocols_v9';
         const CATEGORIES = ['전체', '두부', '척추/흉부/복부', '상지', '하지'];
 
         let protocols = [];
@@ -1301,22 +1311,34 @@
                             <p class="text-xs font-medium text-red-900/75 mt-1 line-clamp-1">${p.cr}</p>
                         </div>
 
-                        <div class="mt-4 pt-3 border-t border-red-600/20 grid grid-cols-4 gap-2 text-center">
-                            <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
-                                <span class="block text-[10px] font-extrabold text-red-900 uppercase leading-none mb-0.5">kVp</span>
-                                <span class="text-lg sm:text-xl font-mono font-black text-red-600 leading-tight">${p.kVp}</span>
+                        <div class="mt-4 pt-3 border-t border-red-600/20 space-y-2 text-center font-malgun">
+                            <div class="grid grid-cols-4 gap-1.5">
+                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
+                                    <span class="block text-[10px] font-extrabold text-red-900 uppercase leading-none mb-0.5">kVp</span>
+                                    <span class="text-lg sm:text-xl font-black text-red-600 leading-tight">${p.kVp}</span>
+                                </div>
+                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
+                                    <span class="block text-[10px] font-extrabold text-red-900 leading-none mb-0.5">mA</span>
+                                    <span class="text-lg sm:text-xl font-black text-red-950 leading-tight">${p.mA}</span>
+                                </div>
+                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
+                                    <span class="block text-[10px] font-extrabold text-red-900 leading-none mb-0.5">ms</span>
+                                    <span class="text-lg sm:text-xl font-black text-red-950 leading-tight">${p.ms}</span>
+                                </div>
+                                <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
+                                    <span class="block text-[10px] font-extrabold text-red-900 uppercase leading-none mb-0.5">SID</span>
+                                    <span class="text-base sm:text-lg font-extrabold text-red-950 leading-tight">${p.sid}</span>
+                                </div>
                             </div>
-                            <div class="bg-yellow-200/90 rounded-lg py-1.5 px-1 border border-red-600/25 flex flex-col justify-center">
-                                <span class="block text-[10px] font-extrabold text-red-900 uppercase leading-none mb-0.5">mAs</span>
-                                <span class="text-lg sm:text-xl font-mono font-black text-red-950 leading-tight">${mas}</span>
-                            </div>
-                            <div class="bg-yellow-200/85 rounded-lg py-1.5 px-1 border border-red-600/20">
-                                <span class="block text-[9px] font-bold text-red-900 uppercase">SID</span>
-                                <span class="text-xs font-mono font-bold text-red-950">${p.sid}</span>
-                            </div>
-                            <div class="bg-yellow-200/85 rounded-lg py-1.5 px-1 border border-red-600/20">
-                                <span class="block text-[9px] font-bold text-red-900 uppercase">Focal</span>
-                                <span class="text-xs font-bold text-red-950">${p.focal === 'Small' ? 'S' : 'L'}</span>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <div class="bg-yellow-100/90 rounded-lg py-1 px-2 border border-red-600/20 flex items-center justify-center gap-1.5">
+                                    <span class="text-[10px] font-bold text-red-900">mAs</span>
+                                    <span class="text-sm font-black text-red-950">${mas}</span>
+                                </div>
+                                <div class="bg-yellow-100/90 rounded-lg py-1 px-2 border border-red-600/20 flex items-center justify-center gap-1.5">
+                                    <span class="text-[10px] font-bold text-red-900">Focal</span>
+                                    <span class="text-sm font-extrabold text-red-950">${p.focal === 'Small' ? 'S' : 'L'}</span>
+                                </div>
                             </div>
                         </div>
                     </article>
