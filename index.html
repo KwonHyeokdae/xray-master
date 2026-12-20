@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-RAY MASTER - 방사선사 실무용 촬영 가이드</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & Noto Sans KR Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070b14',
+                            900: '#0b1120',
+                            800: '#131d33',
+                            700: '#1e293b',
+                            600: '#334155'
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070b14;
+            color: #e2e8f0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom Scrollbar for Dark Console Aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .glass-panel {
+            background: rgba(19, 29, 51, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- 상단 헤더 (Header) -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- 로고 & 타이틀 -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                            <i data-lucide="radiation" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h1 class="text-xl font-bold tracking-tight text-white">X-RAY <span class="text-cyan-400">MASTER</span></h1>
+                                <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 rounded-full">PRO</span>
+                            </div>
+                            <p class="text-xs text-slate-400">방사선사 실무용 촬영 가이드 및 조건 관리</p>
+                        </div>
+                    </div>
+                    <!-- 모바일용 추가 버튼 -->
+                    <button onclick="openAddModal()" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium transition shadow-md">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        추가
+                    </button>
+                </div>
+
+                <!-- 검색창 & 액션 버튼 -->
+                <div class="flex items-center gap-2.5 flex-1 md:max-w-xl justify-end">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            oninput="handleSearch()"
+                            placeholder="촬영 부위, Projection, 키워드 검색 (예: Wrist, PA, Knee)..."
+                            class="w-full pl-9 pr-8 py-2 bg-navy-950/80 border border-slate-700/80 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 transition"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-0.5">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                    <button onclick="openAddModal()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-medium transition shadow-lg shadow-cyan-900/30 shrink-0">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        새 프로토콜
+                    </button>
+                    <button onclick="confirmResetAll()" title="전체 기본값 초기화" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-amber-400 transition shrink-0">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+        <!-- 카테고리 필터 & 통계 바 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- 카테고리 탭 -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar" id="categoryTabs">
+                <!-- JS로 렌더링 -->
+            </div>
+
+            <!-- 결과 카운트 및 체형 보정 토글 -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-400">
+                <span id="protocolCount" class="font-medium text-slate-300">총 0개 프로토콜</span>
+                <button onclick="toggleQuickCalc()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-slate-700 text-cyan-400 transition">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                    체형 보정 계산기
+                </button>
+            </div>
+        </div>
+
+        <!-- 체형/연령 보정 퀵 계산기 (접이식 패널) -->
+        <section id="quickCalcPanel" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-500/30 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-4 h-4 text-cyan-400"></i>
+                    <h2 class="text-sm font-semibold text-white">체형 / 연령 보정 퀵 계산기</h2>
+                </div>
+                <button onclick="toggleQuickCalc()" class="text-slate-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <!-- 체형 선택 버튼 -->
+                <div class="md:col-span-5 grid grid-cols-2 sm:grid-cols-4 gap-2" id="bodyTypeButtons">
+                    <button onclick="selectBodyType('pediatric')" data-type="pediatric" class="body-type-btn px-3 py-2 rounded-xl border text-xs font-medium transition border-slate-700 bg-navy-950/60 text-slate-300 hover:border-cyan-500/50">
+                        소아 (Pediatric)
+                    </button>
+                    <button onclick="selectBodyType('thin')" data-type="thin" class="body-type-btn px-3 py-2 rounded-xl border text-xs font-medium transition border-slate-700 bg-navy-950/60 text-slate-300 hover:border-cyan-500/50">
+                        마른 체형
+                    </button>
+                    <button onclick="selectBodyType('normal')" data-type="normal" class="body-type-btn px-3 py-2 rounded-xl border text-xs font-medium transition border-cyan-500 bg-cyan-500/20 text-cyan-300">
+                        보통 (기준)
+                    </button>
+                    <button onclick="selectBodyType('obese')" data-type="obese" class="body-type-btn px-3 py-2 rounded-xl border text-xs font-medium transition border-slate-700 bg-navy-950/60 text-slate-300 hover:border-cyan-500/50">
+                        비만 / 두꺼움
+                    </button>
+                </div>
+
+                <!-- 기준 값 입력 및 보정 결과 -->
+                <div class="md:col-span-7 flex flex-wrap sm:flex-nowrap items-center gap-3 bg-navy-950/60 p-3 rounded-xl border border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <label class="text-[11px] text-slate-400 whitespace-nowrap">기준 kVp</label>
+                        <input type="number" id="calcBaseKvp" value="60" oninput="updateQuickCalc()" class="w-16 px-2 py-1 bg-navy-900 border border-slate-700 rounded-lg text-sm font-mono text-white text-center focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-[11px] text-slate-400 whitespace-nowrap">기준 mAs</label>
+                        <input type="number" step="0.1" id="calcBaseMas" value="4.0" oninput="updateQuickCalc()" class="w-16 px-2 py-1 bg-navy-900 border border-slate-700 rounded-lg text-sm font-mono text-white text-center focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div class="hidden sm:block text-slate-600">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex items-center gap-3 ml-auto">
+                        <div class="text-right">
+                            <span class="block text-[10px] text-slate-400">보정 권장 kVp</span>
+                            <span id="calcResultKvp" class="text-base font-bold font-mono text-cyan-400">60</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[10px] text-slate-400">보정 권장 mAs</span>
+                            <span id="calcResultMas" class="text-base font-bold font-mono text-blue-400">4.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p id="calcNote" class="mt-2.5 text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-cyan-500 shrink-0"></i>
+                성인 표준 체형 기준값입니다. (임상 환경 및 장비 특성에 맞게 조절하세요.)
+            </p>
+        </section>
+
+        <!-- 촬영 부위 카드 그리드 -->
+        <section id="protocolGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- JS로 렌더링 -->
+        </section>
+
+        <!-- 검색 결과 없음 상태 -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center glass-panel rounded-2xl">
+            <div class="w-14 h-14 rounded-2xl bg-slate-800/80 flex items-center justify-center mb-3 text-slate-500">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-base font-semibold text-slate-200">검색 결과가 없습니다</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-4">다른 키워드로 검색하거나 카테고리를 '전체'로 변경해 보세요.</p>
+            <button onclick="clearSearch(); selectCategory('전체');" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-cyan-400 border border-slate-700 transition">
+                필터 초기화
+            </button>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="border-t border-slate-800/80 bg-navy-950/80 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 참고·면책 안내 -->
+            <div class="mb-3 flex items-start gap-2 rounded-xl border border-slate-700/60 bg-slate-800/40 px-3.5 py-2.5 text-[11px] sm:text-xs leading-relaxed text-slate-400">
+                <i data-lucide="info" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>
+                <p>
+                    <strong class="font-semibold text-slate-300">참고용 안내</strong> · 본 앱은 참고용 실무 가이드이며, 실제 촬영 조건은 각 병원 장비 특성과 담당자의 판단에 따릅니다.
+                    각 프로토콜의 촬영 조건을 수정·저장하여 사용하실 수 있으니, 근무하시는 병원 장비에 맞게 조정해 활용하세요.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <p>© 2026 <strong class="text-slate-400">X-RAY MASTER</strong>. 방사선사 실무용 가이드 (ALARA 원칙 준수).</p>
+                <p>본 앱의 촬영 조건은 참고용 표준값이며, 각 병원 장비(DR/CR) 및 환자 상태에 따라 조절하여 사용하십시오.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 상세 가이드 & 조건 편집 모달 -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl max-h-[92vh] bg-navy-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <!-- 모달 헤더 -->
+            <div class="flex items-start justify-between p-4 sm:p-5 border-b border-slate-800 bg-navy-950/60">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="modalCategoryBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">상지</span>
+                        <span id="modalCustomBadge" class="hidden px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">사용자 수정됨</span>
+                    </div>
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white">Hand - PA</h2>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button id="deleteProtocolBtn" onclick="deleteCurrentProtocol()" title="프로토콜 삭제" class="hidden p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
+                        <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="closeDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 모달 본문 (스크롤 영역) -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                <!-- 촬영 조건 관리 (Exposure Parameter Manager) -->
+                <div class="bg-navy-950/70 rounded-2xl p-4 border border-slate-800">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4 text-cyan-400"></i>
+                            <h3 class="text-sm font-semibold text-white">촬영 조건 관리 (Exposure Parameters)</h3>
+                        </div>
+                        <button onclick="resetCurrentProtocolParams()" class="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-amber-400 transition">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            기본값 복원
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                        <!-- kVp -->
+                        <div class="space-y-1">
+                            <label class="text-[11px] text-slate-400 font-medium">kVp (관전압)</label>
+                            <input type="number" id="editKvp" oninput="recalcModalMas()" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-cyan-400 focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <!-- mA -->
+                        <div class="space-y-1">
+                            <label class="text-[11px] text-slate-400 font-medium">mA (관전류)</label>
+                            <input type="number" id="editMa" oninput="recalcModalMas()" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <!-- ms -->
+                        <div class="space-y-1">
+                            <label class="text-[11px] text-slate-400 font-medium">ms (시간)</label>
+                            <input type="number" id="editMs" oninput="recalcModalMas()" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <!-- 자동 계산 mAs -->
+                        <div class="space-y-1">
+                            <label class="text-[11px] text-cyan-400 font-medium">mAs (자동계산)</label>
+                            <div id="displayMas" class="w-full px-3 py-2 bg-cyan-950/40 border border-cyan-500/40 rounded-xl text-base font-mono font-bold text-cyan-300 text-center">
+                                2.0
+                            </div>
+                        </div>
+                        <!-- Grid -->
+                        <div class="space-y-1">
+                            <label class="text-[11px] text-slate-400 font-medium">Grid</label>
+                            <select id="editGrid" class="w-full px-2.5 py-2.5 bg-navy-900 border border-slate-700 rounded-xl text-xs font-medium text-white focus:outline-none focus:border-cyan-500">
+                                <option value="Non-Grid">Non-Grid</option>
+                                <option value="Used">Used (Grid)</option>
+                            </select>
+                        </div>
+                        <!-- SID -->
+                        <div class="space-y-1">
+                            <label class="text-[11px] text-slate-400 font-medium">SID (cm)</label>
+                            <input type="number" id="editSid" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-white focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-slate-400">초점 (Focal Spot):</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="setModalFocal('Small')" id="focalSmallBtn" class="px-3 py-1 rounded-lg text-xs font-medium border transition">Small</button>
+                                <button type="button" onclick="setModalFocal('Large')" id="focalLargeBtn" class="px-3 py-1 rounded-lg text-xs font-medium border transition">Large</button>
+                            </div>
+                        </div>
+                        <button onclick="saveCurrentProtocolParams()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition inline-flex items-center gap-1.5 shadow-lg shadow-cyan-900/30">
+                            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                            조건 저장 (로컬)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 상세 촬영 가이드 정보 그리드 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 촬영 자세 & 부위 위치 -->
+                    <div class="glass-panel rounded-xl p-4 space-y-3">
+                        <div class="flex items-center gap-2 text-cyan-400 font-semibold text-sm">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            촬영 자세 및 부위 위치
+                        </div>
+                        <div class="space-y-2 text-xs leading-relaxed">
+                            <div>
+                                <span class="text-slate-400 font-medium block mb-0.5">환자 자세 (Patient Position)</span>
+                                <p id="guidePatientPos" class="text-slate-200"></p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-800/80">
+                                <span class="text-slate-400 font-medium block mb-0.5">부위 위치 (Part Position)</span>
+                                <p id="guidePartPos" class="text-slate-200"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 중심선(CR), 조사야, 호흡법 -->
+                    <div class="glass-panel rounded-xl p-4 space-y-3">
+                        <div class="flex items-center gap-2 text-blue-400 font-semibold text-sm">
+                            <i data-lucide="crosshair" class="w-4 h-4"></i>
+                            중심선(CR) / 조사야 / 호흡
+                        </div>
+                        <div class="space-y-2 text-xs leading-relaxed">
+                            <div>
+                                <span class="text-slate-400 font-medium block mb-0.5">중심선 (Central Ray)</span>
+                                <p id="guideCR" class="text-slate-200 font-medium"></p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-800/80 grid grid-cols-2 gap-2">
+                                <div>
+                                    <span class="text-slate-400 font-medium block mb-0.5">조사야 (Collimation)</span>
+                                    <p id="guideCollimation" class="text-slate-200"></p>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 font-medium block mb-0.5">호흡법 (Respiration)</span>
+                                    <p id="guideRespiration" class="text-slate-200"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 실무 체크포인트 (Evaluation Criteria) -->
+                <div class="glass-panel rounded-xl p-4 space-y-2.5 border-l-4 border-l-cyan-500">
+                    <div class="flex items-center gap-2 text-white font-semibold text-sm">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
+                        실무 체크포인트 (영상 평가 기준)
+                    </div>
+                    <p id="guideCriteria" class="text-xs text-slate-300 leading-relaxed whitespace-pre-line"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 새 프로토콜 추가 모달 -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl max-h-[90vh] bg-navy-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between p-4 border-b border-slate-800 bg-navy-950/60">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-cyan-400"></i>
+                    새 커스텀 촬영 프로토콜 추가
+                </h2>
+                <button onclick="closeAddModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="addProtocolForm" onsubmit="submitNewProtocol(event)" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">카테고리 *</label>
+                        <select id="newCategory" required class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white focus:border-cyan-500 focus:outline-none">
+                            <option value="상지">상지</option>
+                            <option value="하지">하지</option>
+                            <option value="척추/흉부/복부">척추/흉부/복부</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">촬영 부위 (Part) *</label>
+                        <input type="text" id="newPart" required placeholder="예: Clavicle" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white focus:border-cyan-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Projection *</label>
+                        <input type="text" id="newProjection" required placeholder="예: AP / Axial" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white focus:border-cyan-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- 기본 조건 -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3 bg-navy-950/60 rounded-xl border border-slate-800">
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">kVp</label>
+                        <input type="number" id="newKvp" value="65" required class="w-full px-2.5 py-1.5 bg-navy-900 border border-slate-700 rounded-lg text-sm font-mono text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">mA</label>
+                        <input type="number" id="newMa" value="100" required class="w-full px-2.5 py-1.5 bg-navy-900 border border-slate-700 rounded-lg text-sm font-mono text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">ms</label>
+                        <input type="number" id="newMs" value="50" required class="w-full px-2.5 py-1.5 bg-navy-900 border border-slate-700 rounded-lg text-sm font-mono text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">Grid</label>
+                        <select id="newGrid" class="w-full px-2 py-1.5 bg-navy-900 border border-slate-700 rounded-lg text-xs text-white">
+                            <option value="Non-Grid">Non-Grid</option>
+                            <option value="Used">Used</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">SID (cm)</label>
+                        <input type="number" id="newSid" value="100" required class="w-full px-2.5 py-1.5 bg-navy-900 border border-slate-700 rounded-lg text-sm font-mono text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">초점 (Focal Spot)</label>
+                        <select id="newFocal" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white">
+                            <option value="Small">Small</option>
+                            <option value="Large">Large</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">호흡법 (Respiration)</label>
+                        <input type="text" id="newRespiration" placeholder="예: 호흡 정지 / 호기 후 정지" value="촬영 중 움직임 금지" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white">
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">환자 자세 (Patient Position)</label>
+                        <input type="text" id="newPatientPos" placeholder="예: Erect 또는 Supine" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">부위 위치 (Part Position)</label>
+                        <textarea id="newPartPos" rows="2" placeholder="세부 포지셔닝 방법 입력" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">중심선 (Central Ray)</label>
+                        <input type="text" id="newCR" placeholder="예: 쇄골 중앙부에 수직 입사" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">실무 체크포인트 (평가 기준)</label>
+                        <textarea id="newCriteria" rows="2" placeholder="영상 평가 기준 및 주의사항" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white"></textarea>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-800">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-300 transition">취소</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-sm font-semibold text-white transition">추가하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 컨테이너 -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 border border-cyan-500/40 text-sm font-medium text-white shadow-2xl shadow-cyan-950/50 transition-all">
+        <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+        <span id="toastMessage">저장되었습니다.</span>
+    </div>
+
+    <script>
+        // 기본 제공 프로토콜 데이터 (방사선사 실무 표준 참고값)
+        const DEFAULT_PROTOCOLS = [
+            // 상지 (Upper Extremity)
+            {
+                id: 'hand-pa',
+                category: '상지',
+                part: 'Hand',
+                projection: 'PA',
+                kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사 테이블 옆에 앉혀 편안한 자세 유지 (팔꿈치 90° 굴곡).',
+                partPos: '손바닥을 검출기(IR)에 평평하게 밀착하고 손가락을 자연스럽게 약간 벌림.',
+                cr: '제3중수지절관절(3rd MCP joint)에 수직 입사.',
+                collimation: '손가락 끝부터 손목(원위 요골/척골)까지 포함, 양측 피부선 여유.',
+                respiration: '호흡 무관 (손 움직임 금지)',
+                criteria: '• 중수골과 지골의 겹침이 없어야 함.\n• 모든 지간관절(IP) 및 중수지절관절(MCP)이 개방되어 보일 것.\n• 좌/우 마커(Marker)가 해부학 구조와 겹치지 않게 위치.'
+            },
+            {
+                id: 'hand-oblique',
+                category: '상지',
+                part: 'Hand',
+                projection: 'Oblique',
+                kVp: 54, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사 테이블 옆에 앉힘.',
+                partPos: 'PA 자세에서 손등을 검출기 기준으로 외측(척측)으로 45° 회전. 모든 손가락이 겹치지 않게 벌려 스펀지 지지대 사용 가능.',
+                cr: '제3중수지절관절(3rd MCP joint)에 수직 입사.',
+                collimation: '손 전체 및 원위 전완부 포함.',
+                respiration: '호흡 무관 (움직임 금지)',
+                criteria: '• 제2~5중수골의 골간이 겹치지 않고 분리될 것.\n• 중수골두(Metacarpal head)의 미세 골절 및 관절면 확인.'
+            },
+            {
+                id: 'hand-lateral',
+                category: '상지',
+                part: 'Hand',
+                projection: 'Lateral (Fan)',
+                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사 테이블 옆에 앉힘.',
+                partPos: '손의 척측(Ulnar side)을 검출기에 대고 엄지가 위로 향하게 세움. 부채꼴(Fan Lateral) 형태로 손가락을 겹치지 않게 벌림.',
+                cr: '제2중수지절관절(2nd MCP joint)에 수직 입사.',
+                collimation: '손 전체 및 손목 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 제2~5지골이 부채꼴 모양으로 분리되어 관찰될 것.\n• 이물질 위치 확인 및 골절 전위(Displacement) 평가.'
+            },
+            {
+                id: 'wrist-pa',
+                category: '상지',
+                part: 'Wrist',
+                projection: 'PA',
+                kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '어깨-팔꿈치-손목이 같은 높이가 되도록 앉힘.',
+                partPos: '손바닥을 아래로 향하게 하고 손가락을 가볍게 구부려(아치형) 손목이 검출기에 최대한 밀착되도록 함.',
+                cr: '수근골 중앙(Midcarpal area)에 수직 입사.',
+                collimation: '원위 요골/척골 ~ 근위 중수골 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 원위 요척관절이 개방되어 보일 것.\n• 수근골(Carpal bones)의 연부조직과 골소주 선명도 확인.\n• 주상골(Scaphoid) 골절 의심 시 Ulnar deviation 추가.'
+            },
+            {
+                id: 'wrist-lateral',
+                category: '상지',
+                part: 'Wrist',
+                projection: 'Lateral',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '팔꿈치를 90° 굴곡하여 테이블에 편안히 올려둠.',
+                partPos: '척측을 검출기에 대고, 엄지가 위를 향하게 세워 진정한 측면(True Lateral) 유지.',
+                cr: '수근골 중앙(요골 경상돌기 부근)에 수직 입사.',
+                collimation: '원위 요골/척골 ~ 근위 중수골.',
+                respiration: '호흡 무관',
+                criteria: '• 원위 요골과 척골이 정확히 겹쳐야 함.\n• 월상골(Lunate) 및 유두골(Capitate) 정렬(탈구 여부) 확인.'
+            },
+            {
+                id: 'elbow-ap',
+                category: '상지',
+                part: 'Elbow',
+                projection: 'AP',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '어깨와 팔꿈치가 같은 높이가 되도록 낮게 앉힘.',
+                partPos: '팔꿈치를 완전히 펴고 손바닥이 위를 향하도록(Supination) 외회전.',
+                cr: '주관절(Elbow joint) 중앙에 수직 입사.',
+                collimation: '원위 상완골 ~ 근위 전완부 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 상완골 상과(Epicondyles)가 대칭으로 보이고 관절강이 개방될 것.\n• 요골두가 척골과 약간 겹쳐 보임.'
+            },
+            {
+                id: 'elbow-lateral',
+                category: '상지',
+                part: 'Elbow',
+                projection: 'Lateral',
+                kVp: 60, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '팔꿈치를 90° 굴곡하여 테이블 위에 위치.',
+                partPos: '엄지가 위로 향하게 세워 상완골 내/외측 상과가 검출기에 수직이 되도록 정렬.',
+                cr: '상완골 외측상과(Lateral epicondyle)에 수직 입사.',
+                collimation: '원위 상완골 및 근위 전완부.',
+                respiration: '호흡 무관',
+                criteria: '• 상완골 상과가 동심원(Concentric)으로 정확히 겹쳐야 함.\n• 지방층(Fat pad sign) 확인을 위해 90° 굴곡 유지 필수.'
+            },
+            {
+                id: 'shoulder-ap',
+                category: '상지',
+                part: 'Shoulder',
+                projection: 'AP (Int / Ext)',
+                kVp: 70, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세(Erect) 또는 바로 누운 자세(Supine).',
+                partPos: 'External(외회전): 손바닥 전방. Internal(내회전): 손등을 허벅지 옆에 밀착.',
+                cr: '오훼돌기(Coracoid process) 하방 2.5cm 부위에 수직 입사.',
+                collimation: '상완골 근위 1/3, 견갑골 상부, 쇄골 포함.',
+                respiration: '호흡 정지 (Suspend)',
+                criteria: '• External: 대결절(Greater tubercle)이 측면으로 돌출.\n• Internal: 소결절(Lesser tubercle)이 내측으로 관찰됨.\n• 견갑관절강(Glenohumeral joint) 확인.'
+            },
+            {
+                id: 'shoulder-axial',
+                category: '상지',
+                part: 'Shoulder',
+                projection: 'Axial (Inferosuperior)',
+                kVp: 68, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine)에서 팔을 약 90° 벌림(Abduction).',
+                partPos: '검출기를 어깨 상부에 수직으로 세워 지지하고, 팔을 편안히 벌림.',
+                cr: '액와(Axilla)를 통해 견관절을 향해 내측으로 25~30° 각도 입사.',
+                collimation: '견갑관절강 및 상완골두 포함.',
+                respiration: '호흡 정지 (Suspend)',
+                criteria: '• 상완골두의 전/후방 탈구 여부를 가장 정확히 평가.\n• 오훼돌기 및 견봉(Acromion) 구조 확인.'
+            },
+
+            // 하지 (Lower Extremity)
+            {
+                id: 'knee-ap',
+                category: '하지',
+                part: 'Knee',
+                projection: 'AP',
+                kVp: 66, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine) 또는 체중부하 기립(Standing).',
+                partPos: '다리를 펴고 발목을 약간 내회전(3~5°)하여 슬개골이 대퇴골과 중앙에 오게 함.',
+                cr: '슬개골 하연(Apex) 하방 1.25cm에 수직(또는 체형에 따라 3~5° 두측/미측 각도).',
+                collimation: '원위 대퇴골 ~ 근위 경골/비골 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 슬관절강(Knee joint space)이 좌우 대칭으로 넓게 개방될 것.\n• 비골두(Fibular head)가 경골과 약 1/3 정도 겹침.'
+            },
+            {
+                id: 'knee-lateral',
+                category: '하지',
+                part: 'Knee',
+                projection: 'Lateral',
+                kVp: 66, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '검사측으로 옆으로 누운 자세(Lateral Recumbent).',
+                partPos: '무릎을 약 20~30° 굴곡시키고 대퇴골 내/외측 과가 정확히 겹치도록 정렬.',
+                cr: '내측상과 하방 2.5cm에 두측(Cephalic) 5~7° 각도 입사.',
+                collimation: '슬개골, 원위 대퇴골, 근위 경골 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 대퇴골의 내측/외측 과(Condyles)가 겹쳐 보일 것.\n• 슬개대퇴관절강(Patellofemoral joint) 개방 및 관절삼출액 확인.'
+            },
+            {
+                id: 'knee-sunrise',
+                category: '하지',
+                part: 'Knee',
+                projection: 'Sunrise (Merchant)',
+                kVp: 64, mA: 200, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '바로 누운 자세(Supine)에서 무릎을 약 40~45° 굴곡.',
+                partPos: '전용 지지대 위에 무릎을 올리고 검출기를 하퇴부에 위치.',
+                cr: '수평면에서 약 30° 아래로 슬개대퇴관절강을 향해 접선(Tangential) 입사.',
+                collimation: '양측 슬개골 및 대퇴골 활차구(Trochlear groove).',
+                respiration: '호흡 무관',
+                criteria: '• 슬개골 아탈구 및 슬개대퇴관절 협착 여부 확인.\n• 슬개골과 대퇴골 과 사이의 관절강이 뚜렷하게 개방.'
+            },
+            {
+                id: 'ankle-ap',
+                category: '하지',
+                part: 'Ankle',
+                projection: 'AP',
+                kVp: 60, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '바로 누운 자세(Supine) 또는 테이블에 앉힘.',
+                partPos: '발목을 90°로 배측굴곡(Dorsiflexion)하고 발가락이 천장을 향하게 유지.',
+                cr: '양측 복사뼈(Malleoli) 중앙선에 수직 입사.',
+                collimation: '원위 경골/비골 ~ 거골(Talus) 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 경골/거골 관절강(Tibiotalar joint) 개방 확인.\n• 외과(Lateral malleolus)가 거골과 약간 겹쳐 보임.'
+            },
+            {
+                id: 'ankle-mortise',
+                category: '하지',
+                part: 'Ankle',
+                projection: 'Mortise (15~20° Int)',
+                kVp: 60, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: 'AP와 동일.',
+                partPos: '다리 전체(발 포함)를 내측으로 15~20° 내회전하여 양측 복사뼈를 잇는 선이 검출기와 평행하게 함.',
+                cr: '양측 복사뼈 중앙에 수직 입사.',
+                collimation: '발목 관절 중심.',
+                respiration: '호흡 무관',
+                criteria: '• 발목 격자(Ankle mortise) 전체가 균일한 간격으로 개방될 것.\n• 원위 경비관절(Syndesmosis) 이개 여부 평가에 필수.'
+            },
+            {
+                id: 'ankle-lateral',
+                category: '하지',
+                part: 'Ankle',
+                projection: 'Lateral',
+                kVp: 62, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사측으로 누움 (Mediolateral 기준).',
+                partPos: '발을 90° 배측굴곡하고 외측 복사뼈가 검출기에 밀착되게 정렬.',
+                cr: '내측 복사뼈(Medial malleolus)에 수직 입사.',
+                collimation: '원위 하퇴부 ~ 종골(Calcaneus) 및 제5중족골 기저부.',
+                respiration: '호흡 무관',
+                criteria: '• 거골의 내/외측 원개(Dome)가 정확히 겹칠 것.\n• 종골의 골절(Böhler angle) 및 거골하관절 확인.'
+            },
+            {
+                id: 'foot-ap',
+                category: '하지',
+                part: 'Foot',
+                projection: 'AP (Dorsoplantar)',
+                kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '앉거나 바로 누운 자세에서 무릎을 세움.',
+                partPos: '발바닥 전체를 검출기에 평평하게 밀착.',
+                cr: '제3중족골 기저부(Base of 3rd metatarsal)에 뒤꿈치 쪽으로(Posteriorly) 10° 각도 입사.',
+                collimation: '발가락 끝 ~ 족근골(Tarsal bones) 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 각도 입사로 중족설상관절(Tarsometatarsal joint)이 개방됨.\n• 모든 지골과 중족골의 정렬 확인.'
+            },
+            {
+                id: 'foot-oblique',
+                category: '하지',
+                part: 'Foot',
+                projection: 'Oblique (Medial)',
+                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: 'AP 자세에서 시작.',
+                partPos: '발바닥이 검출기와 약 30~40°가 되도록 내측으로 회전.',
+                cr: '제3중족골 기저부에 수직 입사.',
+                collimation: '발 전체 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 제3~5중족골 기저부가 겹치지 않고 분리되어 관찰됨.\n• 입방골(Cuboid) 및 외측 족근골 평가에 유리.'
+            },
+            {
+                id: 'foot-lateral',
+                category: '하지',
+                part: 'Foot',
+                projection: 'Lateral',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사측으로 누움.',
+                partPos: '발의 외측면을 검출기에 밀착하고 발목을 90°로 유지.',
+                cr: '내측 설상골(Medial cuneiform) 부위에 수직 입사.',
+                collimation: '발가락 ~ 종골(Calcaneus) 및 발목 하부.',
+                respiration: '호흡 무관',
+                criteria: '• 중족골이 거의 겹쳐 보이며 종골 전체가 선명히 나타남.\n• 평발(Pes planus) 평가 시 체중부하 기립 촬영.'
+            },
+
+            // 척추 / 흉부 / 복부 (Trunk)
+            {
+                id: 'chest-pa',
+                category: '척추/흉부/복부',
+                part: 'Chest',
+                projection: 'PA',
+                kVp: 120, mA: 200, ms: 20, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세(Erect)로 가슴을 검출기(Bucky)에 밀착.',
+                partPos: '턱을 살짝 들고 손등을 허리에 얹어 팔꿈치를 앞으로 밀어 견갑골을 폐야 밖으로 뺌.',
+                cr: 'T7 (견갑골 하각 수준)에 수직 입사.',
+                collimation: '폐첨(Apex)부터 횡격막각(Costophrenic angle)까지 여유 있게 포함.',
+                respiration: '최대 흡기 후 정지 (2nd full inspiration)',
+                criteria: '• 후방 늑골 10개 이상이 횡격막 위로 보일 것.\n• 양측 견갑골이 폐야에서 완전히 벗어날 것.\n• 흉쇄관절(SC joint) 좌우 대칭 (회전 없음).'
+            },
+            {
+                id: 'chest-lateral',
+                category: '척추/흉부/복부',
+                part: 'Chest',
+                projection: 'Lateral (Left)',
+                kVp: 125, mA: 200, ms: 40, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세에서 좌측 가슴을 검출기에 밀착 (심장 확대 최소화).',
+                partPos: '양팔을 머리 위로 높이 올려 폐야와 겹치지 않도록 함.',
+                cr: 'T7 (중액와선과 견갑골 하각 교차점)에 수직 입사.',
+                collimation: '폐첨부터 후방 늑골횡격막각 포함.',
+                respiration: '최대 흡기 후 정지',
+                criteria: '• 후방 늑골이 거의 겹쳐 보여야 함 (회전 없음).\n• 흉골 후공간(Retrosternal space) 및 심장 후방 관찰.'
+            },
+            {
+                id: 'cspine-ap',
+                category: '척추/흉부/복부',
+                part: 'C-Spine',
+                projection: 'AP',
+                kVp: 72, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세 또는 바로 누운 자세(Supine).',
+                partPos: '턱을 약간 들어 하악각과 유양돌기 끝을 잇는 선이 검출기에 수직이 되도록 함.',
+                cr: 'C4 (갑상연골 부위)를 향해 두측(Cephalic) 15~20° 각도 입사.',
+                collimation: 'C3 ~ T2 포함.',
+                respiration: '호흡 정지 (삼킴 금지)',
+                criteria: '• C3~C7 추체 및 추간판강이 두측 각도로 인해 개방됨.\n• 극돌기(Spinous process)가 정중앙에 정렬.'
+            },
+            {
+                id: 'cspine-lateral',
+                category: '척추/흉부/복부',
+                part: 'C-Spine',
+                projection: 'Lateral',
+                kVp: 75, mA: 200, ms: 63, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세(Erect)에서 어깨를 검출기 옆에 밀착.',
+                partPos: '어깨를 최대한 아래로 내리고(이완), 턱을 약간 앞으로 내밈.',
+                cr: 'C4 수준에 수평 입사.',
+                collimation: 'C1 ~ C7/T1 경계 포함.',
+                respiration: '호기 후 정지 (어깨 하강 유도)',
+                criteria: '• C7-T1 추간판강까지 반드시 포함되어야 함.\n• 양측 하악지 및 후관절이 정확히 겹칠 것.\n• 확대 최소화를 위해 SID 180cm 권장.'
+            },
+            {
+                id: 'lspine-ap',
+                category: '척추/흉부/복부',
+                part: 'L-Spine',
+                projection: 'AP',
+                kVp: 78, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '무릎을 세워(굴곡) 요추 전만을 감소시켜 검출기에 밀착시킴.',
+                cr: '장골능(Iliac crest, L4-L5 수준)에 수직 입사.',
+                collimation: 'T12 ~ S1 및 양측 천장관절(SI joint) 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• 추체와 요추 추간판강이 대칭으로 잘 보일 것.\n• 양측 요근(Psoas muscle) 경계 및 천장관절 확인.'
+            },
+            {
+                id: 'lspine-lateral',
+                category: '척추/흉부/복부',
+                part: 'L-Spine',
+                projection: 'Lateral',
+                kVp: 88, mA: 250, ms: 320, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '측와위(Lateral Recumbent) 또는 기립 측면.',
+                partPos: '무릎을 구부려 균형을 잡고, 척추 축이 테이블과 평행하게 되도록 허리 아래 패드 사용.',
+                cr: '장골능 수준(L4-L5)에 수직 입사.',
+                collimation: 'T12 ~ S1(요천관절) 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• 추간공(Intervertebral foramina)과 추간판강이 개방되어 보일 것.\n• 추체 후연이 겹쳐 보여야 함 (회전 없음).'
+            }
+        ];
+
+        const STORAGE_KEY = 'xray_master_protocols_v1';
+        const CATEGORIES = ['전체', '상지', '하지', '척추/흉부/복부'];
+
+        let protocols = [];
+        let activeCategory = '전체';
+        let currentModalId = null;
+        let currentModalFocal = 'Small';
+        let selectedBodyType = 'normal';
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProtocols();
+            renderCategoryTabs();
+            renderGrid();
+            lucide.createIcons();
+
+            // ESC 키로 모달 닫기
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeDetailModal();
+                    closeAddModal();
+                }
+            });
+        });
+
+        // 로컬 스토리지 로드
+        function loadProtocols() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    protocols = JSON.parse(saved);
+                } catch (e) {
+                    protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
+                }
+            } else {
+                protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
+            }
+        }
+
+        function saveProtocolsToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(protocols));
+        }
+
+        // mAs 자동 계산 함수
+        function calculateMas(mA, ms) {
+            const val = (Number(mA) * Number(ms)) / 1000;
+            return isNaN(val) ? '0.0' : (val % 1 === 0 ? val.toFixed(0) : val.toFixed(1));
+        }
+
+        // 카테고리 탭 렌더링
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button
+                        onclick="selectCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition border ${
+                            isActive
+                                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/60 shadow-sm shadow-cyan-500/20'
+                                : 'bg-navy-900/70 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryTabs();
+            renderGrid();
+        }
+
+        function handleSearch() {
+            const val = document.getElementById('searchInput').value.trim();
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', val === '');
+            renderGrid();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderGrid();
+        }
+
+        // 카드 그리드 렌더링
+        function renderGrid() {
+            const grid = document.getElementById('protocolGrid');
+            const emptyState = document.getElementById('emptyState');
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            const filtered = protocols.filter(p => {
+                const matchCat = activeCategory === '전체' || p.category === activeCategory;
+                const matchQuery = !query ||
+                    p.part.toLowerCase().includes(query) ||
+                    p.projection.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query) ||
+                    (p.cr && p.cr.toLowerCase().includes(query));
+                return matchCat && matchQuery;
+            });
+
+            document.getElementById('protocolCount').textContent = `총 ${filtered.length}개 프로토콜`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            grid.innerHTML = filtered.map(p => {
+                const mas = calculateMas(p.mA, p.ms);
+                const gridBadgeClass = p.grid === 'Used'
+                    ? 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+                    : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+
+                return `
+                    <article
+                        onclick="openDetailModal('${p.id}')"
+                        class="group cursor-pointer glass-panel hover:bg-navy-800/90 rounded-2xl p-4 transition-all duration-200 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-950/50 flex flex-col justify-between"
+                    >
+                        <div>
+                            <!-- 카드 상단 배지 -->
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-slate-800 text-slate-300 border border-slate-700">${p.category}</span>
+                                    ${p.isModified ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400" title="사용자 수정됨"></span>' : ''}
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md border ${gridBadgeClass}">${p.grid}</span>
+                            </div>
+
+                            <!-- 부위명 & Projection -->
+                            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition flex items-center justify-between">
+                                <span>${p.part} <span class="text-slate-400 font-medium text-sm">/ ${p.projection}</span></span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition"></i>
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-1">${p.cr}</p>
+                        </div>
+
+                        <!-- 촬영 조건 요약 박스 -->
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-navy-950/70 rounded-lg py-1.5 px-1 border border-slate-800/60">
+                                <span class="block text-[9px] text-slate-500 uppercase">kVp</span>
+                                <span class="text-sm font-mono font-bold text-cyan-400">${p.kVp}</span>
+                            </div>
+                            <div class="bg-navy-950/70 rounded-lg py-1.5 px-1 border border-slate-800/60">
+                                <span class="block text-[9px] text-slate-500 uppercase">mAs</span>
+                                <span class="text-sm font-mono font-bold text-blue-400">${mas}</span>
+                            </div>
+                            <div class="bg-navy-950/70 rounded-lg py-1.5 px-1 border border-slate-800/60">
+                                <span class="block text-[9px] text-slate-500 uppercase">SID</span>
+                                <span class="text-xs font-mono font-semibold text-slate-200">${p.sid}</span>
+                            </div>
+                            <div class="bg-navy-950/70 rounded-lg py-1.5 px-1 border border-slate-800/60">
+                                <span class="block text-[9px] text-slate-500 uppercase">Focal</span>
+                                <span class="text-xs font-medium text-slate-300">${p.focal === 'Small' ? 'S' : 'L'}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 상세 모달 열기
+        function openDetailModal(id) {
+            const p = protocols.find(item => item.id === id);
+            if (!p) return;
+
+            currentModalId = id;
+            document.getElementById('modalCategoryBadge').textContent = p.category;
+            document.getElementById('modalCustomBadge').classList.toggle('hidden', !p.isModified && !p.isCustom);
+            document.getElementById('deleteProtocolBtn').classList.toggle('hidden', !p.isCustom);
+            document.getElementById('modalTitle').textContent = `${p.part} - ${p.projection}`;
+
+            // 조건 입력 필드 세팅
+            document.getElementById('editKvp').value = p.kVp;
+            document.getElementById('editMa').value = p.mA;
+            document.getElementById('editMs').value = p.ms;
+            document.getElementById('editGrid').value = p.grid;
+            document.getElementById('editSid').value = p.sid;
+            setModalFocal(p.focal);
+            recalcModalMas();
+
+            // 가이드 정보 세팅
+            document.getElementById('guidePatientPos').textContent = p.patientPos || '-';
+            document.getElementById('guidePartPos').textContent = p.partPos || '-';
+            document.getElementById('guideCR').textContent = p.cr || '-';
+            document.getElementById('guideCollimation').textContent = p.collimation || '-';
+            document.getElementById('guideRespiration').textContent = p.respiration || '-';
+            document.getElementById('guideCriteria').textContent = p.criteria || '-';
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            currentModalId = null;
+        }
+
+        function setModalFocal(val) {
+            currentModalFocal = val;
+            const smallBtn = document.getElementById('focalSmallBtn');
+            const largeBtn = document.getElementById('focalLargeBtn');
+
+            if (val === 'Small') {
+                smallBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium border transition border-cyan-500 bg-cyan-500/20 text-cyan-300';
+                largeBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium border transition border-slate-700 bg-navy-900 text-slate-400';
+            } else {
+                largeBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium border transition border-cyan-500 bg-cyan-500/20 text-cyan-300';
+                smallBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium border transition border-slate-700 bg-navy-900 text-slate-400';
+            }
+        }
+
+        function recalcModalMas() {
+            const ma = document.getElementById('editMa').value;
+            const ms = document.getElementById('editMs').value;
+            document.getElementById('displayMas').textContent = calculateMas(ma, ms);
+        }
+
+        // 조건 수정 저장
+        function saveCurrentProtocolParams() {
+            if (!currentModalId) return;
+            const idx = protocols.findIndex(p => p.id === currentModalId);
+            if (idx === -1) return;
+
+            protocols[idx].kVp = Number(document.getElementById('editKvp').value) || protocols[idx].kVp;
+            protocols[idx].mA = Number(document.getElementById('editMa').value) || protocols[idx].mA;
+            protocols[idx].ms = Number(document.getElementById('editMs').value) || protocols[idx].ms;
+            protocols[idx].grid = document.getElementById('editGrid').value;
+            protocols[idx].sid = Number(document.getElementById('editSid').value) || protocols[idx].sid;
+            protocols[idx].focal = currentModalFocal;
+            protocols[idx].isModified = true;
+
+            saveProtocolsToStorage();
+            document.getElementById('modalCustomBadge').classList.remove('hidden');
+            renderGrid();
+            showToast('촬영 조건이 로컬에 저장되었습니다.');
+        }
+
+        // 개별 기본값 복원
+        function resetCurrentProtocolParams() {
+            if (!currentModalId) return;
+            const defaultItem = DEFAULT_PROTOCOLS.find(p => p.id === currentModalId);
+            if (!defaultItem) {
+                showToast('커스텀 프로토콜은 기본값이 없습니다.');
+                return;
+            }
+            const idx = protocols.findIndex(p => p.id === currentModalId);
+            protocols[idx] = JSON.parse(JSON.stringify(defaultItem));
+            saveProtocolsToStorage();
+            openDetailModal(currentModalId);
+            renderGrid();
+            showToast('기본 촬영 조건으로 복원되었습니다.');
+        }
+
+        // 커스텀 프로토콜 삭제
+        function deleteCurrentProtocol() {
+            if (!currentModalId) return;
+            protocols = protocols.filter(p => p.id !== currentModalId);
+            saveProtocolsToStorage();
+            closeDetailModal();
+            renderGrid();
+            showToast('프로토콜이 삭제되었습니다.');
+        }
+
+        // 전체 기본값 초기화
+        function confirmResetAll() {
+            if (confirm('수정된 모든 촬영 조건과 추가한 커스텀 프로토콜을 기본값으로 초기화하시겠습니까?')) {
+                protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
+                saveProtocolsToStorage();
+                renderGrid();
+                showToast('전체 데이터가 기본값으로 초기화되었습니다.');
+            }
+        }
+
+        // 새 프로토콜 추가 모달
+        function openAddModal() {
+            document.getElementById('addProtocolForm').reset();
+            const modal = document.getElementById('addModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function submitNewProtocol(e) {
+            e.preventDefault();
+            const newItem = {
+                id: 'custom-' + Date.now(),
+                category: document.getElementById('newCategory').value,
+                part: document.getElementById('newPart').value.trim(),
+                projection: document.getElementById('newProjection').value.trim(),
+                kVp: Number(document.getElementById('newKvp').value),
+                mA: Number(document.getElementById('newMa').value),
+                ms: Number(document.getElementById('newMs').value),
+                grid: document.getElementById('newGrid').value,
+                sid: Number(document.getElementById('newSid').value),
+                focal: document.getElementById('newFocal').value,
+                respiration: document.getElementById('newRespiration').value.trim() || '촬영 중 움직임 금지',
+                patientPos: document.getElementById('newPatientPos').value.trim() || '환자 상태에 따라 적절한 자세 유지',
+                partPos: document.getElementById('newPartPos').value.trim() || '-',
+                cr: document.getElementById('newCR').value.trim() || '-',
+                collimation: '관심 부위 및 인접 관절 포함',
+                criteria: document.getElementById('newCriteria').value.trim() || '-',
+                isCustom: true
+            };
+
+            protocols.unshift(newItem);
+            saveProtocolsToStorage();
+            closeAddModal();
+            activeCategory = '전체';
+            renderCategoryTabs();
+            renderGrid();
+            showToast(`'${newItem.part} - ${newItem.projection}' 프로토콜이 추가되었습니다.`);
+        }
+
+        // 체형/연령 보정 퀵 계산기
+        function toggleQuickCalc() {
+            const panel = document.getElementById('quickCalcPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function selectBodyType(type) {
+            selectedBodyType = type;
+            document.querySelectorAll('.body-type-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.className = 'body-type-btn px-3 py-2 rounded-xl border text-xs font-medium transition border-cyan-500 bg-cyan-500/20 text-cyan-300';
+                } else {
+                    btn.className = 'body-type-btn px-3 py-2 rounded-xl border text-xs font-medium transition border-slate-700 bg-navy-950/60 text-slate-300 hover:border-cyan-500/50';
+                }
+            });
+            updateQuickCalc();
+        }
+
+        function updateQuickCalc() {
+            const baseKvp = Number(document.getElementById('calcBaseKvp').value) || 0;
+            const baseMas = Number(document.getElementById('calcBaseMas').value) || 0;
+
+            let resKvp = baseKvp;
+            let resMas = baseMas;
+            let note = '';
+
+            switch (selectedBodyType) {
+                case 'pediatric':
+                    resKvp = Math.max(40, Math.round(baseKvp - 8));
+                    resMas = Math.max(0.5, baseMas * 0.45);
+                    note = '소아 권장 보정: kVp 약 6~10 하향, mAs 약 50~60% 감량 (ALARA 원칙 및 짧은 노출 시간 유지).';
+                    break;
+                case 'thin':
+                    resKvp = Math.max(40, Math.round(baseKvp - 4));
+                    resMas = Math.max(0.5, baseMas * 0.75);
+                    note = '마른 체형 권장 보정: kVp 약 3~5 하향, mAs 약 25% 감량.';
+                    break;
+                case 'obese':
+                    resKvp = Math.round(baseKvp + 6);
+                    resMas = baseMas * 1.6;
+                    note = '비만/두꺼운 체형 권장 보정: kVp 약 5~8 상향(투과력 확보), mAs 약 1.5~2배 증량.';
+                    break;
+                default:
+                    resKvp = baseKvp;
+                    resMas = baseMas;
+                    note = '성인 표준 체형 기준값입니다. (임상 환경 및 장비 특성에 맞게 조절하세요.)';
+                    break;
+            }
+
+            document.getElementById('calcResultKvp').textContent = resKvp;
+            document.getElementById('calcResultMas').textContent = resMas.toFixed(1);
+            document.getElementById('calcNote').innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5 text-cyan-500 shrink-0"></i> ${note}`;
+            lucide.createIcons();
+        }
+
+        // 토스트 메시지 표시
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
