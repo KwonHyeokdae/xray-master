@@ -1,0 +1,20 @@
+{
+  "name": "X-RAY MASTER - 방사선사 실무용 촬영 가이드",
+  "short_name": "X-RAY MASTER",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
