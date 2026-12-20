@@ -45,7 +45,6 @@
             color: #e2e8f0;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Custom Scrollbar for Dark Console Aesthetic */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -73,7 +72,6 @@
     <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <!-- 로고 & 타이틀 -->
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
@@ -87,14 +85,12 @@
                             <p class="text-xs text-slate-400">방사선사 실무용 촬영 가이드 및 조건 관리</p>
                         </div>
                     </div>
-                    <!-- 모바일용 추가 버튼 -->
                     <button onclick="openAddModal()" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium transition shadow-md">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         추가
                     </button>
                 </div>
 
-                <!-- 검색창 & 액션 버튼 -->
                 <div class="flex items-center gap-2.5 flex-1 md:max-w-xl justify-end">
                     <div class="relative flex-1">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -102,7 +98,7 @@
                             type="text"
                             id="searchInput"
                             oninput="handleSearch()"
-                            placeholder="촬영 부위, Projection, 키워드 검색 (예: Wrist, PA, Knee)..."
+                            placeholder="촬영 부위, Projection, 키워드 검색 (예: Pelvis, Hip, Sternum, KUB)..."
                             class="w-full pl-9 pr-8 py-2 bg-navy-950/80 border border-slate-700/80 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 transition"
                         >
                         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-0.5">
@@ -126,12 +122,10 @@
 
         <!-- 카테고리 필터 & 통계 바 -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <!-- 카테고리 탭 -->
             <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar" id="categoryTabs">
                 <!-- JS로 렌더링 -->
             </div>
 
-            <!-- 결과 카운트 및 체형 보정 토글 -->
             <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-400">
                 <span id="protocolCount" class="font-medium text-slate-300">총 0개 프로토콜</span>
                 <button onclick="toggleQuickCalc()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-slate-700 text-cyan-400 transition">
@@ -153,7 +147,6 @@
                 </button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                <!-- 체형 선택 버튼 -->
                 <div class="md:col-span-5 grid grid-cols-2 sm:grid-cols-4 gap-2" id="bodyTypeButtons">
                     <button onclick="selectBodyType('pediatric')" data-type="pediatric" class="body-type-btn px-3 py-2 rounded-xl border text-xs font-medium transition border-slate-700 bg-navy-950/60 text-slate-300 hover:border-cyan-500/50">
                         소아 (Pediatric)
@@ -169,7 +162,6 @@
                     </button>
                 </div>
 
-                <!-- 기준 값 입력 및 보정 결과 -->
                 <div class="md:col-span-7 flex flex-wrap sm:flex-nowrap items-center gap-3 bg-navy-950/60 p-3 rounded-xl border border-slate-800">
                     <div class="flex items-center gap-2">
                         <label class="text-[11px] text-slate-400 whitespace-nowrap">기준 kVp</label>
@@ -239,14 +231,13 @@
     <!-- 상세 가이드 & 조건 편집 모달 -->
     <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
         <div class="relative w-full max-w-4xl max-h-[92vh] bg-navy-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-            <!-- 모달 헤더 -->
             <div class="flex items-start justify-between p-4 sm:p-5 border-b border-slate-800 bg-navy-950/60">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <span id="modalCategoryBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">상지</span>
+                        <span id="modalCategoryBadge" class="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">두부</span>
                         <span id="modalCustomBadge" class="hidden px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">사용자 수정됨</span>
                     </div>
-                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white">Hand - PA</h2>
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white">Skull - AP</h2>
                 </div>
                 <div class="flex items-center gap-1.5">
                     <button id="deleteProtocolBtn" onclick="deleteCurrentProtocol()" title="프로토콜 삭제" class="hidden p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition">
@@ -258,9 +249,7 @@
                 </div>
             </div>
 
-            <!-- 모달 본문 (스크롤 영역) -->
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
-                <!-- 촬영 조건 관리 (Exposure Parameter Manager) -->
                 <div class="bg-navy-950/70 rounded-2xl p-4 border border-slate-800">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
@@ -274,29 +263,24 @@
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                        <!-- kVp -->
                         <div class="space-y-1">
                             <label class="text-[11px] text-slate-400 font-medium">kVp (관전압)</label>
                             <input type="number" id="editKvp" oninput="recalcModalMas()" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-cyan-400 focus:outline-none focus:border-cyan-500">
                         </div>
-                        <!-- mA -->
                         <div class="space-y-1">
                             <label class="text-[11px] text-slate-400 font-medium">mA (관전류)</label>
                             <input type="number" id="editMa" oninput="recalcModalMas()" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-white focus:outline-none focus:border-cyan-500">
                         </div>
-                        <!-- ms -->
                         <div class="space-y-1">
                             <label class="text-[11px] text-slate-400 font-medium">ms (시간)</label>
                             <input type="number" id="editMs" oninput="recalcModalMas()" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-white focus:outline-none focus:border-cyan-500">
                         </div>
-                        <!-- 자동 계산 mAs -->
                         <div class="space-y-1">
                             <label class="text-[11px] text-cyan-400 font-medium">mAs (자동계산)</label>
                             <div id="displayMas" class="w-full px-3 py-2 bg-cyan-950/40 border border-cyan-500/40 rounded-xl text-base font-mono font-bold text-cyan-300 text-center">
                                 2.0
                             </div>
                         </div>
-                        <!-- Grid -->
                         <div class="space-y-1">
                             <label class="text-[11px] text-slate-400 font-medium">Grid</label>
                             <select id="editGrid" class="w-full px-2.5 py-2.5 bg-navy-900 border border-slate-700 rounded-xl text-xs font-medium text-white focus:outline-none focus:border-cyan-500">
@@ -304,7 +288,6 @@
                                 <option value="Used">Used (Grid)</option>
                             </select>
                         </div>
-                        <!-- SID -->
                         <div class="space-y-1">
                             <label class="text-[11px] text-slate-400 font-medium">SID (cm)</label>
                             <input type="number" id="editSid" class="w-full px-3 py-2 bg-navy-900 border border-slate-700 rounded-xl text-base font-mono font-bold text-white focus:outline-none focus:border-cyan-500">
@@ -326,9 +309,7 @@
                     </div>
                 </div>
 
-                <!-- 상세 촬영 가이드 정보 그리드 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- 촬영 자세 & 부위 위치 -->
                     <div class="glass-panel rounded-xl p-4 space-y-3">
                         <div class="flex items-center gap-2 text-cyan-400 font-semibold text-sm">
                             <i data-lucide="user" class="w-4 h-4"></i>
@@ -346,7 +327,6 @@
                         </div>
                     </div>
 
-                    <!-- 중심선(CR), 조사야, 호흡법 -->
                     <div class="glass-panel rounded-xl p-4 space-y-3">
                         <div class="flex items-center gap-2 text-blue-400 font-semibold text-sm">
                             <i data-lucide="crosshair" class="w-4 h-4"></i>
@@ -371,7 +351,6 @@
                     </div>
                 </div>
 
-                <!-- 실무 체크포인트 (Evaluation Criteria) -->
                 <div class="glass-panel rounded-xl p-4 space-y-2.5 border-l-4 border-l-cyan-500">
                     <div class="flex items-center gap-2 text-white font-semibold text-sm">
                         <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
@@ -400,9 +379,10 @@
                     <div>
                         <label class="block text-xs text-slate-400 mb-1">카테고리 *</label>
                         <select id="newCategory" required class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white focus:border-cyan-500 focus:outline-none">
+                            <option value="두부">두부</option>
+                            <option value="척추/흉부/복부">척추/흉부/복부</option>
                             <option value="상지">상지</option>
                             <option value="하지">하지</option>
-                            <option value="척추/흉부/복부">척추/흉부/복부</option>
                         </select>
                     </div>
                     <div>
@@ -411,11 +391,10 @@
                     </div>
                     <div>
                         <label class="block text-xs text-slate-400 mb-1">Projection *</label>
-                        <input type="text" id="newProjection" required placeholder="예: AP / Axial" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white focus:border-cyan-500 focus:outline-none">
+                        <input type="text" id="newProjection" required placeholder="예: AP / Oblique / Lateral" class="w-full px-3 py-2 bg-navy-950 border border-slate-700 rounded-xl text-sm text-white focus:border-cyan-500 focus:outline-none">
                     </div>
                 </div>
 
-                <!-- 기본 조건 -->
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 p-3 bg-navy-950/60 rounded-xl border border-slate-800">
                     <div>
                         <label class="block text-[11px] text-slate-400 mb-1">kVp</label>
@@ -490,9 +469,115 @@
     </div>
 
     <script>
-        // 기본 제공 프로토콜 데이터 (방사선사 실무 표준 참고값)
+        // 기본 제공 프로토콜 데이터 (두부 -> 체간 -> 상지 -> 하지 / AP -> Oblique -> Lateral 순서)
         const DEFAULT_PROTOCOLS = [
-            // 척추 / 흉부 / 복부 (Trunk)
+            // ================= 1. 두부 (Head / Skull / Nasal Bone) =================
+            {
+                id: 'skull-ap',
+                category: '두부',
+                part: 'Skull',
+                projection: 'AP (Caldwell)',
+                kVp: 74, mA: 200, ms: 120, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine) 또는 선 자세(Erect).',
+                partPos: '정중시상면(MSP)과 OML(안와외이공선)이 검출기에 수직이 되도록 턱을 당겨 정렬.',
+                cr: '미간(Glabella) 또는 비근점(Nasion)을 향해 수직 또는 미측 15°(Caldwell) 입사.',
+                collimation: '두개골 전체 외곽 피부선 포함.',
+                respiration: '호흡 정지 (움직임 금지)',
+                criteria: '• 안와(Orbit)와 양측 추체능선(Petrous ridge)이 좌우 대칭으로 관찰될 것.\n• 두개골 외판 및 봉합선(Suture) 선명도 확인.'
+            },
+            {
+                id: 'skull-oblique',
+                category: '두부',
+                part: 'Skull',
+                projection: 'Oblique',
+                kVp: 74, mA: 200, ms: 120, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine) 또는 복와위(Prone).',
+                partPos: 'AP 자세에서 두부를 검사측(또는 반대측)으로 약 35~45° 회전하여 사위 유지.',
+                cr: '관심 측 두개골 중앙(외이공 전상방 부위)에 수직 입사.',
+                collimation: '두개골 전체 및 안면골 일부 포함.',
+                respiration: '호흡 정지 (움직임 금지)',
+                criteria: '• 두개골의 측전방/측후방 골절 및 접형골, 안와 외측벽의 겹침 최소화 평가.'
+            },
+            {
+                id: 'skull-lateral',
+                category: '두부',
+                part: 'Skull',
+                projection: 'Lateral',
+                kVp: 70, mA: 200, ms: 100, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세 또는 복와위/측와위.',
+                partPos: '정중시상면(MSP)이 검출기와 평행, 동공간선(IPL)이 수직이 되도록 정렬.',
+                cr: '외이공(EAM) 상방 5cm 부위에 수직 입사.',
+                collimation: '두개골 전체 및 경추 상부 포함.',
+                respiration: '호흡 정지 (움직임 금지)',
+                criteria: '• 양측 외이공, 하악지, 안와 상연이 정확히 겹쳐 보일 것.\n• 터키안(Sella turcica)이 회전 없이 선명하게 관찰됨.'
+            },
+            {
+                id: 'skull-townes',
+                category: '두부',
+                part: 'Skull',
+                projection: "Towne's View (AP Axial)",
+                kVp: 78, mA: 200, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine) 또는 선 자세(Erect).',
+                partPos: '턱을 가슴 쪽으로 최대한 당겨 OML(안와외이공선)이 검출기에 수직이 되도록 정렬.',
+                cr: '미간 상방 약 6cm(이마선 부근)에서 미측(Caudal) 30° 각도로 입사 (IOML 기준 시 37°).',
+                collimation: '두개골 전체 및 후두골 포함.',
+                respiration: '호흡 정지 (움직임 금지)',
+                criteria: '• 후두골(Occipital bone)과 대후두공(Foramen magnum)이 선명히 관찰될 것.\n• 안장등(Dorsum sellae)이 대후두공 내에 투영되고 양측 추체능선이 대칭.'
+            },
+            {
+                id: 'skull-waters',
+                category: '두부',
+                part: 'Skull',
+                projection: "Waters' View (Parietoacanthial)",
+                kVp: 76, mA: 200, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세(Erect) 또는 복와위(Prone).',
+                partPos: '턱을 검출기에 대고 코끝이 검출기에서 약간 떨어지도록 목을 신전하여 MML(구강외이공선)이 수직이 되게 정렬 (OML 37°).',
+                cr: '정중시상면을 따라 비극점(Acanthion)으로 수평/수직 입사.',
+                collimation: '부비동 및 안면골 전체 포함.',
+                respiration: '호흡 정지 (움직임 금지)',
+                criteria: '• 양측 추체능선이 상악동(Maxillary sinus) 하방에 위치하여 상악동이 겹침 없이 선명히 보일 것.\n• 안와하연 및 관골궁(Zygomatic arch) 골절 평가에 필수.'
+            },
+            {
+                id: 'nasal-ap',
+                category: '두부',
+                part: 'Nasal Bone',
+                projection: 'AP (Waters 기준)',
+                kVp: 64, mA: 100, ms: 50, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '선 자세 또는 복와위.',
+                partPos: '비골 중앙을 검출기에 정렬 (Waters 자세와 유사하게 코와 턱 배치).',
+                cr: '비근점(Nasion) 또는 비극점에 수직 입사.',
+                collimation: '코 및 인접 안면골 부위로 좁게 조사.',
+                respiration: '호흡 정지',
+                criteria: '• 비골의 좌우 편위(Deviation) 및 비중격(Nasal septum) 만곡 여부 확인.'
+            },
+            {
+                id: 'nasal-oblique',
+                category: '두부',
+                part: 'Nasal Bone',
+                projection: 'Oblique (Both)',
+                kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '선 자세 또는 복와위.',
+                partPos: '정중시상면에서 검사측으로 약 45° 사위 회전하여 비골 외측면이 검출기에 가깝게 배치.',
+                cr: '비근점(Nasion) 하방 1.25cm에 수직 입사.',
+                collimation: '비골 중심 최소 조사야.',
+                respiration: '호흡 정지',
+                criteria: '• 미세 비골 골절선 및 골편의 전위 정도를 보조 평가.'
+            },
+            {
+                id: 'nasal-lateral',
+                category: '두부',
+                part: 'Nasal Bone',
+                projection: 'Lateral (R/L Both)',
+                kVp: 50, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '선 자세 또는 테이블 옆에 앉아 측면 밀착.',
+                partPos: '정중시상면(MSP)이 검출기와 평행, 동공간선(IPL)이 수직이 되도록 유지 (양측 비교 촬영).',
+                cr: '비근점(Nasion) 하방 1.25cm 부위에 수직 입사.',
+                collimation: '비골 및 앞니 상부 포함하여 좁게 조사.',
+                respiration: '호흡 정지',
+                criteria: '• 전비극(Anterior nasal spine)과 비골 연부조직 윤곽이 선명히 관찰될 것.\n• 좌/우 양측(R/L) 모두 촬영하여 비교 평가.'
+            },
+
+            // ================= 2. 척추 / 흉부 / 복부 (Trunk) =================
             {
                 id: 'cspine-ap',
                 category: '척추/흉부/복부',
@@ -506,7 +591,19 @@
                 respiration: '호흡 정지 (삼킴 금지)',
                 criteria: '• C3~C7 추체 및 추간판강이 두측 각도로 인해 개방됨.\n• 극돌기(Spinous process)가 정중앙에 정렬.'
             },
-
+            {
+                id: 'cspine-oblique',
+                category: '척추/흉부/복부',
+                part: 'C-Spine',
+                projection: 'Oblique (R/L)',
+                kVp: 74, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세(Erect) 권장.',
+                partPos: '몸 전체를 좌/우 45° 회전 (RAO/LAO는 검출기 측 추간공, RPO/LPO는 반대측 추간공 관찰).',
+                cr: 'C4 수준에 AP 기준 두측(Cephalic) 15° 각도 입사 (PA 기준 미측 15°).',
+                collimation: 'C1 ~ T1 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 경추 추간공(Intervertebral foramina)이 타원형으로 넓게 개방되어 보일 것.\n• 추궁근(Pedicle)이 선명히 관찰됨.'
+            },
             {
                 id: 'cspine-lateral',
                 category: '척추/흉부/복부',
@@ -520,12 +617,11 @@
                 respiration: '호기 후 정지 (어깨 하강 유도)',
                 criteria: '• C7-T1 추간판강까지 반드시 포함되어야 함.\n• 양측 하악지 및 후관절이 정확히 겹칠 것.\n• 확대 최소화를 위해 SID 180cm 권장.'
             },
-
             {
                 id: 'chest-pa',
                 category: '척추/흉부/복부',
                 part: 'Chest',
-                projection: 'PA',
+                projection: 'PA (AP)',
                 kVp: 120, mA: 200, ms: 20, grid: 'Used', sid: 180, focal: 'Large',
                 patientPos: '선 자세(Erect)로 가슴을 검출기(Bucky)에 밀착.',
                 partPos: '턱을 살짝 들고 손등을 허리에 얹어 팔꿈치를 앞으로 밀어 견갑골을 폐야 밖으로 뺌.',
@@ -534,7 +630,19 @@
                 respiration: '최대 흡기 후 정지 (2nd full inspiration)',
                 criteria: '• 후방 늑골 10개 이상이 횡격막 위로 보일 것.\n• 양측 견갑골이 폐야에서 완전히 벗어날 것.\n• 흉쇄관절(SC joint) 좌우 대칭 (회전 없음).'
             },
-
+            {
+                id: 'chest-oblique',
+                category: '척추/흉부/복부',
+                part: 'Chest',
+                projection: 'Oblique (RAO/LAO)',
+                kVp: 120, mA: 200, ms: 32, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세(Erect).',
+                partPos: 'PA 자세에서 좌측 또는 우측으로 45° 회전하여 관심 측 가슴이 검출기에 밀착되게 유지.',
+                cr: 'T7 수준에 수직 입사.',
+                collimation: '양측 폐야 전체 포함.',
+                respiration: '최대 흡기 후 정지',
+                criteria: '• 늑골 골절, 폐문부 병변 및 심장/대동맥 음영의 겹침 해소 평가.'
+            },
             {
                 id: 'chest-lateral',
                 category: '척추/흉부/복부',
@@ -548,7 +656,71 @@
                 respiration: '최대 흡기 후 정지',
                 criteria: '• 후방 늑골이 거의 겹쳐 보여야 함 (회전 없음).\n• 흉골 후공간(Retrosternal space) 및 심장 후방 관찰.'
             },
-
+            {
+                id: 'sternum-rao',
+                category: '척추/흉부/복부',
+                part: 'Sternum',
+                projection: 'RAO (Oblique)',
+                kVp: 78, mA: 250, ms: 120, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세(Erect) 또는 복와위(Prone).',
+                partPos: '우측 전방이 검출기에 닿도록 15~20° 회전 (흉골이 심장 음영에 겹치고 척추와 분리되도록 함).',
+                cr: 'T7 (견갑골 하각 수준)에서 정중선보다 우측(또는 좌측) 흉골 중앙에 수직 입사.',
+                collimation: '흉골 자루(Manubrium) ~ 검상돌기(Xiphoid process) 포함.',
+                respiration: '얕은 호흡 중 노출 (또는 호기 후 정지)',
+                criteria: '• 흉골 전체가 척추 및 폐문부 겹침 없이 심장 음영 내에 선명히 투영될 것.\n• 흉골체 골절 및 흉쇄관절 평가.'
+            },
+            {
+                id: 'sternum-lateral',
+                category: '척추/흉부/복부',
+                part: 'Sternum',
+                projection: 'Lateral',
+                kVp: 78, mA: 250, ms: 160, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세(Erect) 또는 측와위.',
+                partPos: '양팔을 등 뒤로 젖혀 어깨와 가슴을 최대한 앞으로 내밀어 흉골이 팔/어깨와 겹치지 않도록 정렬.',
+                cr: '흉골체 중앙(T4~T5 수준)에 수평 입사.',
+                collimation: '흉골 전체 및 전방 피부선 포함.',
+                respiration: '최대 흡기 후 정지',
+                criteria: '• 흉골 전체(자루~몸통~검상돌기)가 겹침 없이 명확히 관찰될 것.\n• 전위된 흉골 골절 평가에 필수.'
+            },
+            {
+                id: 'tspine-ap',
+                category: '척추/흉부/복부',
+                part: 'T-Spine',
+                projection: 'AP',
+                kVp: 75, mA: 200, ms: 100, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine) 또는 선 자세(Erect).',
+                partPos: '정중시상면을 검출기 중앙에 맞추고 양팔을 몸 옆에 자연스럽게 배치.',
+                cr: 'T7 (흉골각 하방 7~10cm 또는 양측 유두 연결선 부근)에 수직 입사.',
+                collimation: 'C7 ~ L1 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• T1~T12 전체 흉추 추체와 추간판강이 균일한 농도로 관찰될 것.\n• 극돌기가 중앙에 위치.'
+            },
+            {
+                id: 'tspine-oblique',
+                category: '척추/흉부/복부',
+                part: 'T-Spine',
+                projection: 'Oblique (R/L)',
+                kVp: 78, mA: 200, ms: 120, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '측와위 또는 선 자세.',
+                partPos: '진정한 측면(90°)에서 전방 또는 후방으로 20° 회전(관상면 기준 70°).',
+                cr: 'T7 수준에 수직 입사.',
+                collimation: 'T1 ~ T12 포함.',
+                respiration: '호기 후 정지 (또는 호흡 중 노출 기법)',
+                criteria: '• 흉추 후관절(Zygapophyseal joint)이 개방되어 보일 것.'
+            },
+            {
+                id: 'tspine-lateral',
+                category: '척추/흉부/복부',
+                part: 'T-Spine',
+                projection: 'Lateral',
+                kVp: 80, mA: 200, ms: 200, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '측와위(Lateral Recumbent) 또는 선 자세.',
+                partPos: '양팔을 앞으로 뻗어 어깨와 흉추가 겹치지 않게 하고, 무릎을 살짝 구부려 균형 유지.',
+                cr: 'T7 (견갑골 하각 수준)에 수직 입사.',
+                collimation: 'T3 ~ L1 포함 (T1~T2는 Swimmer view 추가).',
+                respiration: '호기 후 정지 또는 얕은 호흡 중 노출',
+                criteria: '• 늑골과 폐 음영이 흐려져 흉추 추체 및 추간공이 선명하게 보일 것.\n• 추체 후연이 겹쳐 회전이 없어야 함.'
+            },
             {
                 id: 'lspine-ap',
                 category: '척추/흉부/복부',
@@ -562,7 +734,19 @@
                 respiration: '호기 후 정지 (Expiration)',
                 criteria: '• 추체와 요추 추간판강이 대칭으로 잘 보일 것.\n• 양측 요근(Psoas muscle) 경계 및 천장관절 확인.'
             },
-
+            {
+                id: 'lspine-oblique',
+                category: '척추/흉부/복부',
+                part: 'L-Spine',
+                projection: 'Oblique (R/L)',
+                kVp: 82, mA: 200, ms: 200, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '반측와위(Semi-supine).',
+                partPos: '테이블 면과 몸통이 45°가 되도록 회전시키고 지지대(스펀지) 배치.',
+                cr: 'L3 수준(장골능 상방 약 2.5cm)에 수직 입사.',
+                collimation: 'T12 ~ S1 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• 스코티 도그(Scotty Dog) 형상이 뚜렷이 관찰될 것.\n• 척추분리증(Pars interarticularis 결손) 평가에 필수.'
+            },
             {
                 id: 'lspine-lateral',
                 category: '척추/흉부/복부',
@@ -576,9 +760,125 @@
                 respiration: '호기 후 정지 (Expiration)',
                 criteria: '• 추간공(Intervertebral foramina)과 추간판강이 개방되어 보일 것.\n• 추체 후연이 겹쳐 보여야 함 (회전 없음).'
             },
+            {
+                id: 'kub-ap',
+                category: '척추/흉부/복부',
+                part: 'KUB (Abdomen)',
+                projection: 'AP (Supine)',
+                kVp: 78, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '정중시상면(MSP)을 검출기 중앙에 맞추고 양측 ASIS 높이가 같도록 정렬.',
+                cr: '장골능(Iliac crest) 수준 정중시상면에 수직 입사.',
+                collimation: '신장 상극(Kidney) ~ 치골결합(Symphysis pubis) 및 방광 하부까지 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• 신장(Kidney), 요관(Ureter), 방광(Bladder) 경로가 모두 포함될 것.\n• 요근(Psoas) 경계 및 복막전 지방선 관찰, 요로결석 평가.'
+            },
+            {
+                id: 'pelvis-ap',
+                category: '척추/흉부/복부',
+                part: 'Pelvis',
+                projection: 'AP',
+                kVp: 76, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '골반 회전이 없도록 정렬하고 양측 발가락을 내측으로 15~20° 내회전(대퇴경부 평행).',
+                cr: 'ASIS와 치골결합 상연 사이의 중간점(ASIS 하방 약 5cm)에 수직 입사.',
+                collimation: '장골능 상단 ~ 대퇴골 근위부 및 좌골결절 포함.',
+                respiration: '호기 후 정지 (또는 호흡 정지)',
+                criteria: '• 양측 장골익(Iliac wing)과 폐쇄공(Obturator foramen)이 좌우 대칭일 것.\n• 양측 대퇴골두 및 경부, 천장관절(SI joint) 평가.'
+            },
+            {
+                id: 'pelvis-oblique',
+                category: '척추/흉부/복부',
+                part: 'Pelvis',
+                projection: 'Oblique (Judet / Inlet·Outlet)',
+                kVp: 78, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '반측와위(Semi-supine).',
+                partPos: '검사측 또는 반대측 골반을 45° 들어올려 스펀지 지지 (Judet View).',
+                cr: '관심 측 고관절 또는 골반 중앙에 수직 입사.',
+                collimation: '골반 및 비구(Acetabulum) 전체 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 비구(Acetabulum)의 전주/후주(Anterior/Posterior column) 및 골반환 골절 평가.'
+            },
+            {
+                id: 'pelvis-lateral',
+                category: '척추/흉부/복부',
+                part: 'Pelvis',
+                projection: 'Lateral',
+                kVp: 85, mA: 250, ms: 320, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '측와위(Lateral Recumbent).',
+                partPos: '양측 대퇴골 및 장골능이 정확히 겹치도록 무릎을 살짝 구부려 수직 정렬.',
+                cr: 'ASIS 하방 및 대퇴골두(대전자 상단) 부위에 수직 입사.',
+                collimation: '장골능 ~ 근위 대퇴골 및 천골 포함.',
+                respiration: '호기 후 정지',
+                criteria: '• 양측 대퇴골두와 장골익이 겹쳐 보이고 골반강 전후 경사 확인.'
+            },
+            {
+                id: 'hip-ap',
+                category: '척추/흉부/복부',
+                part: 'Hip Joint',
+                projection: 'AP (Unilateral)',
+                kVp: 74, mA: 200, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '검사측 다리를 내측으로 15~20° 내회전하여 대퇴경부 전체 길이가 보이도록 함.',
+                cr: 'ASIS와 치골결합 연결선 중간점에서 외하방 약 2.5~5cm 지점에 수직 입사.',
+                collimation: '비구(Acetabulum) ~ 대퇴골 근위 1/3 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 대퇴골두, 경부, 대전자/소전자가 선명히 관찰될 것.\n• 골절 의심 시에는 절대 무리하게 내회전하지 않음.'
+            },
+            {
+                id: 'hip-oblique',
+                category: '척추/흉부/복부',
+                part: 'Hip Joint',
+                projection: 'Oblique (Frog-leg Lateral)',
+                kVp: 74, mA: 200, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '검사측 무릎과 고관절을 구부려 발바닥을 반대측 무릎 안쪽에 붙이고 외측으로 약 45° 벌림.',
+                cr: '고관절 대퇴경부 중앙에 수직 입사.',
+                collimation: '비구 및 근위 대퇴골 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 대퇴골두와 경부의 전방/측면 윤곽 및 비구와의 관계 평가 (고관절 골절 의심 시 금기).'
+            },
+            {
+                id: 'hip-lateral',
+                category: '척추/흉부/복부',
+                part: 'Hip Joint',
+                projection: 'Lateral (Cross-table)',
+                kVp: 80, mA: 250, ms: 250, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '반대측(정상측) 다리를 높이 들어올려 지지하고, 검출기를 검사측 장골능 옆에 대퇴경부와 평행하게 수직 배치.',
+                cr: '수평 방향으로 내측에서 대퇴경부를 향해 수직 입사.',
+                collimation: '고관절 및 근위 대퇴골 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 급성 대퇴경부 골절 의심 환자에게 가장 안전한 측면 촬영법.\n• 대퇴골두와 비구 및 골절편의 전/후방 전위 확인.'
+            },
 
-
-            // 상지 (Upper Extremity)
+            // ================= 3. 상지 (Upper Extremity) =================
+            {
+                id: 'clavicle-ap',
+                category: '상지',
+                part: 'Clavicle',
+                projection: 'AP',
+                kVp: 68, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세(Erect) 또는 바로 누운 자세.',
+                partPos: '턱을 반대측으로 살짝 돌리고 양쪽 어깨를 편안히 내림.',
+                cr: '쇄골 중앙부에 수직 입사.',
+                collimation: '흉쇄관절(SC joint) ~ 견쇄관절(AC joint) 전체 포함.',
+                respiration: '호기 후 정지',
+                criteria: '• 쇄골 전체가 포함되며 흉쇄관절과 견쇄관절의 탈구 및 골절 평가.'
+            },
+            {
+                id: 'clavicle-oblique',
+                category: '상지',
+                part: 'Clavicle',
+                projection: 'Axial (Oblique 15~30°)',
+                kVp: 68, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세(Erect) 또는 바로 누운 자세.',
+                partPos: 'AP와 동일한 자세 유지.',
+                cr: '쇄골 중앙부를 향해 두측(Cephalic) 15~30° 각도 입사 (PA 시 미측).',
+                collimation: '쇄골 전체 포함.',
+                respiration: '호기 후 정지',
+                criteria: '• 쇄골이 늑골과 견갑골 위쪽으로 투영되어 겹침 없이 골절선 확인.'
+            },
             {
                 id: 'shoulder-ap',
                 category: '상지',
@@ -592,21 +892,71 @@
                 respiration: '호흡 정지 (Suspend)',
                 criteria: '• External: 대결절(Greater tubercle)이 측면으로 돌출.\n• Internal: 소결절(Lesser tubercle)이 내측으로 관찰됨.\n• 견갑관절강(Glenohumeral joint) 확인.'
             },
-
             {
-                id: 'shoulder-axial',
+                id: 'shoulder-oblique',
                 category: '상지',
                 part: 'Shoulder',
-                projection: 'Axial (Inferosuperior)',
+                projection: 'Oblique (Grashey / Y-View)',
+                kVp: 72, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세(Erect).',
+                partPos: '검사측 어깨가 검출기에 닿도록 몸을 35~45° 회전하여 견갑골체가 평행(Grashey) 또는 수직(Y-view)이 되도록 함.',
+                cr: '견갑관절강(또는 오훼돌기 외하방)에 수직 입사.',
+                collimation: '견갑골 전체 및 상완골 근위부 포함.',
+                respiration: '호흡 정지',
+                criteria: '• Grashey: 견갑관절강(Glenohumeral joint)이 겹침 없이 완전히 개방.\n• Y-View: 상완골두의 전/후방 탈구 확인.'
+            },
+            {
+                id: 'shoulder-lateral',
+                category: '상지',
+                part: 'Shoulder',
+                projection: 'Lateral / Axial',
                 kVp: 68, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
-                patientPos: '바로 누운 자세(Supine)에서 팔을 약 90° 벌림(Abduction).',
-                partPos: '검출기를 어깨 상부에 수직으로 세워 지지하고, 팔을 편안히 벌림.',
+                patientPos: '바로 누운 자세(Supine) 또는 선 자세(Erect).',
+                partPos: 'Axial 기준: 팔을 약 90° 벌리고 검출기를 어깨 상부에 수직으로 지지.',
                 cr: '액와(Axilla)를 통해 견관절을 향해 내측으로 25~30° 각도 입사.',
                 collimation: '견갑관절강 및 상완골두 포함.',
                 respiration: '호흡 정지 (Suspend)',
                 criteria: '• 상완골두의 전/후방 탈구 여부를 가장 정확히 평가.\n• 오훼돌기 및 견봉(Acromion) 구조 확인.'
             },
-
+            {
+                id: 'humerus-ap',
+                category: '상지',
+                part: 'Humerus',
+                projection: 'AP',
+                kVp: 64, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '선 자세(Erect) 또는 바로 누운 자세.',
+                partPos: '팔을 자연스럽게 펴고 손바닥이 전방을 향하게 외회전하여 상완골 상과가 검출기와 평행하게 함.',
+                cr: '상완골 간부 중앙(Mid-humerus)에 수직 입사.',
+                collimation: '견관절(근위) 및 주관절(원위) 모두 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 상완골 전체 및 양측 관절(어깨, 팔꿈치)이 포함될 것.'
+            },
+            {
+                id: 'humerus-oblique',
+                category: '상지',
+                part: 'Humerus',
+                projection: 'Oblique',
+                kVp: 64, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '선 자세 또는 앉힘.',
+                partPos: '팔을 내측 또는 외측으로 45° 회전하여 사위 유지.',
+                cr: '상완골 중앙에 수직 입사.',
+                collimation: '견관절 및 주관절 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 골간부 미세 골절선 및 피질골 평가.'
+            },
+            {
+                id: 'humerus-lateral',
+                category: '상지',
+                part: 'Humerus',
+                projection: 'Lateral',
+                kVp: 64, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '선 자세 또는 바로 누운 자세.',
+                partPos: '팔꿈치를 구부려 손바닥을 복부에 대고 상완골 상과가 검출기에 수직이 되게 내회전.',
+                cr: '상완골 중앙에 수직 입사.',
+                collimation: '견관절 및 주관절 포함.',
+                respiration: '호흡 정지',
+                criteria: '• 상완골 상과가 정확히 겹쳐 보이고 골절편 전/후방 전위 확인.'
+            },
             {
                 id: 'elbow-ap',
                 category: '상지',
@@ -620,7 +970,19 @@
                 respiration: '호흡 무관',
                 criteria: '• 상완골 상과(Epicondyles)가 대칭으로 보이고 관절강이 개방될 것.\n• 요골두가 척골과 약간 겹쳐 보임.'
             },
-
+            {
+                id: 'elbow-oblique',
+                category: '상지',
+                part: 'Elbow',
+                projection: 'Oblique (Int / Ext)',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: 'AP와 동일하게 앉힘.',
+                partPos: '내회전(Internal 45°): 구상돌기 관찰. 외회전(External 45°): 요골두와 경부가 분리됨.',
+                cr: '주관절 중앙에 수직 입사.',
+                collimation: '원위 상완골 ~ 근위 전완부 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 외회전 시 요골두(Radial head)와 목이 척골과 겹치지 않고 분리.\n• 내회전 시 척골 구상돌기(Coronoid process) 확인.'
+            },
             {
                 id: 'elbow-lateral',
                 category: '상지',
@@ -634,12 +996,50 @@
                 respiration: '호흡 무관',
                 criteria: '• 상완골 상과가 동심원(Concentric)으로 정확히 겹쳐야 함.\n• 지방층(Fat pad sign) 확인을 위해 90° 굴곡 유지 필수.'
             },
-
+            {
+                id: 'forearm-ap',
+                category: '상지',
+                part: 'Forearm (Radius/Ulna)',
+                projection: 'AP',
+                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '테이블 옆에 낮게 앉힘.',
+                partPos: '팔을 완전히 펴고 손바닥이 천장을 향하게(Supination) 정렬.',
+                cr: '전완부 중앙(Mid-forearm)에 수직 입사.',
+                collimation: '주관절(근위) 및 손목(원위) 모두 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 요골과 척골이 겹치지 않고 나란히 분리되어 관찰될 것.'
+            },
+            {
+                id: 'forearm-oblique',
+                category: '상지',
+                part: 'Forearm (Radius/Ulna)',
+                projection: 'Oblique',
+                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: 'AP와 동일하게 앉힘.',
+                partPos: '전완부를 45° 내측 또는 외측으로 회전.',
+                cr: '전완부 중앙에 수직 입사.',
+                collimation: '주관절 및 손목 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 요골/척골 골간부 미세 골절 보조 평가.'
+            },
+            {
+                id: 'forearm-lateral',
+                category: '상지',
+                part: 'Forearm (Radius/Ulna)',
+                projection: 'Lateral',
+                kVp: 58, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '팔꿈치를 90° 굴곡하여 테이블 위에 배치.',
+                partPos: '엄지가 위로 향하게 세워 진정한 측면(True Lateral) 유지.',
+                cr: '전완부 중앙에 수직 입사.',
+                collimation: '주관절 및 손목 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 원위 요골과 척골이 겹치고 요골두와 척골두 정렬 확인.'
+            },
             {
                 id: 'wrist-pa',
                 category: '상지',
                 part: 'Wrist',
-                projection: 'PA',
+                projection: 'AP / PA',
                 kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '어깨-팔꿈치-손목이 같은 높이가 되도록 앉힘.',
                 partPos: '손바닥을 아래로 향하게 하고 손가락을 가볍게 구부려(아치형) 손목이 검출기에 최대한 밀착되도록 함.',
@@ -648,7 +1048,19 @@
                 respiration: '호흡 무관',
                 criteria: '• 원위 요척관절이 개방되어 보일 것.\n• 수근골(Carpal bones)의 연부조직과 골소주 선명도 확인.\n• 주상골(Scaphoid) 골절 의심 시 Ulnar deviation 추가.'
             },
-
+            {
+                id: 'wrist-oblique',
+                category: '상지',
+                part: 'Wrist',
+                projection: 'Oblique',
+                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: 'PA 자세와 동일하게 앉힘.',
+                partPos: 'PA 자세에서 손목을 외측(척측)으로 45° 회전하여 검출기에 밀착.',
+                cr: '수근골 중앙에 수직 입사.',
+                collimation: '원위 요골/척골 ~ 근위 중수골 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 주상골(Scaphoid)과 대능형골(Trapezium)이 겹치지 않고 선명히 관찰될 것.'
+            },
             {
                 id: 'wrist-lateral',
                 category: '상지',
@@ -662,12 +1074,11 @@
                 respiration: '호흡 무관',
                 criteria: '• 원위 요골과 척골이 정확히 겹쳐야 함.\n• 월상골(Lunate) 및 유두골(Capitate) 정렬(탈구 여부) 확인.'
             },
-
             {
                 id: 'hand-pa',
                 category: '상지',
                 part: 'Hand',
-                projection: 'PA',
+                projection: 'AP / PA',
                 kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '검사 테이블 옆에 앉혀 편안한 자세 유지 (팔꿈치 90° 굴곡).',
                 partPos: '손바닥을 검출기(IR)에 평평하게 밀착하고 손가락을 자연스럽게 약간 벌림.',
@@ -676,7 +1087,6 @@
                 respiration: '호흡 무관 (손 움직임 금지)',
                 criteria: '• 중수골과 지골의 겹침이 없어야 함.\n• 모든 지간관절(IP) 및 중수지절관절(MCP)이 개방되어 보일 것.\n• 좌/우 마커(Marker)가 해부학 구조와 겹치지 않게 위치.'
             },
-
             {
                 id: 'hand-oblique',
                 category: '상지',
@@ -690,7 +1100,6 @@
                 respiration: '호흡 무관 (움직임 금지)',
                 criteria: '• 제2~5중수골의 골간이 겹치지 않고 분리될 것.\n• 중수골두(Metacarpal head)의 미세 골절 및 관절면 확인.'
             },
-
             {
                 id: 'hand-lateral',
                 category: '상지',
@@ -705,8 +1114,46 @@
                 criteria: '• 제2~5지골이 부채꼴 모양으로 분리되어 관찰될 것.\n• 이물질 위치 확인 및 골절 전위(Displacement) 평가.'
             },
 
-
-            // 하지 (Lower Extremity)
+            // ================= 4. 하지 (Lower Extremity) =================
+            {
+                id: 'femur-ap',
+                category: '하지',
+                part: 'Femur',
+                projection: 'AP',
+                kVp: 74, mA: 200, ms: 63, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '다리를 펴고 발을 약간 내회전(5~15°)하여 대퇴경부가 검출기와 평행하도록 정렬.',
+                cr: '대퇴골 간부 중앙(Mid-femur)에 수직 입사.',
+                collimation: '고관절(근위) 및 슬관절(원위) 중 최소 1개 관절 이상 포함 (전체 촬영 권장).',
+                respiration: '호흡 무관',
+                criteria: '• 대퇴골두/경부 및 슬관절의 정렬 확인.\n• 소전자(Lesser trochanter)가 내측으로 약간만 보이거나 겹쳐야 함.'
+            },
+            {
+                id: 'femur-oblique',
+                category: '하지',
+                part: 'Femur',
+                projection: 'Oblique',
+                kVp: 74, mA: 200, ms: 63, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세에서 검사측을 약간 들거나 외회전.',
+                partPos: '검사 다리를 내측 또는 외측으로 약 30~45° 회전하여 사위 유지.',
+                cr: '대퇴골 중앙에 수직 입사.',
+                collimation: '대퇴골 전체 및 인접 관절 포함.',
+                respiration: '호흡 무관',
+                criteria: '• AP와 Lateral에서 겹친 골절선이나 피질골 손상 여부를 보조 확인.'
+            },
+            {
+                id: 'femur-lateral',
+                category: '하지',
+                part: 'Femur',
+                projection: 'Lateral',
+                kVp: 74, mA: 200, ms: 63, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '검사측으로 옆으로 누운 자세(Lateral Recumbent).',
+                partPos: '무릎을 약 45° 굴곡하고 반대측 다리는 뒤로 빼거나 앞으로 넘겨 겹치지 않게 함.',
+                cr: '대퇴골 중앙에 수직 입사.',
+                collimation: '슬관절 또는 고관절 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 대퇴골 내/외측 과가 정확히 겹쳐 보이고 골절편의 전/후방 전위 평가.'
+            },
             {
                 id: 'knee-ap',
                 category: '하지',
@@ -720,7 +1167,19 @@
                 respiration: '호흡 무관',
                 criteria: '• 슬관절강(Knee joint space)이 좌우 대칭으로 넓게 개방될 것.\n• 비골두(Fibular head)가 경골과 약 1/3 정도 겹침.'
             },
-
+            {
+                id: 'knee-oblique',
+                category: '하지',
+                part: 'Knee',
+                projection: 'Oblique (Int / Ext)',
+                kVp: 66, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '다리를 내측(Internal) 또는 외측(External)으로 45° 회전.',
+                cr: '슬개골 하연 하방 1.25cm에 수직 입사.',
+                collimation: '원위 대퇴골 ~ 근위 경골/비골 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 내회전(Internal): 근위 경비관절(Tibiofibular joint) 및 비골두가 겹침 없이 분리.\n• 외회전(External): 내측 경골 과 및 대퇴골 내측과 평가.'
+            },
             {
                 id: 'knee-lateral',
                 category: '하지',
@@ -734,21 +1193,58 @@
                 respiration: '호흡 무관',
                 criteria: '• 대퇴골의 내측/외측 과(Condyles)가 겹쳐 보일 것.\n• 슬개대퇴관절강(Patellofemoral joint) 개방 및 관절삼출액 확인.'
             },
-
             {
-                id: 'knee-sunrise',
+                id: 'knee-skyline',
                 category: '하지',
                 part: 'Knee',
-                projection: 'Sunrise (Merchant)',
+                projection: 'Skyline View (Merchant / Sunrise)',
                 kVp: 64, mA: 200, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '바로 누운 자세(Supine)에서 무릎을 약 40~45° 굴곡.',
-                partPos: '전용 지지대 위에 무릎을 올리고 검출기를 하퇴부에 위치.',
+                partPos: '전용 지지대 위에 무릎을 올리고 검출기를 하퇴부에 위치 (Skyline 축방향 촬영).',
                 cr: '수평면에서 약 30° 아래로 슬개대퇴관절강을 향해 접선(Tangential) 입사.',
                 collimation: '양측 슬개골 및 대퇴골 활차구(Trochlear groove).',
                 respiration: '호흡 무관',
                 criteria: '• 슬개골 아탈구 및 슬개대퇴관절 협착 여부 확인.\n• 슬개골과 대퇴골 과 사이의 관절강이 뚜렷하게 개방.'
             },
-
+            {
+                id: 'tibia-ap',
+                category: '하지',
+                part: 'Tibia / Fibula',
+                projection: 'AP',
+                kVp: 64, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '바로 누운 자세(Supine) 또는 앉힘.',
+                partPos: '다리를 펴고 발목을 90° 배측굴곡 유지, 슬개골과 발가락이 천장을 향하게 정렬.',
+                cr: '하퇴부(경골/비골) 중앙에 수직 입사.',
+                collimation: '슬관절(근위) 및 족관절(원위) 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 경골과 비골 전체가 포함되며, 근위/원위 경비관절이 적당히 겹침.\n• 양측 관절면 정렬 확인.'
+            },
+            {
+                id: 'tibia-oblique',
+                category: '하지',
+                part: 'Tibia / Fibula',
+                projection: 'Oblique (Int / Ext)',
+                kVp: 64, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: 'AP와 동일.',
+                partPos: '다리를 내측 또는 외측으로 45° 회전하여 경골과 비골 사이 공간을 넓힘.',
+                cr: '하퇴부 중앙에 수직 입사.',
+                collimation: '하퇴부 전체 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 골간부(Shaft) 미세 골절 및 경골/비골의 분리 관찰.'
+            },
+            {
+                id: 'tibia-lateral',
+                category: '하지',
+                part: 'Tibia / Fibula',
+                projection: 'Lateral',
+                kVp: 64, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사측으로 옆으로 누운 자세(Lateral Recumbent).',
+                partPos: '무릎을 살짝 구부리고 슬개골이 검출기에 수직이 되도록 정렬.',
+                cr: '하퇴부 중앙에 수직 입사.',
+                collimation: '슬관절 및 족관절 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 비골 원위부가 경골 후방과 약 1/2 겹쳐 보이고 골절 전위 확인.'
+            },
             {
                 id: 'ankle-ap',
                 category: '하지',
@@ -762,12 +1258,11 @@
                 respiration: '호흡 무관',
                 criteria: '• 경골/거골 관절강(Tibiotalar joint) 개방 확인.\n• 외과(Lateral malleolus)가 거골과 약간 겹쳐 보임.'
             },
-
             {
-                id: 'ankle-mortise',
+                id: 'ankle-oblique',
                 category: '하지',
                 part: 'Ankle',
-                projection: 'Mortise (15~20° Int)',
+                projection: 'Oblique (Mortise 15~20°)',
                 kVp: 60, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: 'AP와 동일.',
                 partPos: '다리 전체(발 포함)를 내측으로 15~20° 내회전하여 양측 복사뼈를 잇는 선이 검출기와 평행하게 함.',
@@ -776,7 +1271,6 @@
                 respiration: '호흡 무관',
                 criteria: '• 발목 격자(Ankle mortise) 전체가 균일한 간격으로 개방될 것.\n• 원위 경비관절(Syndesmosis) 이개 여부 평가에 필수.'
             },
-
             {
                 id: 'ankle-lateral',
                 category: '하지',
@@ -790,7 +1284,32 @@
                 respiration: '호흡 무관',
                 criteria: '• 거골의 내/외측 원개(Dome)가 정확히 겹칠 것.\n• 종골의 골절(Böhler angle) 및 거골하관절 확인.'
             },
-
+            {
+                id: 'calcaneus-axial',
+                category: '하지',
+                part: 'Calcaneus',
+                projection: 'Axial (Plantodorsal)',
+                kVp: 62, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '바로 누운 자세 또는 앉힘.',
+                partPos: '발바닥이 검출기에 수직이 되도록 붕대 등으로 발가락을 몸쪽으로 당겨 배측굴곡(Dorsiflexion).',
+                cr: '제3중족골 기저부 쪽으로 두측(Cephalic) 40° 각도 입사.',
+                collimation: '종골(Calcaneus) 전체 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 종골 결절(Calcaneal tuberosity) 및 거골하관절(Subtalar joint) 골절 평가.'
+            },
+            {
+                id: 'calcaneus-lateral',
+                category: '하지',
+                part: 'Calcaneus',
+                projection: 'Lateral',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사측으로 옆으로 누운 자세.',
+                partPos: '발의 외측면을 검출기에 밀착하고 발목을 90°로 유지.',
+                cr: '내측 복사뼈 하방 2.5cm 지점에 수직 입사.',
+                collimation: '종골 전체 및 인접 발목 관절 포함.',
+                respiration: '호흡 무관',
+                criteria: '• Böhler 각도 측정 및 종골 압박골절, 발꿈치뼈 골극(Spur) 확인.'
+            },
             {
                 id: 'foot-ap',
                 category: '하지',
@@ -804,7 +1323,6 @@
                 respiration: '호흡 무관',
                 criteria: '• 각도 입사로 중족설상관절(Tarsometatarsal joint)이 개방됨.\n• 모든 지골과 중족골의 정렬 확인.'
             },
-
             {
                 id: 'foot-oblique',
                 category: '하지',
@@ -818,7 +1336,6 @@
                 respiration: '호흡 무관',
                 criteria: '• 제3~5중족골 기저부가 겹치지 않고 분리되어 관찰됨.\n• 입방골(Cuboid) 및 외측 족근골 평가에 유리.'
             },
-
             {
                 id: 'foot-lateral',
                 category: '하지',
@@ -834,10 +1351,8 @@
             }
         ];
 
-        const STORAGE_KEY = 'xray_master_protocols_v1';
-        const ORDER_VERSION_KEY = 'xray_master_order_version';
-        const ORDER_VERSION = '2';
-        const CATEGORIES = ['전체', '척추/흉부/복부', '상지', '하지'];
+        const STORAGE_KEY = 'xray_master_protocols_v4';
+        const CATEGORIES = ['전체', '두부', '척추/흉부/복부', '상지', '하지'];
 
         let protocols = [];
         let activeCategory = '전체';
@@ -845,14 +1360,12 @@
         let currentModalFocal = 'Small';
         let selectedBodyType = 'normal';
 
-        // 초기화
         document.addEventListener('DOMContentLoaded', () => {
             loadProtocols();
             renderCategoryTabs();
             renderGrid();
             lucide.createIcons();
 
-            // ESC 키로 모달 닫기
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeDetailModal();
@@ -861,53 +1374,28 @@
             });
         });
 
-        // 로컬 스토리지 로드
         function loadProtocols() {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) {
                 try {
                     protocols = JSON.parse(saved);
-                    // 머리끝 → 발끝 순서 개편 이전에 저장된 데이터는 내용은 그대로 두고 나열 순서만 새 기본 순서로 맞춤
-                    if (localStorage.getItem(ORDER_VERSION_KEY) !== ORDER_VERSION) {
-                        protocols = applyDefaultOrder(protocols);
-                        localStorage.setItem(ORDER_VERSION_KEY, ORDER_VERSION);
-                        saveProtocolsToStorage();
-                    }
                 } catch (e) {
                     protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
                 }
             } else {
                 protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
-                localStorage.setItem(ORDER_VERSION_KEY, ORDER_VERSION);
             }
-        }
-
-        // 저장된 프로토콜의 내용(수정값·커스텀 항목)은 유지하고 나열 순서만 기본 순서(머리끝 → 발끝)에 맞춤
-        // 기본 목록에 없는 커스텀 프로토콜은 새로 추가할 때처럼 맨 앞에 둠
-        function applyDefaultOrder(list) {
-            if (!Array.isArray(list)) return JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
-            const orderMap = new Map(DEFAULT_PROTOCOLS.map((p, i) => [p.id, i]));
-            return list
-                .map((item, i) => ({ item, i }))
-                .sort((a, b) => {
-                    const ai = orderMap.has(a.item.id) ? orderMap.get(a.item.id) : -1;
-                    const bi = orderMap.has(b.item.id) ? orderMap.get(b.item.id) : -1;
-                    return ai !== bi ? ai - bi : a.i - b.i;
-                })
-                .map(x => x.item);
         }
 
         function saveProtocolsToStorage() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(protocols));
         }
 
-        // mAs 자동 계산 함수
         function calculateMas(mA, ms) {
             const val = (Number(mA) * Number(ms)) / 1000;
             return isNaN(val) ? '0.0' : (val % 1 === 0 ? val.toFixed(0) : val.toFixed(1));
         }
 
-        // 카테고리 탭 렌더링
         function renderCategoryTabs() {
             const container = document.getElementById('categoryTabs');
             container.innerHTML = CATEGORIES.map(cat => {
@@ -945,7 +1433,6 @@
             renderGrid();
         }
 
-        // 카드 그리드 렌더링
         function renderGrid() {
             const grid = document.getElementById('protocolGrid');
             const emptyState = document.getElementById('emptyState');
@@ -985,7 +1472,6 @@
                         class="group cursor-pointer glass-panel hover:bg-navy-800/90 rounded-2xl p-4 transition-all duration-200 hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-950/50 flex flex-col justify-between"
                     >
                         <div>
-                            <!-- 카드 상단 배지 -->
                             <div class="flex items-center justify-between gap-2 mb-2.5">
                                 <div class="flex items-center gap-1.5">
                                     <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-slate-800 text-slate-300 border border-slate-700">${p.category}</span>
@@ -994,7 +1480,6 @@
                                 <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md border ${gridBadgeClass}">${p.grid}</span>
                             </div>
 
-                            <!-- 부위명 & Projection -->
                             <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition flex items-center justify-between">
                                 <span>${p.part} <span class="text-slate-400 font-medium text-sm">/ ${p.projection}</span></span>
                                 <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition"></i>
@@ -1002,7 +1487,6 @@
                             <p class="text-xs text-slate-400 mt-1 line-clamp-1">${p.cr}</p>
                         </div>
 
-                        <!-- 촬영 조건 요약 박스 -->
                         <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-4 gap-2 text-center">
                             <div class="bg-navy-950/70 rounded-lg py-1.5 px-1 border border-slate-800/60">
                                 <span class="block text-[9px] text-slate-500 uppercase">kVp</span>
@@ -1028,7 +1512,6 @@
             lucide.createIcons();
         }
 
-        // 상세 모달 열기
         function openDetailModal(id) {
             const p = protocols.find(item => item.id === id);
             if (!p) return;
@@ -1039,7 +1522,6 @@
             document.getElementById('deleteProtocolBtn').classList.toggle('hidden', !p.isCustom);
             document.getElementById('modalTitle').textContent = `${p.part} - ${p.projection}`;
 
-            // 조건 입력 필드 세팅
             document.getElementById('editKvp').value = p.kVp;
             document.getElementById('editMa').value = p.mA;
             document.getElementById('editMs').value = p.ms;
@@ -1048,7 +1530,6 @@
             setModalFocal(p.focal);
             recalcModalMas();
 
-            // 가이드 정보 세팅
             document.getElementById('guidePatientPos').textContent = p.patientPos || '-';
             document.getElementById('guidePartPos').textContent = p.partPos || '-';
             document.getElementById('guideCR').textContent = p.cr || '-';
@@ -1091,7 +1572,6 @@
             document.getElementById('displayMas').textContent = calculateMas(ma, ms);
         }
 
-        // 조건 수정 저장
         function saveCurrentProtocolParams() {
             if (!currentModalId) return;
             const idx = protocols.findIndex(p => p.id === currentModalId);
@@ -1111,7 +1591,6 @@
             showToast('촬영 조건이 로컬에 저장되었습니다.');
         }
 
-        // 개별 기본값 복원
         function resetCurrentProtocolParams() {
             if (!currentModalId) return;
             const defaultItem = DEFAULT_PROTOCOLS.find(p => p.id === currentModalId);
@@ -1127,7 +1606,6 @@
             showToast('기본 촬영 조건으로 복원되었습니다.');
         }
 
-        // 커스텀 프로토콜 삭제
         function deleteCurrentProtocol() {
             if (!currentModalId) return;
             protocols = protocols.filter(p => p.id !== currentModalId);
@@ -1137,7 +1615,6 @@
             showToast('프로토콜이 삭제되었습니다.');
         }
 
-        // 전체 기본값 초기화
         function confirmResetAll() {
             if (confirm('수정된 모든 촬영 조건과 추가한 커스텀 프로토콜을 기본값으로 초기화하시겠습니까?')) {
                 protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
@@ -1147,7 +1624,6 @@
             }
         }
 
-        // 새 프로토콜 추가 모달
         function openAddModal() {
             document.getElementById('addProtocolForm').reset();
             const modal = document.getElementById('addModal');
@@ -1194,7 +1670,6 @@
             showToast(`'${newItem.part} - ${newItem.projection}' 프로토콜이 추가되었습니다.`);
         }
 
-        // 체형/연령 보정 퀵 계산기
         function toggleQuickCalc() {
             const panel = document.getElementById('quickCalcPanel');
             panel.classList.toggle('hidden');
@@ -1249,7 +1724,6 @@
             lucide.createIcons();
         }
 
-        // 토스트 메시지 표시
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
