@@ -492,98 +492,93 @@
     <script>
         // 기본 제공 프로토콜 데이터 (방사선사 실무 표준 참고값)
         const DEFAULT_PROTOCOLS = [
-            // 상지 (Upper Extremity)
+            // 척추 / 흉부 / 복부 (Trunk)
             {
-                id: 'hand-pa',
-                category: '상지',
-                part: 'Hand',
-                projection: 'PA',
-                kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '검사 테이블 옆에 앉혀 편안한 자세 유지 (팔꿈치 90° 굴곡).',
-                partPos: '손바닥을 검출기(IR)에 평평하게 밀착하고 손가락을 자연스럽게 약간 벌림.',
-                cr: '제3중수지절관절(3rd MCP joint)에 수직 입사.',
-                collimation: '손가락 끝부터 손목(원위 요골/척골)까지 포함, 양측 피부선 여유.',
-                respiration: '호흡 무관 (손 움직임 금지)',
-                criteria: '• 중수골과 지골의 겹침이 없어야 함.\n• 모든 지간관절(IP) 및 중수지절관절(MCP)이 개방되어 보일 것.\n• 좌/우 마커(Marker)가 해부학 구조와 겹치지 않게 위치.'
-            },
-            {
-                id: 'hand-oblique',
-                category: '상지',
-                part: 'Hand',
-                projection: 'Oblique',
-                kVp: 54, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '검사 테이블 옆에 앉힘.',
-                partPos: 'PA 자세에서 손등을 검출기 기준으로 외측(척측)으로 45° 회전. 모든 손가락이 겹치지 않게 벌려 스펀지 지지대 사용 가능.',
-                cr: '제3중수지절관절(3rd MCP joint)에 수직 입사.',
-                collimation: '손 전체 및 원위 전완부 포함.',
-                respiration: '호흡 무관 (움직임 금지)',
-                criteria: '• 제2~5중수골의 골간이 겹치지 않고 분리될 것.\n• 중수골두(Metacarpal head)의 미세 골절 및 관절면 확인.'
-            },
-            {
-                id: 'hand-lateral',
-                category: '상지',
-                part: 'Hand',
-                projection: 'Lateral (Fan)',
-                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '검사 테이블 옆에 앉힘.',
-                partPos: '손의 척측(Ulnar side)을 검출기에 대고 엄지가 위로 향하게 세움. 부채꼴(Fan Lateral) 형태로 손가락을 겹치지 않게 벌림.',
-                cr: '제2중수지절관절(2nd MCP joint)에 수직 입사.',
-                collimation: '손 전체 및 손목 포함.',
-                respiration: '호흡 무관',
-                criteria: '• 제2~5지골이 부채꼴 모양으로 분리되어 관찰될 것.\n• 이물질 위치 확인 및 골절 전위(Displacement) 평가.'
-            },
-            {
-                id: 'wrist-pa',
-                category: '상지',
-                part: 'Wrist',
-                projection: 'PA',
-                kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '어깨-팔꿈치-손목이 같은 높이가 되도록 앉힘.',
-                partPos: '손바닥을 아래로 향하게 하고 손가락을 가볍게 구부려(아치형) 손목이 검출기에 최대한 밀착되도록 함.',
-                cr: '수근골 중앙(Midcarpal area)에 수직 입사.',
-                collimation: '원위 요골/척골 ~ 근위 중수골 포함.',
-                respiration: '호흡 무관',
-                criteria: '• 원위 요척관절이 개방되어 보일 것.\n• 수근골(Carpal bones)의 연부조직과 골소주 선명도 확인.\n• 주상골(Scaphoid) 골절 의심 시 Ulnar deviation 추가.'
-            },
-            {
-                id: 'wrist-lateral',
-                category: '상지',
-                part: 'Wrist',
-                projection: 'Lateral',
-                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '팔꿈치를 90° 굴곡하여 테이블에 편안히 올려둠.',
-                partPos: '척측을 검출기에 대고, 엄지가 위를 향하게 세워 진정한 측면(True Lateral) 유지.',
-                cr: '수근골 중앙(요골 경상돌기 부근)에 수직 입사.',
-                collimation: '원위 요골/척골 ~ 근위 중수골.',
-                respiration: '호흡 무관',
-                criteria: '• 원위 요골과 척골이 정확히 겹쳐야 함.\n• 월상골(Lunate) 및 유두골(Capitate) 정렬(탈구 여부) 확인.'
-            },
-            {
-                id: 'elbow-ap',
-                category: '상지',
-                part: 'Elbow',
+                id: 'cspine-ap',
+                category: '척추/흉부/복부',
+                part: 'C-Spine',
                 projection: 'AP',
-                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '어깨와 팔꿈치가 같은 높이가 되도록 낮게 앉힘.',
-                partPos: '팔꿈치를 완전히 펴고 손바닥이 위를 향하도록(Supination) 외회전.',
-                cr: '주관절(Elbow joint) 중앙에 수직 입사.',
-                collimation: '원위 상완골 ~ 근위 전완부 포함.',
-                respiration: '호흡 무관',
-                criteria: '• 상완골 상과(Epicondyles)가 대칭으로 보이고 관절강이 개방될 것.\n• 요골두가 척골과 약간 겹쳐 보임.'
+                kVp: 72, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '선 자세 또는 바로 누운 자세(Supine).',
+                partPos: '턱을 약간 들어 하악각과 유양돌기 끝을 잇는 선이 검출기에 수직이 되도록 함.',
+                cr: 'C4 (갑상연골 부위)를 향해 두측(Cephalic) 15~20° 각도 입사.',
+                collimation: 'C3 ~ T2 포함.',
+                respiration: '호흡 정지 (삼킴 금지)',
+                criteria: '• C3~C7 추체 및 추간판강이 두측 각도로 인해 개방됨.\n• 극돌기(Spinous process)가 정중앙에 정렬.'
             },
+
             {
-                id: 'elbow-lateral',
-                category: '상지',
-                part: 'Elbow',
+                id: 'cspine-lateral',
+                category: '척추/흉부/복부',
+                part: 'C-Spine',
                 projection: 'Lateral',
-                kVp: 60, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '팔꿈치를 90° 굴곡하여 테이블 위에 위치.',
-                partPos: '엄지가 위로 향하게 세워 상완골 내/외측 상과가 검출기에 수직이 되도록 정렬.',
-                cr: '상완골 외측상과(Lateral epicondyle)에 수직 입사.',
-                collimation: '원위 상완골 및 근위 전완부.',
-                respiration: '호흡 무관',
-                criteria: '• 상완골 상과가 동심원(Concentric)으로 정확히 겹쳐야 함.\n• 지방층(Fat pad sign) 확인을 위해 90° 굴곡 유지 필수.'
+                kVp: 75, mA: 200, ms: 63, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세(Erect)에서 어깨를 검출기 옆에 밀착.',
+                partPos: '어깨를 최대한 아래로 내리고(이완), 턱을 약간 앞으로 내밈.',
+                cr: 'C4 수준에 수평 입사.',
+                collimation: 'C1 ~ C7/T1 경계 포함.',
+                respiration: '호기 후 정지 (어깨 하강 유도)',
+                criteria: '• C7-T1 추간판강까지 반드시 포함되어야 함.\n• 양측 하악지 및 후관절이 정확히 겹칠 것.\n• 확대 최소화를 위해 SID 180cm 권장.'
             },
+
+            {
+                id: 'chest-pa',
+                category: '척추/흉부/복부',
+                part: 'Chest',
+                projection: 'PA',
+                kVp: 120, mA: 200, ms: 20, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세(Erect)로 가슴을 검출기(Bucky)에 밀착.',
+                partPos: '턱을 살짝 들고 손등을 허리에 얹어 팔꿈치를 앞으로 밀어 견갑골을 폐야 밖으로 뺌.',
+                cr: 'T7 (견갑골 하각 수준)에 수직 입사.',
+                collimation: '폐첨(Apex)부터 횡격막각(Costophrenic angle)까지 여유 있게 포함.',
+                respiration: '최대 흡기 후 정지 (2nd full inspiration)',
+                criteria: '• 후방 늑골 10개 이상이 횡격막 위로 보일 것.\n• 양측 견갑골이 폐야에서 완전히 벗어날 것.\n• 흉쇄관절(SC joint) 좌우 대칭 (회전 없음).'
+            },
+
+            {
+                id: 'chest-lateral',
+                category: '척추/흉부/복부',
+                part: 'Chest',
+                projection: 'Lateral (Left)',
+                kVp: 125, mA: 200, ms: 40, grid: 'Used', sid: 180, focal: 'Large',
+                patientPos: '선 자세에서 좌측 가슴을 검출기에 밀착 (심장 확대 최소화).',
+                partPos: '양팔을 머리 위로 높이 올려 폐야와 겹치지 않도록 함.',
+                cr: 'T7 (중액와선과 견갑골 하각 교차점)에 수직 입사.',
+                collimation: '폐첨부터 후방 늑골횡격막각 포함.',
+                respiration: '최대 흡기 후 정지',
+                criteria: '• 후방 늑골이 거의 겹쳐 보여야 함 (회전 없음).\n• 흉골 후공간(Retrosternal space) 및 심장 후방 관찰.'
+            },
+
+            {
+                id: 'lspine-ap',
+                category: '척추/흉부/복부',
+                part: 'L-Spine',
+                projection: 'AP',
+                kVp: 78, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '무릎을 세워(굴곡) 요추 전만을 감소시켜 검출기에 밀착시킴.',
+                cr: '장골능(Iliac crest, L4-L5 수준)에 수직 입사.',
+                collimation: 'T12 ~ S1 및 양측 천장관절(SI joint) 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• 추체와 요추 추간판강이 대칭으로 잘 보일 것.\n• 양측 요근(Psoas muscle) 경계 및 천장관절 확인.'
+            },
+
+            {
+                id: 'lspine-lateral',
+                category: '척추/흉부/복부',
+                part: 'L-Spine',
+                projection: 'Lateral',
+                kVp: 88, mA: 250, ms: 320, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '측와위(Lateral Recumbent) 또는 기립 측면.',
+                partPos: '무릎을 구부려 균형을 잡고, 척추 축이 테이블과 평행하게 되도록 허리 아래 패드 사용.',
+                cr: '장골능 수준(L4-L5)에 수직 입사.',
+                collimation: 'T12 ~ S1(요천관절) 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• 추간공(Intervertebral foramina)과 추간판강이 개방되어 보일 것.\n• 추체 후연이 겹쳐 보여야 함 (회전 없음).'
+            },
+
+
+            // 상지 (Upper Extremity)
             {
                 id: 'shoulder-ap',
                 category: '상지',
@@ -597,6 +592,7 @@
                 respiration: '호흡 정지 (Suspend)',
                 criteria: '• External: 대결절(Greater tubercle)이 측면으로 돌출.\n• Internal: 소결절(Lesser tubercle)이 내측으로 관찰됨.\n• 견갑관절강(Glenohumeral joint) 확인.'
             },
+
             {
                 id: 'shoulder-axial',
                 category: '상지',
@@ -610,6 +606,105 @@
                 respiration: '호흡 정지 (Suspend)',
                 criteria: '• 상완골두의 전/후방 탈구 여부를 가장 정확히 평가.\n• 오훼돌기 및 견봉(Acromion) 구조 확인.'
             },
+
+            {
+                id: 'elbow-ap',
+                category: '상지',
+                part: 'Elbow',
+                projection: 'AP',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '어깨와 팔꿈치가 같은 높이가 되도록 낮게 앉힘.',
+                partPos: '팔꿈치를 완전히 펴고 손바닥이 위를 향하도록(Supination) 외회전.',
+                cr: '주관절(Elbow joint) 중앙에 수직 입사.',
+                collimation: '원위 상완골 ~ 근위 전완부 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 상완골 상과(Epicondyles)가 대칭으로 보이고 관절강이 개방될 것.\n• 요골두가 척골과 약간 겹쳐 보임.'
+            },
+
+            {
+                id: 'elbow-lateral',
+                category: '상지',
+                part: 'Elbow',
+                projection: 'Lateral',
+                kVp: 60, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '팔꿈치를 90° 굴곡하여 테이블 위에 위치.',
+                partPos: '엄지가 위로 향하게 세워 상완골 내/외측 상과가 검출기에 수직이 되도록 정렬.',
+                cr: '상완골 외측상과(Lateral epicondyle)에 수직 입사.',
+                collimation: '원위 상완골 및 근위 전완부.',
+                respiration: '호흡 무관',
+                criteria: '• 상완골 상과가 동심원(Concentric)으로 정확히 겹쳐야 함.\n• 지방층(Fat pad sign) 확인을 위해 90° 굴곡 유지 필수.'
+            },
+
+            {
+                id: 'wrist-pa',
+                category: '상지',
+                part: 'Wrist',
+                projection: 'PA',
+                kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '어깨-팔꿈치-손목이 같은 높이가 되도록 앉힘.',
+                partPos: '손바닥을 아래로 향하게 하고 손가락을 가볍게 구부려(아치형) 손목이 검출기에 최대한 밀착되도록 함.',
+                cr: '수근골 중앙(Midcarpal area)에 수직 입사.',
+                collimation: '원위 요골/척골 ~ 근위 중수골 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 원위 요척관절이 개방되어 보일 것.\n• 수근골(Carpal bones)의 연부조직과 골소주 선명도 확인.\n• 주상골(Scaphoid) 골절 의심 시 Ulnar deviation 추가.'
+            },
+
+            {
+                id: 'wrist-lateral',
+                category: '상지',
+                part: 'Wrist',
+                projection: 'Lateral',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '팔꿈치를 90° 굴곡하여 테이블에 편안히 올려둠.',
+                partPos: '척측을 검출기에 대고, 엄지가 위를 향하게 세워 진정한 측면(True Lateral) 유지.',
+                cr: '수근골 중앙(요골 경상돌기 부근)에 수직 입사.',
+                collimation: '원위 요골/척골 ~ 근위 중수골.',
+                respiration: '호흡 무관',
+                criteria: '• 원위 요골과 척골이 정확히 겹쳐야 함.\n• 월상골(Lunate) 및 유두골(Capitate) 정렬(탈구 여부) 확인.'
+            },
+
+            {
+                id: 'hand-pa',
+                category: '상지',
+                part: 'Hand',
+                projection: 'PA',
+                kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사 테이블 옆에 앉혀 편안한 자세 유지 (팔꿈치 90° 굴곡).',
+                partPos: '손바닥을 검출기(IR)에 평평하게 밀착하고 손가락을 자연스럽게 약간 벌림.',
+                cr: '제3중수지절관절(3rd MCP joint)에 수직 입사.',
+                collimation: '손가락 끝부터 손목(원위 요골/척골)까지 포함, 양측 피부선 여유.',
+                respiration: '호흡 무관 (손 움직임 금지)',
+                criteria: '• 중수골과 지골의 겹침이 없어야 함.\n• 모든 지간관절(IP) 및 중수지절관절(MCP)이 개방되어 보일 것.\n• 좌/우 마커(Marker)가 해부학 구조와 겹치지 않게 위치.'
+            },
+
+            {
+                id: 'hand-oblique',
+                category: '상지',
+                part: 'Hand',
+                projection: 'Oblique',
+                kVp: 54, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사 테이블 옆에 앉힘.',
+                partPos: 'PA 자세에서 손등을 검출기 기준으로 외측(척측)으로 45° 회전. 모든 손가락이 겹치지 않게 벌려 스펀지 지지대 사용 가능.',
+                cr: '제3중수지절관절(3rd MCP joint)에 수직 입사.',
+                collimation: '손 전체 및 원위 전완부 포함.',
+                respiration: '호흡 무관 (움직임 금지)',
+                criteria: '• 제2~5중수골의 골간이 겹치지 않고 분리될 것.\n• 중수골두(Metacarpal head)의 미세 골절 및 관절면 확인.'
+            },
+
+            {
+                id: 'hand-lateral',
+                category: '상지',
+                part: 'Hand',
+                projection: 'Lateral (Fan)',
+                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사 테이블 옆에 앉힘.',
+                partPos: '손의 척측(Ulnar side)을 검출기에 대고 엄지가 위로 향하게 세움. 부채꼴(Fan Lateral) 형태로 손가락을 겹치지 않게 벌림.',
+                cr: '제2중수지절관절(2nd MCP joint)에 수직 입사.',
+                collimation: '손 전체 및 손목 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 제2~5지골이 부채꼴 모양으로 분리되어 관찰될 것.\n• 이물질 위치 확인 및 골절 전위(Displacement) 평가.'
+            },
+
 
             // 하지 (Lower Extremity)
             {
@@ -625,6 +720,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 슬관절강(Knee joint space)이 좌우 대칭으로 넓게 개방될 것.\n• 비골두(Fibular head)가 경골과 약 1/3 정도 겹침.'
             },
+
             {
                 id: 'knee-lateral',
                 category: '하지',
@@ -638,6 +734,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 대퇴골의 내측/외측 과(Condyles)가 겹쳐 보일 것.\n• 슬개대퇴관절강(Patellofemoral joint) 개방 및 관절삼출액 확인.'
             },
+
             {
                 id: 'knee-sunrise',
                 category: '하지',
@@ -651,6 +748,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 슬개골 아탈구 및 슬개대퇴관절 협착 여부 확인.\n• 슬개골과 대퇴골 과 사이의 관절강이 뚜렷하게 개방.'
             },
+
             {
                 id: 'ankle-ap',
                 category: '하지',
@@ -664,6 +762,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 경골/거골 관절강(Tibiotalar joint) 개방 확인.\n• 외과(Lateral malleolus)가 거골과 약간 겹쳐 보임.'
             },
+
             {
                 id: 'ankle-mortise',
                 category: '하지',
@@ -677,6 +776,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 발목 격자(Ankle mortise) 전체가 균일한 간격으로 개방될 것.\n• 원위 경비관절(Syndesmosis) 이개 여부 평가에 필수.'
             },
+
             {
                 id: 'ankle-lateral',
                 category: '하지',
@@ -690,6 +790,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 거골의 내/외측 원개(Dome)가 정확히 겹칠 것.\n• 종골의 골절(Böhler angle) 및 거골하관절 확인.'
             },
+
             {
                 id: 'foot-ap',
                 category: '하지',
@@ -703,6 +804,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 각도 입사로 중족설상관절(Tarsometatarsal joint)이 개방됨.\n• 모든 지골과 중족골의 정렬 확인.'
             },
+
             {
                 id: 'foot-oblique',
                 category: '하지',
@@ -716,6 +818,7 @@
                 respiration: '호흡 무관',
                 criteria: '• 제3~5중족골 기저부가 겹치지 않고 분리되어 관찰됨.\n• 입방골(Cuboid) 및 외측 족근골 평가에 유리.'
             },
+
             {
                 id: 'foot-lateral',
                 category: '하지',
@@ -728,91 +831,13 @@
                 collimation: '발가락 ~ 종골(Calcaneus) 및 발목 하부.',
                 respiration: '호흡 무관',
                 criteria: '• 중족골이 거의 겹쳐 보이며 종골 전체가 선명히 나타남.\n• 평발(Pes planus) 평가 시 체중부하 기립 촬영.'
-            },
-
-            // 척추 / 흉부 / 복부 (Trunk)
-            {
-                id: 'chest-pa',
-                category: '척추/흉부/복부',
-                part: 'Chest',
-                projection: 'PA',
-                kVp: 120, mA: 200, ms: 20, grid: 'Used', sid: 180, focal: 'Large',
-                patientPos: '선 자세(Erect)로 가슴을 검출기(Bucky)에 밀착.',
-                partPos: '턱을 살짝 들고 손등을 허리에 얹어 팔꿈치를 앞으로 밀어 견갑골을 폐야 밖으로 뺌.',
-                cr: 'T7 (견갑골 하각 수준)에 수직 입사.',
-                collimation: '폐첨(Apex)부터 횡격막각(Costophrenic angle)까지 여유 있게 포함.',
-                respiration: '최대 흡기 후 정지 (2nd full inspiration)',
-                criteria: '• 후방 늑골 10개 이상이 횡격막 위로 보일 것.\n• 양측 견갑골이 폐야에서 완전히 벗어날 것.\n• 흉쇄관절(SC joint) 좌우 대칭 (회전 없음).'
-            },
-            {
-                id: 'chest-lateral',
-                category: '척추/흉부/복부',
-                part: 'Chest',
-                projection: 'Lateral (Left)',
-                kVp: 125, mA: 200, ms: 40, grid: 'Used', sid: 180, focal: 'Large',
-                patientPos: '선 자세에서 좌측 가슴을 검출기에 밀착 (심장 확대 최소화).',
-                partPos: '양팔을 머리 위로 높이 올려 폐야와 겹치지 않도록 함.',
-                cr: 'T7 (중액와선과 견갑골 하각 교차점)에 수직 입사.',
-                collimation: '폐첨부터 후방 늑골횡격막각 포함.',
-                respiration: '최대 흡기 후 정지',
-                criteria: '• 후방 늑골이 거의 겹쳐 보여야 함 (회전 없음).\n• 흉골 후공간(Retrosternal space) 및 심장 후방 관찰.'
-            },
-            {
-                id: 'cspine-ap',
-                category: '척추/흉부/복부',
-                part: 'C-Spine',
-                projection: 'AP',
-                kVp: 72, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
-                patientPos: '선 자세 또는 바로 누운 자세(Supine).',
-                partPos: '턱을 약간 들어 하악각과 유양돌기 끝을 잇는 선이 검출기에 수직이 되도록 함.',
-                cr: 'C4 (갑상연골 부위)를 향해 두측(Cephalic) 15~20° 각도 입사.',
-                collimation: 'C3 ~ T2 포함.',
-                respiration: '호흡 정지 (삼킴 금지)',
-                criteria: '• C3~C7 추체 및 추간판강이 두측 각도로 인해 개방됨.\n• 극돌기(Spinous process)가 정중앙에 정렬.'
-            },
-            {
-                id: 'cspine-lateral',
-                category: '척추/흉부/복부',
-                part: 'C-Spine',
-                projection: 'Lateral',
-                kVp: 75, mA: 200, ms: 63, grid: 'Used', sid: 180, focal: 'Large',
-                patientPos: '선 자세(Erect)에서 어깨를 검출기 옆에 밀착.',
-                partPos: '어깨를 최대한 아래로 내리고(이완), 턱을 약간 앞으로 내밈.',
-                cr: 'C4 수준에 수평 입사.',
-                collimation: 'C1 ~ C7/T1 경계 포함.',
-                respiration: '호기 후 정지 (어깨 하강 유도)',
-                criteria: '• C7-T1 추간판강까지 반드시 포함되어야 함.\n• 양측 하악지 및 후관절이 정확히 겹칠 것.\n• 확대 최소화를 위해 SID 180cm 권장.'
-            },
-            {
-                id: 'lspine-ap',
-                category: '척추/흉부/복부',
-                part: 'L-Spine',
-                projection: 'AP',
-                kVp: 78, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
-                patientPos: '바로 누운 자세(Supine).',
-                partPos: '무릎을 세워(굴곡) 요추 전만을 감소시켜 검출기에 밀착시킴.',
-                cr: '장골능(Iliac crest, L4-L5 수준)에 수직 입사.',
-                collimation: 'T12 ~ S1 및 양측 천장관절(SI joint) 포함.',
-                respiration: '호기 후 정지 (Expiration)',
-                criteria: '• 추체와 요추 추간판강이 대칭으로 잘 보일 것.\n• 양측 요근(Psoas muscle) 경계 및 천장관절 확인.'
-            },
-            {
-                id: 'lspine-lateral',
-                category: '척추/흉부/복부',
-                part: 'L-Spine',
-                projection: 'Lateral',
-                kVp: 88, mA: 250, ms: 320, grid: 'Used', sid: 100, focal: 'Large',
-                patientPos: '측와위(Lateral Recumbent) 또는 기립 측면.',
-                partPos: '무릎을 구부려 균형을 잡고, 척추 축이 테이블과 평행하게 되도록 허리 아래 패드 사용.',
-                cr: '장골능 수준(L4-L5)에 수직 입사.',
-                collimation: 'T12 ~ S1(요천관절) 포함.',
-                respiration: '호기 후 정지 (Expiration)',
-                criteria: '• 추간공(Intervertebral foramina)과 추간판강이 개방되어 보일 것.\n• 추체 후연이 겹쳐 보여야 함 (회전 없음).'
             }
         ];
 
         const STORAGE_KEY = 'xray_master_protocols_v1';
-        const CATEGORIES = ['전체', '상지', '하지', '척추/흉부/복부'];
+        const ORDER_VERSION_KEY = 'xray_master_order_version';
+        const ORDER_VERSION = '2';
+        const CATEGORIES = ['전체', '척추/흉부/복부', '상지', '하지'];
 
         let protocols = [];
         let activeCategory = '전체';
@@ -842,12 +867,34 @@
             if (saved) {
                 try {
                     protocols = JSON.parse(saved);
+                    // 머리끝 → 발끝 순서 개편 이전에 저장된 데이터는 내용은 그대로 두고 나열 순서만 새 기본 순서로 맞춤
+                    if (localStorage.getItem(ORDER_VERSION_KEY) !== ORDER_VERSION) {
+                        protocols = applyDefaultOrder(protocols);
+                        localStorage.setItem(ORDER_VERSION_KEY, ORDER_VERSION);
+                        saveProtocolsToStorage();
+                    }
                 } catch (e) {
                     protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
                 }
             } else {
                 protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
+                localStorage.setItem(ORDER_VERSION_KEY, ORDER_VERSION);
             }
+        }
+
+        // 저장된 프로토콜의 내용(수정값·커스텀 항목)은 유지하고 나열 순서만 기본 순서(머리끝 → 발끝)에 맞춤
+        // 기본 목록에 없는 커스텀 프로토콜은 새로 추가할 때처럼 맨 앞에 둠
+        function applyDefaultOrder(list) {
+            if (!Array.isArray(list)) return JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
+            const orderMap = new Map(DEFAULT_PROTOCOLS.map((p, i) => [p.id, i]));
+            return list
+                .map((item, i) => ({ item, i }))
+                .sort((a, b) => {
+                    const ai = orderMap.has(a.item.id) ? orderMap.get(a.item.id) : -1;
+                    const bi = orderMap.has(b.item.id) ? orderMap.get(b.item.id) : -1;
+                    return ai !== bi ? ai - bi : a.i - b.i;
+                })
+                .map(x => x.item);
         }
 
         function saveProtocolsToStorage() {
