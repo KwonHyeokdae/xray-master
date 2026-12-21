@@ -1318,6 +1318,11 @@
         ];
 
         const STORAGE_KEY = 'xray_master_protocols_v10';
+        const STERNUM_SWAP_FLAG = 'xray_master_sternum_swap_v1';
+        // Sternum 카드는 RAO를 먼저, LAT를 그 아래에 배치 (기본 AP→OBL→LAT 앞줄 규칙의 예외)
+        const PART_MAIN_ORDER_OVERRIDE = {
+            sternum: ['sternum-rao', 'sternum-lateral']
+        };
         const CATEGORIES = ['전체', '두부', '척추/흉부/복부', '상지', '하지'];
 
         let protocols = [];
@@ -1350,6 +1355,30 @@
                 }
             } else {
                 protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
+            }
+            migrateSternumOrder();
+        }
+
+        // 1회 마이그레이션: 기존 localStorage(xray_master_protocols_v10)의 수정값은 그대로 두고
+        // Sternum 항목만 RAO → LAT 순서로 재정렬한다.
+        function migrateSternumOrder() {
+            try {
+                if (localStorage.getItem(STERNUM_SWAP_FLAG) === '1') return;
+                const isSternum = p => String((p && p.part) || '').trim().toLowerCase() === 'sternum';
+                const positions = [];
+                protocols.forEach((p, i) => { if (isSternum(p)) positions.push(i); });
+                if (positions.length > 1) {
+                    const rank = p => p.id === 'sternum-rao' ? 0 : (p.id === 'sternum-lateral' ? 1 : 2);
+                    const ordered = positions.map(i => protocols[i]).sort((a, b) => rank(a) - rank(b));
+                    const changed = ordered.some((p, k) => protocols[positions[k]] !== p);
+                    if (changed) {
+                        positions.forEach((pos, k) => { protocols[pos] = ordered[k]; });
+                        saveProtocolsToStorage();
+                    }
+                }
+                localStorage.setItem(STERNUM_SWAP_FLAG, '1');
+            } catch (e) {
+                // localStorage를 사용할 수 없는 환경에서는 조용히 넘어간다.
             }
         }
 
@@ -1463,7 +1492,21 @@
         }
 
         // 한 부위 안에서 AP → OBL → LAT 순서로 앞줄, 나머지(4번째 이상·Axial·Skyline·Towne's·Waters'·RAO 등)는 아랫줄
-        function splitPartProjections(items) {
+        // 단, PART_MAIN_ORDER_OVERRIDE에 지정된 부위(Sternum: RAO → LAT)는 지정 순서대로 앞줄에 표시
+        function splitPartProjections(items, partName) {
+            const override = PART_MAIN_ORDER_OVERRIDE[String(partName || '').trim().toLowerCase()];
+            if (override) {
+                const ordered = [];
+                override.forEach(id => {
+                    const match = items.find(p => p.id === id);
+                    if (match && !ordered.includes(match)) ordered.push(match);
+                });
+                const rest = items.filter(p => !ordered.includes(p));
+                return {
+                    main: ordered.map(p => ({ p, meta: parseProjectionLabel(p.projection) })),
+                    specials: rest.map(p => ({ p, meta: parseProjectionLabel(p.projection) }))
+                };
+            }
             const slots = { AP: null, OBL: null, LAT: null };
             const specials = [];
             items.forEach(p => {
@@ -1549,7 +1592,7 @@
             emptyState.classList.remove('flex');
 
             grid.innerHTML = groups.map(group => {
-                const { main, specials } = splitPartProjections(group.items);
+                const { main, specials } = splitPartProjections(group.items, group.part);
                 const anyModified = group.items.some(p => p.isModified);
 
                 const columnHeader = `
