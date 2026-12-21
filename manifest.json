@@ -1,7 +1,9 @@
 {
+  "id": "./",
   "name": "X-RAY MASTER - 방사선사 실무용 촬영 가이드",
   "short_name": "X-RAY MASTER",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#facc15",
   "theme_color": "#facc15",
