@@ -1,5 +1,5 @@
 /* X-RAY MASTER - minimal service worker for standalone PWA install */
-const CACHE_NAME = 'xray-master-sw-v2';
+const CACHE_NAME = 'xray-master-sw-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',

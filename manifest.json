@@ -2,11 +2,14 @@
   "id": "./",
   "name": "X-RAY MASTER - 방사선사 실무용 촬영 가이드",
   "short_name": "X-RAY MASTER",
+  "description": "방사선사 실무용 촬영 가이드 및 촬영 조건 관리",
+  "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#facc15",
-  "theme_color": "#facc15",
+  "display_override": ["standalone"],
+  "background_color": "#D9EFEF",
+  "theme_color": "#D9EFEF",
   "icons": [
     {
       "src": "icon-192.png",

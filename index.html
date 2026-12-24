@@ -43,7 +43,11 @@
                             inkSoft: '#5A666A',
                             warn: '#E68A3E',
                             warnDark: '#B9661F',
-                            warnSoft: '#FCEFE2'
+                            warnSoft: '#FCEFE2',
+                            sidBg: '#C0E3E3',
+                            sidBgDeep: '#B8DFDF',
+                            sidBorder: '#7FB8B8',
+                            sidInk: '#093642'
                         }
                     },
                     fontFamily: {
@@ -106,6 +110,32 @@
             top: var(--xr-header-h, 72px);
             z-index: 20;
         }
+        /* SID 180 강조: 소프트 청록(#D9EFEF) 계열에서 한 단계 더 진한 청록 */
+        #detailModal.sid180 #detailModalHeader {
+            background-color: #C0E3E3;
+            border-bottom-color: #7FB8B8;
+        }
+        #detailModal.sid180 #detailModalTitle {
+            color: #093642;
+            font-weight: 900;
+        }
+        #detailModal.sid180 .modal-param-panel {
+            background-color: rgba(192, 227, 227, 0.55);
+            border-color: #7FB8B8;
+        }
+        #detailModal.sid180 #editSid {
+            background-color: #B8DFDF;
+            border-color: #7FB8B8;
+            color: #093642;
+            font-weight: 900;
+        }
+        #detailModal.sid180 #editSidLabel {
+            color: #093642;
+            font-weight: 900;
+        }
+        #detailModal.sid180 .sid180-badge {
+            display: inline-flex;
+        }
     </style>
 
     <!-- PWA / 홈 화면 아이콘 (아이콘 이미지·매니페스트는 기존 그대로 유지) -->
@@ -121,10 +151,8 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <!-- 버전 1 감성의 강렬한 앱 아이콘 (노랑 70% / 빨강 30%) -->
-                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 via-yellow-400 to-red-600 flex items-center justify-center shadow-lg shadow-red-900/25 border-2 border-red-700">
-                            <i data-lucide="radiation" class="w-6 h-6 text-red-900"></i>
-                        </div>
+                        <!-- 헤더 아이콘: 앱 아이콘(icon-192.png)과 동일한 이미지 -->
+                        <img src="icon-192.png" alt="X-RAY MASTER 앱 아이콘" class="w-11 h-11 rounded-xl object-cover shadow-md border-2 border-xr-line shrink-0">
                         <div>
                             <div class="flex items-center gap-2">
                                 <h1 class="text-xl font-extrabold tracking-tight text-xr-deep">X-RAY <span class="text-xr-teal">MASTER</span></h1>
@@ -146,7 +174,7 @@
                             type="text"
                             id="searchInput"
                             oninput="handleSearch()"
-                            placeholder="촬영 부위, Projection 검색 (예: Pelvis, Hip, Sternum, Abdomen/KUB)..."
+                            placeholder="촬영 부위, Projection 검색 (예: Pelvis, Hip, Sternum, ABD(KUB))..."
                             class="w-full pl-9 pr-8 py-2 bg-xr-field border-2 border-xr-line rounded-xl text-sm text-xr-deep placeholder-xr-inkSoft/50 focus:outline-none focus:border-xr-teal focus:ring-2 focus:ring-xr-teal/20 transition font-medium"
                         >
                         <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xr-teal hover:text-xr-deep p-0.5">
@@ -156,9 +184,6 @@
                     <button onclick="openAddModal()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-white text-sm font-bold transition shadow-md shrink-0">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         새 프로토콜
-                    </button>
-                    <button onclick="confirmResetAll()" title="전체 기본값 초기화" class="p-2 rounded-xl bg-xr-warnSoft hover:bg-xr-warn border-2 border-xr-warn/40 hover:border-xr-warn text-xr-warnDark hover:text-white transition shrink-0">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
@@ -194,6 +219,20 @@
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
+
+            <!-- 부위 선택: 카테고리 → 부위 → 촬영법 -->
+            <div class="mb-3 rounded-xl border-2 border-xr-line bg-white/75 p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-xr-deep shrink-0">
+                        <i data-lucide="list" class="w-3.5 h-3.5 text-xr-teal"></i>
+                        부위 선택
+                    </span>
+                    <span id="calcSelectedLabel" class="text-[11px] font-bold text-xr-teal truncate text-right">부위를 선택하면 기준값이 자동 입력됩니다</span>
+                </div>
+                <div id="calcCategoryButtons" class="flex flex-wrap gap-1.5"></div>
+                <div id="calcPartButtons" class="flex flex-wrap gap-1.5"></div>
+                <div id="calcProjectionButtons" class="flex flex-wrap gap-1.5"></div>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                 <div class="md:col-span-5 grid grid-cols-2 sm:grid-cols-4 gap-2" id="bodyTypeButtons">
                     <button onclick="selectBodyType('pediatric')" data-type="pediatric" class="body-type-btn px-3 py-2 rounded-xl border text-xs font-bold transition border-xr-line bg-xr-field text-xr-ink hover:border-xr-teal">
@@ -226,22 +265,22 @@
                         </div>
                     </div>
                     <div class="flex items-center justify-between gap-2 rounded-lg bg-white/85 border border-xr-line px-3 py-2">
-                        <div class="flex items-center gap-1.5 text-xr-teal">
+                        <div class="flex items-center gap-1.5 text-xr-teal shrink-0">
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             <span class="text-[10px] font-extrabold whitespace-nowrap">보정 결과</span>
                         </div>
-                        <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-4 sm:gap-5">
                             <div class="text-right">
-                                <span class="block text-[10px] font-bold text-xr-inkSoft">kVp</span>
-                                <span id="calcResultKvp" class="text-base font-extrabold font-mono text-xr-deep">60</span>
+                                <span class="block text-[11px] font-bold text-xr-inkSoft">kVp</span>
+                                <span id="calcResultKvp" class="block text-2xl sm:text-3xl font-black font-mono text-xr-deep leading-none tabular-nums">60</span>
                             </div>
                             <div class="text-right">
-                                <span class="block text-[10px] font-bold text-xr-inkSoft">mA</span>
-                                <span id="calcResultMa" class="text-base font-extrabold font-mono text-xr-deep">100</span>
+                                <span class="block text-[11px] font-bold text-xr-inkSoft">mA</span>
+                                <span id="calcResultMa" class="block text-2xl sm:text-3xl font-black font-mono text-xr-deep leading-none tabular-nums">100</span>
                             </div>
                             <div class="text-right">
-                                <span class="block text-[10px] font-bold text-xr-inkSoft">ms</span>
-                                <span id="calcResultMs" class="text-base font-extrabold font-mono text-xr-deep">40</span>
+                                <span class="block text-[11px] font-bold text-xr-inkSoft">ms</span>
+                                <span id="calcResultMs" class="block text-2xl sm:text-3xl font-black font-mono text-xr-deep leading-none tabular-nums">40</span>
                             </div>
                         </div>
                     </div>
@@ -295,17 +334,25 @@
                     <li>• 운영체제: Windows 11 Pro</li>
                 </ul>
             </div>
+            <!-- 전체 초기화 (화면 맨 아래쪽으로 이동, 문구 명시) -->
+            <div class="pt-3 border-t border-xr-line flex justify-end">
+                <button onclick="confirmResetAll()" title="전체 기본값 초기화" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-xr-warnSoft hover:bg-xr-warn text-xr-warnDark hover:text-white border-2 border-xr-warn/40 hover:border-xr-warn text-xs font-extrabold transition shadow-sm">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>촬영조건 초기화</span>
+                </button>
+            </div>
         </div>
     </footer>
 
     <!-- 상세 가이드 & 조건 편집 모달 -->
     <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-xr-deep/70 backdrop-blur-sm">
         <div class="relative w-full max-w-4xl max-h-[92vh] bg-white border-2 border-xr-line rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-            <div class="flex items-start justify-between gap-2 p-4 sm:p-5 border-b-2 border-xr-line bg-xr-banner">
+            <div id="detailModalHeader" class="flex items-start justify-between gap-2 p-4 sm:p-5 border-b-2 border-xr-line bg-xr-banner">
                 <div class="min-w-0">
-                    <div class="flex items-center gap-2 mb-1">
+                    <div class="flex items-center gap-2 mb-1 flex-wrap">
                         <span id="modalCategoryBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-xr-teal text-white">두부</span>
                         <span id="modalCustomBadge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-md bg-xr-warn text-white">사용자 수정됨</span>
+                        <span id="modalSid180Badge" class="sid180-badge hidden items-center gap-0.5 px-2 py-0.5 text-[11px] font-black rounded-md bg-xr-sidBgDeep text-xr-sidInk border border-xr-sidBorder">SID 180</span>
                     </div>
                     <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-xr-deep">Skull - AP</h2>
                 </div>
@@ -314,14 +361,11 @@
                         <i data-lucide="save" class="w-4 h-4"></i>
                         <span>조건 저장</span>
                     </button>
-                    <button onclick="closeDetailModal()" class="p-2 rounded-xl text-xr-deep hover:text-white hover:bg-xr-tealDark transition">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
                 </div>
             </div>
 
             <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-white">
-                <div class="bg-xr-banner/75 rounded-2xl p-4 border-2 border-xr-line">
+                <div class="modal-param-panel bg-xr-banner/75 rounded-2xl p-4 border-2 border-xr-line">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
                             <i data-lucide="zap" class="w-4 h-4 text-xr-teal"></i>
@@ -347,7 +391,7 @@
                             <input type="number" id="editMs" oninput="recalcModalMas()" class="w-full px-2.5 py-2.5 bg-xr-field border-2 border-xr-line rounded-xl text-2xl sm:text-3xl font-black text-xr-ink text-center tracking-tight focus:outline-none focus:border-xr-teal">
                         </div>
                         <div class="space-y-1">
-                            <label class="text-[11px] text-xr-deep font-bold">SID (cm)</label>
+                            <label id="editSidLabel" class="text-[11px] text-xr-deep font-bold">SID (cm)</label>
                             <input type="number" id="editSid" class="w-full px-2.5 py-2.5 bg-xr-field border-2 border-xr-line rounded-xl text-2xl sm:text-3xl font-black text-xr-ink text-center tracking-tight focus:outline-none focus:border-xr-teal">
                         </div>
                         <div class="space-y-1">
@@ -429,6 +473,14 @@
                     </div>
                     <p id="guideCriteria" class="text-xs text-xr-ink font-medium leading-relaxed whitespace-pre-line"></p>
                 </div>
+            </div>
+
+            <!-- 상세 화면 닫기: 좌측 화살표(←), 우하단 고정 -->
+            <div class="flex items-center justify-end px-4 sm:px-5 py-3 border-t-2 border-xr-line bg-xr-banner">
+                <button onclick="closeDetailModal()" title="상세 화면 닫기" aria-label="상세 화면 닫기" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-xr-deep hover:bg-xr-tealDark text-white text-sm font-extrabold transition shadow-md">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    <span>닫기</span>
+                </button>
             </div>
         </div>
     </div>
@@ -884,17 +936,7 @@
                 criteria: '• 후방 늑골이 거의 겹쳐 보여야 함 (회전 없음).\n• 흉골 후공간(Retrosternal space) 및 심장 후방 관찰.'
             },
             {
-                id: 'abdomen-kub-ap', category: '복부 외', part: 'Abdomen/KUB', projection: 'AP (Supine)',
-                kVp: 75, mA: 200, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
-                patientPos: '바로 누운 자세(Supine).',
-                partPos: '정중시상면(MSP)을 검출기 중앙에 맞추고 양측 ASIS 높이가 같도록 정렬.',
-                cr: '장골능(Iliac crest) 수준 정중시상면에 수직 입사.',
-                collimation: '신장 상극(Kidney) ~ 치골결합(Symphysis pubis) 및 방광 하부, 필요 시 횡격막 하부까지 포함.',
-                respiration: '호기 후 정지 (Expiration)',
-                criteria: '• 신장(Kidney), 요관(Ureter), 방광(Bladder) 경로가 모두 포함될 것.\n• 요근(Psoas) 경계 및 복막전 지방선 관찰, 요로결석 평가.'
-            },
-            {
-                id: 'abdomen-kub-erect', category: '복부 외', part: 'Abdomen/KUB', projection: 'AP (Erect)',
+                id: 'abdomen-kub-erect', category: '복부 외', part: 'ABD(KUB)', projection: 'AP (Erect)',
                 kVp: 80, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '선 자세(Erect) — 기립이 어려우면 앉은 자세(Sitting).',
                 partPos: '등을 검출기에 밀착하고 정중시상면(MSP)을 검출기 중앙에 맞춤.',
@@ -902,6 +944,16 @@
                 collimation: '신장 상극 ~ 치골결합 및 방광 하부, 필요 시 횡격막 하부까지 포함.',
                 respiration: '호기 후 정지 (기립 자세 유지)',
                 criteria: '• 장관 내 유리 가스(Free air) 및 공기-액체 수위(Air-fluid level) 확인.\n• 신장·요관·방광 경로 및 요로결석, 장폐색 평가.'
+            },
+            {
+                id: 'abdomen-kub-ap', category: '복부 외', part: 'ABD(KUB)', projection: 'AP (Supine)',
+                kVp: 75, mA: 200, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
+                patientPos: '바로 누운 자세(Supine).',
+                partPos: '정중시상면(MSP)을 검출기 중앙에 맞추고 양측 ASIS 높이가 같도록 정렬.',
+                cr: '장골능(Iliac crest) 수준 정중시상면에 수직 입사.',
+                collimation: '신장 상극(Kidney) ~ 치골결합(Symphysis pubis) 및 방광 하부, 필요 시 횡격막 하부까지 포함.',
+                respiration: '호기 후 정지 (Expiration)',
+                criteria: '• 신장(Kidney), 요관(Ureter), 방광(Bladder) 경로가 모두 포함될 것.\n• 요근(Psoas) 경계 및 복막전 지방선 관찰, 요로결석 평가.'
             },
             {
                 id: 'shoulder-ap', category: '상지', part: 'Shoulder', projection: 'AP (Int / Ext)',
@@ -924,7 +976,7 @@
                 criteria: '• Grashey: 견갑관절강(Glenohumeral joint)이 겹침 없이 완전히 개방.\n• Y-View: 상완골두의 전/후방 탈구 확인.'
             },
             {
-                id: 'shoulder-lateral', category: '상지', part: 'Shoulder', projection: 'Lateral / Axial',
+                id: 'shoulder-lateral', category: '상지', part: 'Shoulder', projection: 'Axial / Lateral',
                 kVp: 68, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '바로 누운 자세(Supine) 또는 선 자세(Erect).',
                 partPos: 'Axial 기준: 팔을 약 90° 벌리고 검출기를 어깨 상부에 수직으로 지지.',
@@ -1264,26 +1316,6 @@
                 criteria: '• 거골의 내/외측 원개(Dome)가 정확히 겹칠 것.\n• 종골의 골절(Böhler angle) 및 거골하관절 확인.'
             },
             {
-                id: 'calcaneus-axial', category: '하지', part: 'Calcaneus', projection: 'Axial (Plantodorsal)',
-                kVp: 62, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '바로 누운 자세 또는 앉힘.',
-                partPos: '발바닥이 검출기에 수직이 되도록 붕대 등으로 발가락을 몸쪽으로 당겨 배측굴곡(Dorsiflexion).',
-                cr: '제3중족골 기저부 쪽으로 두측(Cephalic) 40° 각도 입사.',
-                collimation: '종골(Calcaneus) 전체 포함.',
-                respiration: '호흡 무관',
-                criteria: '• 종골 결절(Calcaneal tuberosity) 및 거골하관절(Subtalar joint) 골절 평가.'
-            },
-            {
-                id: 'calcaneus-lateral', category: '하지', part: 'Calcaneus', projection: 'Lateral',
-                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
-                patientPos: '검사측으로 옆으로 누운 자세.',
-                partPos: '발의 외측면을 검출기에 밀착하고 발목을 90°로 유지.',
-                cr: '내측 복사뼈 하방 2.5cm 지점에 수직 입사.',
-                collimation: '종골 전체 및 인접 발목 관절 포함.',
-                respiration: '호흡 무관',
-                criteria: '• Böhler 각도 측정 및 종골 압박골절, 발꿈치뼈 골극(Spur) 확인.'
-            },
-            {
                 id: 'foot-ap', category: '하지', part: 'Foot', projection: 'AP (Dorsoplantar)',
                 kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '앉거나 바로 누운 자세에서 무릎을 세움.',
@@ -1342,29 +1374,58 @@
                 collimation: '촬영 발가락 전체 포함.',
                 respiration: '호흡 무관 (움직임 금지)',
                 criteria: '• 촬영 발가락 지골의 전/후방 전위 확인.\n• 엄지발가락 골절 및 중족지절관절 정렬 평가.'
-            }
+            },
+            {
+                id: 'calcaneus-axial', category: '하지', part: 'Calcaneus', projection: 'Axial (Plantodorsal)',
+                kVp: 62, mA: 100, ms: 40, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '바로 누운 자세 또는 앉힘.',
+                partPos: '발바닥이 검출기에 수직이 되도록 붕대 등으로 발가락을 몸쪽으로 당겨 배측굴곡(Dorsiflexion).',
+                cr: '제3중족골 기저부 쪽으로 두측(Cephalic) 40° 각도 입사.',
+                collimation: '종골(Calcaneus) 전체 포함.',
+                respiration: '호흡 무관',
+                criteria: '• 종골 결절(Calcaneal tuberosity) 및 거골하관절(Subtalar joint) 골절 평가.'
+            },
+            {
+                id: 'calcaneus-lateral', category: '하지', part: 'Calcaneus', projection: 'Lateral',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '검사측으로 옆으로 누운 자세.',
+                partPos: '발의 외측면을 검출기에 밀착하고 발목을 90°로 유지.',
+                cr: '내측 복사뼈 하방 2.5cm 지점에 수직 입사.',
+                collimation: '종골 전체 및 인접 발목 관절 포함.',
+                respiration: '호흡 무관',
+                criteria: '• Böhler 각도 측정 및 종골 압박골절, 발꿈치뼈 골극(Spur) 확인.'
+            },
 
         ];
 
         const STORAGE_KEY = 'xray_master_protocols_v10';
         const STERNUM_SWAP_FLAG = 'xray_master_sternum_swap_v1';
         // Sternum 카드는 RAO를 먼저, LAT를 그 아래에 배치 (기본 AP→OBL→LAT 앞줄 규칙의 예외)
+        // Shoulder: AP → OBL → Axial/Lateral 순서 유지, ABD(KUB): AP (Erect) → AP (Supine) 순서 유지
         const PART_MAIN_ORDER_OVERRIDE = {
             sternum: ['sternum-rao', 'sternum-lateral'],
-            rib: ['rib-upper', 'rib-lower']
+            rib: ['rib-upper', 'rib-lower'],
+            shoulder: ['shoulder-ap', 'shoulder-oblique', 'shoulder-lateral'],
+            'abd(kub)': ['abdomen-kub-erect', 'abdomen-kub-ap']
         };
         const UPDATE_20261223_FLAG = 'xray_master_update_20261223_v1';
-        const CATEGORIES = ['전체', '두부', '복부 외', '상지', '하지'];
+        const UPDATE_20261225_FLAG = 'xray_master_update_20261225_v1';
+        const CATEGORIES = ['두부', '복부 외', '상지', '하지', '전체'];
 
         let protocols = [];
         let activeCategory = '전체';
         let currentModalId = null;
         let currentModalFocal = 'Small';
         let selectedBodyType = 'normal';
+        let calcCategory = '두부';
+        let calcPartIdx = -1;
+        let calcProjectionId = null;
+        let calcPartList = [];
 
         document.addEventListener('DOMContentLoaded', () => {
             loadProtocols();
             renderCategoryTabs();
+            renderCalcSelectors();
             renderGrid();
             lucide.createIcons();
 
@@ -1404,6 +1465,83 @@
             }
             migrateSternumOrder();
             migrateUpdate20261223();
+            migrateUpdate20261225();
+        }
+
+        // 2026-12-25 일괄 업데이트 마이그레이션 (기존 localStorage 데이터 보존·호환)
+        // 1) Shoulder: 'Lateral / Axial' → 'Axial / Lateral' (Lateral ↔ Axial 자리 교체)
+        // 2) Abdomen/KUB → ABD(KUB) 명칭 변경 + AP (Erect) → AP (Supine) 순서
+        // 3) Calcaneus를 Toe 바로 아래로 이동
+        function migrateUpdate20261225() {
+            try {
+                if (localStorage.getItem(UPDATE_20261225_FLAG) === '1') return;
+                let changed = false;
+                const partKey = p => String((p && p.part) || '').trim().toLowerCase();
+
+                // 1) Shoulder Lateral ↔ Axial 자리 교체
+                protocols.forEach(p => {
+                    if (p && partKey(p) === 'shoulder' && /lateral\s*\/\s*axial/i.test(String(p.projection || ''))) {
+                        p.projection = String(p.projection).replace(/lateral\s*\/\s*axial/i, 'Axial / Lateral');
+                        changed = true;
+                    }
+                });
+                // 저장 데이터에 Lateral·Axial이 별도 항목으로 남아 있는 경우, Axial이 먼저 오도록 정렬
+                const shoulderPos = [];
+                protocols.forEach((p, i) => { if (partKey(p) === 'shoulder') shoulderPos.push(i); });
+                if (shoulderPos.length === 2) {
+                    const rank = p => {
+                        const proj = String((p && p.projection) || '').toLowerCase();
+                        if (/^axial\b/.test(proj)) return 0;
+                        if (/^lateral\b/.test(proj)) return 1;
+                        return 2;
+                    };
+                    const ordered = shoulderPos.map(i => protocols[i]).sort((a, b) => rank(a) - rank(b));
+                    if (ordered.some((p, k) => protocols[shoulderPos[k]] !== p)) {
+                        shoulderPos.forEach((pos, k) => { protocols[pos] = ordered[k]; });
+                        changed = true;
+                    }
+                }
+
+                // 2) Abdomen/KUB → ABD(KUB) 명칭 변경 + Erect → Supine 순서
+                protocols.forEach(p => {
+                    if (p && partKey(p) === 'abdomen/kub') { p.part = 'ABD(KUB)'; changed = true; }
+                });
+                const kubPos = [];
+                protocols.forEach((p, i) => { if (partKey(p) === 'abd(kub)') kubPos.push(i); });
+                if (kubPos.length > 1) {
+                    const rank = p => {
+                        const proj = String((p && p.projection) || '').toLowerCase();
+                        if (p && p.id === 'abdomen-kub-erect' || /erect/.test(proj)) return 0;
+                        if (p && p.id === 'abdomen-kub-ap' || /supine/.test(proj)) return 1;
+                        return 2;
+                    };
+                    const ordered = kubPos.map(i => protocols[i]).sort((a, b) => rank(a) - rank(b));
+                    if (ordered.some((p, k) => protocols[kubPos[k]] !== p)) {
+                        kubPos.forEach((pos, k) => { protocols[pos] = ordered[k]; });
+                        changed = true;
+                    }
+                }
+
+                // 3) Calcaneus를 Toe 바로 아래로 이동
+                const calcItems = protocols.filter(p => partKey(p) === 'calcaneus');
+                if (calcItems.length > 0) {
+                    const withoutCalc = protocols.filter(p => partKey(p) !== 'calcaneus');
+                    let lastToe = -1;
+                    withoutCalc.forEach((p, i) => { if (partKey(p) === 'toe') lastToe = i; });
+                    if (lastToe !== -1) {
+                        const reordered = withoutCalc.slice();
+                        reordered.splice(lastToe + 1, 0, ...calcItems);
+                        const beforeIds = protocols.map(p => p.id).join(',');
+                        const afterIds = reordered.map(p => p.id).join(',');
+                        if (beforeIds !== afterIds) { protocols = reordered; changed = true; }
+                    }
+                }
+
+                if (changed) saveProtocolsToStorage();
+                localStorage.setItem(UPDATE_20261225_FLAG, '1');
+            } catch (e) {
+                // localStorage를 사용할 수 없는 환경에서는 조용히 넘어간다.
+            }
         }
 
         // 2026-12-23 일괄 업데이트 마이그레이션 (기존 localStorage 데이터 보존용)
@@ -1631,36 +1769,48 @@
         function renderProtocolRow(p, meta) {
             const isGridUsed = p.grid === 'Used';
             const gridLabel = isGridUsed ? 'Grid' : 'Non';
+            const isSid180 = Number(p.sid) === 180;
             const gridBadgeClass = isGridUsed
                 ? 'bg-xr-teal text-white border-xr-tealDark'
-                : 'bg-xr-banner text-xr-deep border-xr-line';
+                : (isSid180 ? 'bg-xr-sidBg text-xr-sidInk border-xr-sidBorder' : 'bg-xr-banner text-xr-deep border-xr-line');
             const modifiedDot = p.isModified
                 ? '<span class="inline-block w-2 h-2 rounded-full bg-xr-warn shrink-0" title="사용자 수정됨"></span>'
                 : '';
-            const numCell = value => `
-                <div class="bg-xr-field rounded-lg py-1.5 px-0 sm:px-0.5 border border-xr-line shadow-sm text-center">
-                    <span class="block text-lg sm:text-xl xl:text-2xl font-extrabold text-xr-ink tabular-nums leading-tight">${value}</span>
+            const rowHighlight = isSid180
+                ? 'bg-xr-sidBg/70 border-2 border-xr-sidBorder hover:bg-xr-sidBg active:bg-xr-sidBg'
+                : 'hover:bg-xr-banner/85 active:bg-xr-banner/80';
+            const numCell = (value, isSid) => `
+                <div class="${isSid180
+                    ? (isSid ? 'bg-xr-sidBgDeep border-2 border-xr-sidBorder' : 'bg-xr-sidBg border-2 border-xr-sidBorder')
+                    : 'bg-xr-field border border-xr-line'} rounded-lg py-1.5 px-0 sm:px-0.5 shadow-sm text-center">
+                    <span class="block text-lg sm:text-xl xl:text-2xl ${isSid180 ? 'font-black text-xr-sidInk' : 'font-extrabold text-xr-ink'} tabular-nums leading-tight">${value}</span>
                 </div>`;
+            const sid180Badge = isSid180
+                ? '<span class="inline-block mt-1 ml-1 px-1.5 py-px text-[9px] sm:text-[10px] font-black rounded border border-xr-sidBorder bg-xr-sidBgDeep text-xr-sidInk leading-tight">SID 180</span>'
+                : '';
 
             return `
                 <button
                     type="button"
                     onclick="openDetailModal('${p.id}')"
                     title="${escapeAttr(meta.full)} 조건 보기·수정"
-                    class="protocol-row group/row w-full text-left grid grid-cols-[minmax(74px,1.35fr)_repeat(4,minmax(0,1fr))] gap-1 sm:gap-1.5 items-center px-1 py-2 rounded-xl hover:bg-xr-banner/85 active:bg-xr-banner/80 transition cursor-pointer"
+                    class="protocol-row group/row w-full text-left grid grid-cols-[minmax(74px,1.35fr)_repeat(4,minmax(0,1fr))] gap-1 sm:gap-1.5 items-center px-1 py-2 rounded-xl ${rowHighlight} transition cursor-pointer"
                 >
                     <div class="min-w-0 pl-1">
                         <div class="flex items-center gap-1">
-                            <span class="text-base sm:text-lg md:text-xl font-extrabold text-xr-deep leading-tight">${meta.label}</span>
+                            <span class="text-base sm:text-lg md:text-xl ${isSid180 ? 'font-black text-xr-sidInk' : 'font-extrabold text-xr-deep'} leading-tight">${meta.label}</span>
                             ${modifiedDot}
                         </div>
-                        ${meta.detail ? `<div class="text-[11px] sm:text-xs font-bold text-xr-inkSoft leading-tight break-words">${meta.detail}</div>` : ''}
-                        <span class="inline-block mt-1 px-1.5 py-px text-[9px] sm:text-[10px] font-extrabold rounded border ${gridBadgeClass} leading-tight">${gridLabel}</span>
+                        ${meta.detail ? `<div class="text-[11px] sm:text-xs ${isSid180 ? 'font-extrabold text-xr-sidInk' : 'font-bold text-xr-inkSoft'} leading-tight break-words">${meta.detail}</div>` : ''}
+                        <div class="flex items-center flex-wrap">
+                            <span class="inline-block mt-1 px-1.5 py-px text-[9px] sm:text-[10px] font-extrabold rounded border ${gridBadgeClass} leading-tight">${gridLabel}</span>
+                            ${sid180Badge}
+                        </div>
                     </div>
                     ${numCell(p.kVp)}
                     ${numCell(p.mA)}
                     ${numCell(p.ms)}
-                    ${numCell(p.sid)}
+                    ${numCell(p.sid, true)}
                 </button>
             `;
         }
@@ -1726,10 +1876,6 @@
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <span class="text-[11px] sm:text-xs font-bold text-xr-deep/70 whitespace-nowrap">촬영법 ${group.items.length}개</span>
-                                <button type="button" onclick="deleteBodyPart('${escapeAttr(group.key)}')" title="촬영부위 삭제" aria-label="${escapeAttr(group.part)} 촬영부위 삭제" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-lg bg-xr-warnSoft hover:bg-xr-warn text-xr-warnDark hover:text-white border border-xr-warn/40 hover:border-xr-warn text-[10px] sm:text-[11px] font-extrabold transition">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                    <span>삭제</span>
-                                </button>
                             </div>
                         </div>
 
@@ -1738,6 +1884,14 @@
                         <div class="mt-1 space-y-0.5">
                             ${main.map(({ p, meta }) => renderProtocolRow(p, meta)).join('')}
                             ${specialsBlock}
+                        </div>
+
+                        <!-- 촬영부위 삭제 버튼: 카드 안쪽 오른쪽 아래 (마지막 촬영법 SID 열 바로 밑) -->
+                        <div class="mt-3 pt-2.5 border-t border-xr-line flex justify-end">
+                            <button type="button" onclick="deleteBodyPart('${escapeAttr(group.key)}')" title="촬영부위 삭제" aria-label="${escapeAttr(group.part)} 촬영부위 삭제" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-xr-warnSoft hover:bg-xr-warn text-xr-warnDark hover:text-white border border-xr-warn/40 hover:border-xr-warn text-[11px] sm:text-xs font-extrabold transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>삭제</span>
+                            </button>
                         </div>
                     </article>
                 `;
@@ -1761,6 +1915,7 @@
             document.getElementById('editMs').value = p.ms;
             document.getElementById('editGrid').value = p.grid;
             document.getElementById('editSid').value = p.sid;
+            applyModalSidHighlight(p.sid);
             setModalFocal(p.focal);
             recalcModalMas();
 
@@ -1782,8 +1937,17 @@
             const modal = document.getElementById('detailModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            modal.classList.remove('sid180');
             document.body.style.overflow = '';
             currentModalId = null;
+        }
+
+        // 상세 화면 SID 180 강조 (배너·SID 입력칸·배지)
+        function applyModalSidHighlight(sid) {
+            const is180 = Number(sid) === 180;
+            document.getElementById('detailModal').classList.toggle('sid180', is180);
+            const badge = document.getElementById('modalSid180Badge');
+            if (badge) badge.classList.toggle('hidden', !is180);
         }
 
         function setModalFocal(val) {
@@ -1820,6 +1984,7 @@
             protocols[idx].isModified = true;
 
             saveProtocolsToStorage();
+            applyModalSidHighlight(protocols[idx].sid);
             document.getElementById('modalCustomBadge').classList.remove('hidden');
             renderGrid();
             showToast('촬영 조건이 로컬에 저장되었습니다.');
@@ -1844,7 +2009,7 @@
             if (!currentModalId) return;
             const target = protocols.find(p => p.id === currentModalId);
             if (!target) return;
-            if (!confirm(`'${target.part} - ${target.projection}' 프로토콜을 삭제하시겠습니까?\n\n삭제한 프로토콜은 오른쪽 위 '전체 기본값 초기화' 버튼으로 언제든 되돌릴 수 있습니다.`)) return;
+            if (!confirm(`'${target.part} - ${target.projection}' 프로토콜을 삭제하시겠습니까?\n\n삭제한 프로토콜은 화면 맨 아래 '촬영조건 초기화' 버튼으로 언제든 되돌릴 수 있습니다.`)) return;
             protocols = protocols.filter(p => p.id !== currentModalId);
             saveProtocolsToStorage();
             closeDetailModal();
@@ -1857,7 +2022,7 @@
             const targets = protocols.filter(p => keyOf(p) === groupKey);
             if (targets.length === 0) return;
             const partName = targets[0].part;
-            if (!confirm(`'${partName}' 촬영부위(프로토콜 ${targets.length}개)를 삭제하시겠습니까?\n\n삭제한 부위는 오른쪽 위 '전체 기본값 초기화' 버튼으로 언제든 되돌릴 수 있습니다.`)) return;
+            if (!confirm(`'${partName}' 촬영부위(프로토콜 ${targets.length}개)를 삭제하시겠습니까?\n\n삭제한 부위는 화면 맨 아래 '촬영조건 초기화' 버튼으로 언제든 되돌릴 수 있습니다.`)) return;
             protocols = protocols.filter(p => keyOf(p) !== groupKey);
             saveProtocolsToStorage();
             renderGrid();
@@ -1868,6 +2033,9 @@
             if (confirm('수정·삭제한 모든 촬영 조건과 촬영부위, 추가한 커스텀 프로토콜을 기본값으로 초기화하시겠습니까?')) {
                 protocols = JSON.parse(JSON.stringify(DEFAULT_PROTOCOLS));
                 saveProtocolsToStorage();
+                calcPartIdx = -1;
+                calcProjectionId = null;
+                renderCalcSelectors();
                 renderGrid();
                 showToast('전체 데이터가 기본값으로 초기화되었습니다.');
             }
@@ -1922,6 +2090,107 @@
         function toggleQuickCalc() {
             const panel = document.getElementById('quickCalcPanel');
             panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                renderCalcSelectors();
+                lucide.createIcons();
+            }
+        }
+
+        // ---- 체형보정 계산기: 카테고리 → 부위 → 촬영법 선택 ----
+        function getCalcPartNames(category) {
+            const list = [];
+            const seen = new Set();
+            protocols.forEach(p => {
+                if (p.category !== category) return;
+                const name = String(p.part || '').trim();
+                const key = name.toLowerCase();
+                if (!name || seen.has(key)) return;
+                seen.add(key);
+                list.push(name);
+            });
+            return list;
+        }
+
+        function getCalcProtocols() {
+            if (calcPartIdx < 0 || calcPartIdx >= calcPartList.length) return [];
+            const partKey = calcPartList[calcPartIdx].toLowerCase();
+            return protocols.filter(p => p.category === calcCategory && String(p.part || '').trim().toLowerCase() === partKey);
+        }
+
+        function renderCalcSelectors() {
+            const catBox = document.getElementById('calcCategoryButtons');
+            if (!catBox) return;
+            const cats = CATEGORIES.filter(c => c !== '전체');
+            if (cats.indexOf(calcCategory) === -1) calcCategory = cats[0];
+            catBox.innerHTML = cats.map((cat, i) => {
+                const active = cat === calcCategory;
+                return `<button type="button" onclick="selectCalcCategory(${i})" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold border-2 transition ${active ? 'bg-xr-teal text-white border-xr-tealDark shadow-sm' : 'bg-xr-field text-xr-deep border-xr-line hover:border-xr-teal'}">${cat}</button>`;
+            }).join('');
+
+            calcPartList = getCalcPartNames(calcCategory);
+            if (calcPartIdx >= calcPartList.length) calcPartIdx = -1;
+            const partBox = document.getElementById('calcPartButtons');
+            partBox.innerHTML = calcPartList.map((part, i) => {
+                const active = i === calcPartIdx;
+                return `<button type="button" onclick="selectCalcPart(${i})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${active ? 'bg-xr-deep text-white border-xr-deep shadow-sm' : 'bg-white text-xr-ink border-xr-line hover:border-xr-teal'}">${part}</button>`;
+            }).join('');
+
+            const projBox = document.getElementById('calcProjectionButtons');
+            const items = getCalcProtocols();
+            if (calcPartIdx < 0 || items.length === 0) {
+                calcProjectionId = null;
+                projBox.innerHTML = '';
+            } else {
+                if (!items.some(p => p.id === calcProjectionId)) calcProjectionId = items[0].id;
+                projBox.innerHTML = items.map(p => {
+                    const meta = parseProjectionLabel(p.projection);
+                    const label = meta.detail ? `${meta.label} ${meta.detail}` : meta.label;
+                    const active = p.id === calcProjectionId;
+                    return `<button type="button" onclick="selectCalcProjection('${escapeAttr(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${active ? 'bg-xr-teal text-white border-xr-tealDark shadow-sm' : 'bg-white text-xr-deep border-xr-line hover:border-xr-teal'}">${label}</button>`;
+                }).join('');
+            }
+            updateCalcSelectedLabel();
+        }
+
+        function updateCalcSelectedLabel() {
+            const labelEl = document.getElementById('calcSelectedLabel');
+            if (!labelEl) return;
+            const p = protocols.find(item => item.id === calcProjectionId);
+            labelEl.textContent = p ? `${p.part} · ${p.projection}` : '부위를 선택하면 기준값이 자동 입력됩니다';
+        }
+
+        function selectCalcCategory(idx) {
+            const cats = CATEGORIES.filter(c => c !== '전체');
+            if (idx < 0 || idx >= cats.length) return;
+            calcCategory = cats[idx];
+            calcPartIdx = -1;
+            calcProjectionId = null;
+            renderCalcSelectors();
+        }
+
+        function selectCalcPart(idx) {
+            calcPartIdx = idx;
+            const items = getCalcProtocols();
+            calcProjectionId = items.length ? items[0].id : null;
+            renderCalcSelectors();
+            applyCalcBaseFromProtocol();
+        }
+
+        function selectCalcProjection(id) {
+            calcProjectionId = id;
+            renderCalcSelectors();
+            applyCalcBaseFromProtocol();
+        }
+
+        // 선택한 촬영법의 기준값(kVp / mA / ms)을 자동 입력하고 바로 보정값 계산
+        function applyCalcBaseFromProtocol() {
+            const p = protocols.find(item => item.id === calcProjectionId);
+            if (!p) return;
+            document.getElementById('calcBaseKvp').value = p.kVp;
+            document.getElementById('calcBaseMa').value = p.mA;
+            document.getElementById('calcBaseMs').value = p.ms;
+            updateCalcSelectedLabel();
+            updateQuickCalc();
         }
 
         function selectBodyType(type) {
