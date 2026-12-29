@@ -110,31 +110,12 @@
             top: var(--xr-header-h, 72px);
             z-index: 20;
         }
-        /* SID 180 강조: 소프트 청록(#D9EFEF) 계열에서 한 단계 더 진한 청록 */
-        #detailModal.sid180 #detailModalHeader {
-            background-color: #C0E3E3;
-            border-bottom-color: #7FB8B8;
-        }
-        #detailModal.sid180 #detailModalTitle {
-            color: #093642;
-            font-weight: 900;
-        }
-        #detailModal.sid180 .modal-param-panel {
-            background-color: rgba(192, 227, 227, 0.55);
-            border-color: #7FB8B8;
-        }
+        /* SID 180: SID 숫자 칸(입력칸) 하나만 진한 청록색으로 강조 */
         #detailModal.sid180 #editSid {
             background-color: #B8DFDF;
             border-color: #7FB8B8;
             color: #093642;
             font-weight: 900;
-        }
-        #detailModal.sid180 #editSidLabel {
-            color: #093642;
-            font-weight: 900;
-        }
-        #detailModal.sid180 .sid180-badge {
-            display: inline-flex;
         }
     </style>
 
@@ -352,7 +333,6 @@
                     <div class="flex items-center gap-2 mb-1 flex-wrap">
                         <span id="modalCategoryBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-xr-teal text-white">두부</span>
                         <span id="modalCustomBadge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-md bg-xr-warn text-white">사용자 수정됨</span>
-                        <span id="modalSid180Badge" class="sid180-badge hidden items-center gap-0.5 px-2 py-0.5 text-[11px] font-black rounded-md bg-xr-sidBgDeep text-xr-sidInk border border-xr-sidBorder">SID 180</span>
                     </div>
                     <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-xr-deep">Skull - AP</h2>
                 </div>
@@ -392,7 +372,7 @@
                         </div>
                         <div class="space-y-1">
                             <label id="editSidLabel" class="text-[11px] text-xr-deep font-bold">SID (cm)</label>
-                            <input type="number" id="editSid" class="w-full px-2.5 py-2.5 bg-xr-field border-2 border-xr-line rounded-xl text-2xl sm:text-3xl font-black text-xr-ink text-center tracking-tight focus:outline-none focus:border-xr-teal">
+                            <input type="number" id="editSid" oninput="applyModalSidHighlight(this.value)" class="w-full px-2.5 py-2.5 bg-xr-field border-2 border-xr-line rounded-xl text-2xl sm:text-3xl font-black text-xr-ink text-center tracking-tight focus:outline-none focus:border-xr-teal">
                         </div>
                         <div class="space-y-1">
                             <label class="text-[11px] text-xr-ink font-extrabold">mAs (자동계산)</label>
@@ -1772,40 +1752,33 @@
             const isSid180 = Number(p.sid) === 180;
             const gridBadgeClass = isGridUsed
                 ? 'bg-xr-teal text-white border-xr-tealDark'
-                : (isSid180 ? 'bg-xr-sidBg text-xr-sidInk border-xr-sidBorder' : 'bg-xr-banner text-xr-deep border-xr-line');
+                : 'bg-xr-banner text-xr-deep border-xr-line';
             const modifiedDot = p.isModified
                 ? '<span class="inline-block w-2 h-2 rounded-full bg-xr-warn shrink-0" title="사용자 수정됨"></span>'
                 : '';
-            const rowHighlight = isSid180
-                ? 'bg-xr-sidBg/70 border-2 border-xr-sidBorder hover:bg-xr-sidBg active:bg-xr-sidBg'
-                : 'hover:bg-xr-banner/85 active:bg-xr-banner/80';
-            const numCell = (value, isSid) => `
-                <div class="${isSid180
-                    ? (isSid ? 'bg-xr-sidBgDeep border-2 border-xr-sidBorder' : 'bg-xr-sidBg border-2 border-xr-sidBorder')
-                    : 'bg-xr-field border border-xr-line'} rounded-lg py-1.5 px-0 sm:px-0.5 shadow-sm text-center">
-                    <span class="block text-lg sm:text-xl xl:text-2xl ${isSid180 ? 'font-black text-xr-sidInk' : 'font-extrabold text-xr-ink'} tabular-nums leading-tight">${value}</span>
+            // SID 숫자 칸만 강조: SID가 180인 행의 SID 칸 하나에만 진한 청록 적용
+            const numCell = (value, isSid) => {
+                const highlightSid = isSid && isSid180;
+                return `
+                <div class="${highlightSid ? 'bg-xr-sidBgDeep border-2 border-xr-sidBorder' : 'bg-xr-field border border-xr-line'} rounded-lg py-1.5 px-0 sm:px-0.5 shadow-sm text-center">
+                    <span class="block text-lg sm:text-xl xl:text-2xl ${highlightSid ? 'font-black text-xr-sidInk' : 'font-extrabold text-xr-ink'} tabular-nums leading-tight">${value}</span>
                 </div>`;
-            const sid180Badge = isSid180
-                ? '<span class="inline-block mt-1 ml-1 px-1.5 py-px text-[9px] sm:text-[10px] font-black rounded border border-xr-sidBorder bg-xr-sidBgDeep text-xr-sidInk leading-tight">SID 180</span>'
-                : '';
+            };
 
             return `
                 <button
                     type="button"
                     onclick="openDetailModal('${p.id}')"
                     title="${escapeAttr(meta.full)} 조건 보기·수정"
-                    class="protocol-row group/row w-full text-left grid grid-cols-[minmax(74px,1.35fr)_repeat(4,minmax(0,1fr))] gap-1 sm:gap-1.5 items-center px-1 py-2 rounded-xl ${rowHighlight} transition cursor-pointer"
+                    class="protocol-row group/row w-full text-left grid grid-cols-[minmax(74px,1.35fr)_repeat(4,minmax(0,1fr))] gap-1 sm:gap-1.5 items-center px-1 py-2 rounded-xl hover:bg-xr-banner/85 active:bg-xr-banner/80 transition cursor-pointer"
                 >
                     <div class="min-w-0 pl-1">
                         <div class="flex items-center gap-1">
-                            <span class="text-base sm:text-lg md:text-xl ${isSid180 ? 'font-black text-xr-sidInk' : 'font-extrabold text-xr-deep'} leading-tight">${meta.label}</span>
+                            <span class="text-base sm:text-lg md:text-xl font-extrabold text-xr-deep leading-tight">${meta.label}</span>
                             ${modifiedDot}
                         </div>
-                        ${meta.detail ? `<div class="text-[11px] sm:text-xs ${isSid180 ? 'font-extrabold text-xr-sidInk' : 'font-bold text-xr-inkSoft'} leading-tight break-words">${meta.detail}</div>` : ''}
-                        <div class="flex items-center flex-wrap">
-                            <span class="inline-block mt-1 px-1.5 py-px text-[9px] sm:text-[10px] font-extrabold rounded border ${gridBadgeClass} leading-tight">${gridLabel}</span>
-                            ${sid180Badge}
-                        </div>
+                        ${meta.detail ? `<div class="text-[11px] sm:text-xs font-bold text-xr-inkSoft leading-tight break-words">${meta.detail}</div>` : ''}
+                        <span class="inline-block mt-1 px-1.5 py-px text-[9px] sm:text-[10px] font-extrabold rounded border ${gridBadgeClass} leading-tight">${gridLabel}</span>
                     </div>
                     ${numCell(p.kVp)}
                     ${numCell(p.mA)}
@@ -1942,12 +1915,10 @@
             currentModalId = null;
         }
 
-        // 상세 화면 SID 180 강조 (배너·SID 입력칸·배지)
+        // 상세 화면 SID 180 강조 (SID 입력칸 하나만)
         function applyModalSidHighlight(sid) {
             const is180 = Number(sid) === 180;
             document.getElementById('detailModal').classList.toggle('sid180', is180);
-            const badge = document.getElementById('modalSid180Badge');
-            if (badge) badge.classList.toggle('hidden', !is180);
         }
 
         function setModalFocal(val) {
