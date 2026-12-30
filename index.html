@@ -284,8 +284,8 @@
                 <i data-lucide="search-x" class="w-7 h-7"></i>
             </div>
             <h3 class="text-base font-bold text-xr-deep">검색 결과가 없습니다</h3>
-            <p class="text-xs text-xr-deep/80 mt-1 mb-4">다른 키워드로 검색하거나 카테고리를 '전체'로 변경해 보세요.</p>
-            <button onclick="clearSearch(); selectCategory('전체');" class="px-4 py-2 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-xs font-bold text-white transition">
+            <p class="text-xs text-xr-deep/80 mt-1 mb-4">다른 키워드로 검색하거나 카테고리를 '복부 외'로 변경해 보세요.</p>
+            <button onclick="clearSearch(); selectCategory('복부 외');" class="px-4 py-2 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-xs font-bold text-white transition">
                 필터 초기화
             </button>
         </div>
@@ -747,7 +747,7 @@
             },
             {
                 id: 'pelvis-ap', category: '복부 외', part: 'Pelvis', projection: 'AP',
-                kVp: 76, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 76, mA: 250, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '바로 누운 자세(Supine).',
                 partPos: '골반 회전이 없도록 정렬하고 양측 발가락을 내측으로 15~20° 내회전(대퇴경부 평행).',
                 cr: 'ASIS와 치골결합 상연 사이의 중간점(ASIS 하방 약 5cm)에 수직 입사.',
@@ -757,7 +757,7 @@
             },
             {
                 id: 'pelvis-oblique', category: '복부 외', part: 'Pelvis', projection: 'Oblique (Judet / Inlet·Outlet)',
-                kVp: 78, mA: 200, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 78, mA: 250, ms: 160, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '반측와위(Semi-supine).',
                 partPos: '검사측 또는 반대측 골반을 45° 들어올려 스펀지 지지 (Judet View).',
                 cr: '관심 측 고관절 또는 골반 중앙에 수직 입사.',
@@ -767,7 +767,7 @@
             },
             {
                 id: 'pelvis-lateral', category: '복부 외', part: 'Pelvis', projection: 'Lateral',
-                kVp: 85, mA: 250, ms: 320, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 85, mA: 320, ms: 250, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '측와위(Lateral Recumbent).',
                 partPos: '양측 대퇴골 및 장골능이 정확히 겹치도록 무릎을 살짝 구부려 수직 정렬.',
                 cr: 'ASIS 하방 및 대퇴골두(대전자 상단) 부위에 수직 입사.',
@@ -777,7 +777,7 @@
             },
             {
                 id: 'sacrum-ap', category: '복부 외', part: 'Sacrum', projection: 'AP (Axial)',
-                kVp: 78, mA: 200, ms: 125, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 78, mA: 250, ms: 100, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '바로 누운 자세(Supine).',
                 partPos: '정중시상면(MSP)을 검출기 중앙에 맞추고 양측 ASIS가 검출기와 평행하게 정렬.',
                 cr: '천골 중앙(치골결합 상방 약 5cm)을 향해 두측(Cephalic) 15° 각도 입사.',
@@ -787,7 +787,7 @@
             },
             {
                 id: 'sacrum-lateral', category: '복부 외', part: 'Sacrum', projection: 'Lateral',
-                kVp: 90, mA: 250, ms: 320, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 90, mA: 250, ms: 250, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '측와위(Lateral Recumbent).',
                 partPos: '양측 장골능과 대퇴골이 겹치도록 정렬하고 무릎을 구부려 균형 유지 (허리 아래 패드 사용).',
                 cr: '천골 중앙(장골능 하방 약 2.5~5cm, S2 수준)에 수직 입사.',
@@ -947,7 +947,7 @@
             },
             {
                 id: 'shoulder-oblique', category: '상지', part: 'Shoulder', projection: 'Oblique (Grashey / Y-View)',
-                kVp: 72, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 68, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '선 자세(Erect).',
                 partPos: '검사측 어깨가 검출기에 닿도록 몸을 35~45° 회전하여 견갑골체가 평행(Grashey) 또는 수직(Y-view)이 되도록 함.',
                 cr: '견갑관절강(또는 오훼돌기 외하방)에 수직 입사.',
@@ -997,7 +997,7 @@
             },
             {
                 id: 'elbow-ap', category: '상지', part: 'Elbow', projection: 'AP',
-                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 56, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '어깨와 팔꿈치가 같은 높이가 되도록 낮게 앉힘.',
                 partPos: '팔꿈치를 완전히 펴고 손바닥이 위를 향하도록(Supination) 외회전.',
                 cr: '주관절(Elbow joint) 중앙에 수직 입사.',
@@ -1007,7 +1007,7 @@
             },
             {
                 id: 'elbow-oblique', category: '상지', part: 'Elbow', projection: 'Oblique (Int / Ext)',
-                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 56, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: 'AP와 동일하게 앉힘.',
                 partPos: '내회전(Internal 45°): 구상돌기 관찰. 외회전(External 45°): 요골두와 경부가 분리됨.',
                 cr: '주관절 중앙에 수직 입사.',
@@ -1017,7 +1017,7 @@
             },
             {
                 id: 'elbow-lateral', category: '상지', part: 'Elbow', projection: 'Lateral',
-                kVp: 60, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '팔꿈치를 90° 굴곡하여 테이블 위에 위치.',
                 partPos: '엄지가 위로 향하게 세워 상완골 내/외측 상과가 검출기에 수직이 되도록 정렬.',
                 cr: '상완골 외측상과(Lateral epicondyle)에 수직 입사.',
@@ -1057,7 +1057,7 @@
             },
             {
                 id: 'wrist-pa', category: '상지', part: 'Wrist', projection: 'AP / PA',
-                kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 52, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '어깨-팔꿈치-손목이 같은 높이가 되도록 앉힘.',
                 partPos: '손바닥을 아래로 향하게 하고 손가락을 가볍게 구부려(아치형) 손목이 검출기에 최대한 밀착되도록 함.',
                 cr: '수근골 중앙(Midcarpal area)에 수직 입사.',
@@ -1067,7 +1067,7 @@
             },
             {
                 id: 'wrist-oblique', category: '상지', part: 'Wrist', projection: 'Oblique',
-                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 52, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: 'PA 자세와 동일하게 앉힘.',
                 partPos: 'PA 자세에서 손목을 외측(척측)으로 45° 회전하여 검출기에 밀착.',
                 cr: '수근골 중앙에 수직 입사.',
@@ -1077,7 +1077,7 @@
             },
             {
                 id: 'wrist-lateral', category: '상지', part: 'Wrist', projection: 'Lateral',
-                kVp: 58, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 52, mA: 100, ms: 32, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '팔꿈치를 90° 굴곡하여 테이블에 편안히 올려둠.',
                 partPos: '척측을 검출기에 대고, 엄지가 위를 향하게 세워 진정한 측면(True Lateral) 유지.',
                 cr: '수근골 중앙(요골 경상돌기 부근)에 수직 입사.',
@@ -1097,7 +1097,7 @@
             },
             {
                 id: 'hand-oblique', category: '상지', part: 'Hand', projection: 'Oblique',
-                kVp: 54, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '검사 테이블 옆에 앉힘.',
                 partPos: 'PA 자세에서 손등을 검출기 기준으로 외측(척측)으로 45° 회전. 모든 손가락이 겹치지 않게 벌려 스펀지 지지대 사용 가능.',
                 cr: '제3중수지절관절(3rd MCP joint)에 수직 입사.',
@@ -1107,7 +1107,7 @@
             },
             {
                 id: 'hand-lateral', category: '상지', part: 'Hand', projection: 'Lateral (Fan)',
-                kVp: 56, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '검사 테이블 옆에 앉힘.',
                 partPos: '손의 척측(Ulnar side)을 검출기에 대고 엄지가 위로 향하게 세움. 부채꼴(Fan Lateral) 형태로 손가락을 겹치지 않게 벌림.',
                 cr: '제2중수지절관절(2nd MCP joint)에 수직 입사.',
@@ -1127,7 +1127,7 @@
             },
             {
                 id: 'finger-oblique', category: '상지', part: 'Finger', projection: 'Oblique',
-                kVp: 52, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 50, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: 'PA 자세와 동일하게 앉힘.',
                 partPos: 'PA 자세에서 촬영 손을 외측(척측)으로 45° 회전하여 검출기에 밀착, 손가락은 겹치지 않게 유지.',
                 cr: '촬영 손가락의 PIP 관절에 수직 입사.',
@@ -1137,7 +1137,7 @@
             },
             {
                 id: 'finger-lateral', category: '상지', part: 'Finger', projection: 'Lateral',
-                kVp: 54, mA: 100, ms: 25, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                kVp: 50, mA: 100, ms: 20, grid: 'Non-Grid', sid: 100, focal: 'Small',
                 patientPos: '테이블 옆에 앉힘.',
                 partPos: '촬영 손가락을 측면으로 세우고 엄지를 위로 향하게 하여 지골이 검출기에 수직이 되게 정렬 (단독 촬영 또는 Fan Lateral).',
                 cr: '촬영 손가락의 PIP 관절에 수직 입사.',
@@ -1197,7 +1197,7 @@
             },
             {
                 id: 'knee-ap', category: '하지', part: 'Knee', projection: 'AP',
-                kVp: 66, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 65, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '바로 누운 자세(Supine) 또는 체중부하 기립(Standing).',
                 partPos: '다리를 펴고 발목을 약간 내회전(3~5°)하여 슬개골이 대퇴골과 중앙에 오게 함.',
                 cr: '슬개골 하연(Apex) 하방 1.25cm에 수직(또는 체형에 따라 3~5° 두측/미측 각도).',
@@ -1207,7 +1207,7 @@
             },
             {
                 id: 'knee-oblique', category: '하지', part: 'Knee', projection: 'Oblique (Int / Ext)',
-                kVp: 66, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 65, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '바로 누운 자세(Supine).',
                 partPos: '다리를 내측(Internal) 또는 외측(External)으로 45° 회전.',
                 cr: '슬개골 하연 하방 1.25cm에 수직 입사.',
@@ -1217,7 +1217,7 @@
             },
             {
                 id: 'knee-lateral', category: '하지', part: 'Knee', projection: 'Lateral',
-                kVp: 66, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
+                kVp: 65, mA: 200, ms: 40, grid: 'Used', sid: 100, focal: 'Large',
                 patientPos: '검사측으로 옆으로 누운 자세(Lateral Recumbent).',
                 partPos: '무릎을 약 20~30° 굴곡시키고 대퇴골 내/외측 과가 정확히 겹치도록 정렬.',
                 cr: '내측상과 하방 2.5cm에 두측(Cephalic) 5~7° 각도 입사.',
@@ -1393,7 +1393,7 @@
         const CATEGORIES = ['두부', '복부 외', '상지', '하지', '전체'];
 
         let protocols = [];
-        let activeCategory = '전체';
+        let activeCategory = '복부 외';
         let currentModalId = null;
         let currentModalFocal = 'Small';
         let selectedBodyType = 'normal';
