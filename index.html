@@ -2366,7 +2366,9 @@
 
         function initExitGuard() {
             try {
-                history.pushState({ xrayGuard: true }, '', location.href);
+                if (!(history.state && history.state.xrayGuard)) {
+                    history.pushState({ xrayGuard: true }, '', location.href);
+                }
                 window.addEventListener('popstate', handlePopState);
             } catch (e) {}
         }
