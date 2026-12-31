@@ -130,22 +130,28 @@
     <header class="sticky top-0 z-30 glass-header shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
+                <div class="flex items-center justify-between gap-2 md:flex-1 min-w-0">
+                    <div class="flex items-center gap-3 min-w-0">
                         <!-- 헤더 아이콘: 앱 아이콘(icon-192.png)과 동일한 이미지 -->
                         <img src="icon-192.png" alt="X-RAY MASTER 앱 아이콘" class="w-11 h-11 rounded-xl object-cover shadow-md border-2 border-xr-line shrink-0">
                         <div>
                             <div class="flex items-center gap-2">
-                                <h1 class="text-xl font-extrabold tracking-tight text-xr-deep">X-RAY <span class="text-xr-teal">MASTER</span></h1>
+                                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-xr-deep whitespace-nowrap">X-RAY <span class="text-xr-teal">MASTER</span></h1>
                                 <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-xr-teal text-white rounded-full shadow-sm">V10 PRO</span>
                             </div>
-                            <p class="text-xs font-medium text-xr-deep/80">방사선사 실무용 촬영 가이드 및 조건 관리</p>
+                            <p class="text-[11px] sm:text-xs font-medium text-xr-deep/80">방사선사 실무용 촬영 가이드 및 조건 관리</p>
                         </div>
                     </div>
-                    <button onclick="openAddModal()" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-white text-xs font-bold transition shadow-md">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        추가
-                    </button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openAddModal()" class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-white text-[11px] font-bold transition shadow-md">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            추가
+                        </button>
+                        <button id="exitAppBtn" onclick="openExitModal()" title="앱 종료" aria-label="앱 종료" class="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-xl bg-white/85 hover:bg-xr-deep text-xr-deep hover:text-white border-2 border-xr-line hover:border-xr-deep text-[11px] sm:text-xs font-extrabold transition shadow-sm whitespace-nowrap">
+                            <i data-lucide="power" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                            <span>종료</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-2.5 flex-1 md:max-w-xl justify-end">
@@ -316,7 +322,11 @@
                 </ul>
             </div>
             <!-- 전체 초기화 (화면 맨 아래쪽으로 이동, 문구 명시) -->
-            <div class="pt-3 border-t border-xr-line flex justify-end">
+            <div class="pt-3 border-t border-xr-line flex flex-wrap items-center justify-end gap-2">
+                <button onclick="copyCurrentConditions()" title="현재 촬영조건 전체를 JSON으로 복사" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-xr-banner text-xr-deep border-2 border-xr-teal/50 hover:border-xr-teal text-xs font-extrabold transition shadow-sm">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>현재 조건 복사</span>
+                </button>
                 <button onclick="confirmResetAll()" title="전체 기본값 초기화" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-xr-warnSoft hover:bg-xr-warn text-xr-warnDark hover:text-white border-2 border-xr-warn/40 hover:border-xr-warn text-xs font-extrabold transition shadow-sm">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     <span>촬영조건 초기화</span>
@@ -335,6 +345,7 @@
                         <span id="modalCustomBadge" class="hidden px-2 py-0.5 text-[11px] font-bold rounded-md bg-xr-warn text-white">사용자 수정됨</span>
                     </div>
                     <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-xr-deep">Skull - AP</h2>
+                    <p id="modalNote" class="hidden mt-1 text-[11px] sm:text-xs font-extrabold text-xr-teal"></p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button onclick="saveCurrentProtocolParams()" title="촬영 조건 저장 (로컬)" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-white text-sm font-extrabold transition shadow-md">
@@ -565,6 +576,26 @@
         </div>
     </div>
 
+    <!-- 앱 종료 확인 모달 -->
+    <div id="exitModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-6 bg-xr-deep/70 backdrop-blur-sm">
+        <div class="relative w-full max-w-sm bg-white border-2 border-xr-line rounded-2xl shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-2 p-4 border-b-2 border-xr-line bg-xr-banner">
+                <i data-lucide="power" class="w-5 h-5 text-xr-teal"></i>
+                <h2 class="text-base font-extrabold text-xr-deep">앱 종료</h2>
+            </div>
+            <div class="p-4 space-y-4">
+                <p id="exitModalMessage" class="text-sm font-medium text-xr-ink leading-relaxed">앱을 종료할까요?</p>
+                <div id="exitModalButtons" class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeExitModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-xr-banner text-sm font-bold text-xr-deep border-2 border-xr-line transition">취소</button>
+                    <button type="button" onclick="confirmExitApp()" class="px-5 py-2 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-sm font-extrabold text-white transition shadow-md">종료</button>
+                </div>
+                <div id="exitModalOkWrap" class="hidden justify-end">
+                    <button type="button" onclick="closeExitModal()" class="px-5 py-2 rounded-xl bg-xr-teal hover:bg-xr-tealDark text-sm font-extrabold text-white transition shadow-md">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 토스트 알림 컨테이너 -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-xr-deep border-2 border-xr-banner text-sm font-bold text-white shadow-2xl transition-all">
         <i data-lucide="check-circle" class="w-4 h-4 text-xr-banner"></i>
@@ -654,6 +685,27 @@
                 collimation: '비골 및 앞니 상부 포함하여 좁게 조사.',
                 respiration: '호흡 정지',
                 criteria: '• 전비극(Anterior nasal spine)과 비골 연부조직 윤곽이 선명히 관찰될 것.\n• 좌/우 양측(R/L) 모두 촬영하여 비교 평가.'
+            },
+            {
+                id: 'zygoma-smv', category: '두부', part: 'Zygomatic Arch', projection: 'SMV (Submentovertical Projection, 양측)',
+                note: 'SMV : Submentovertical Projection',
+                kVp: 66, mA: 200, ms: 50, grid: 'Used', sid: 100, focal: 'Small',
+                patientPos: '선 자세(Erect) 또는 앙와위(Supine). 경추(C-Spine) 손상이 배제된 경우에만 목을 신전한다.',
+                partPos: '턱을 들어 목을 신전해 IOML(안와하연외이공선)이 검출기와 평행하도록 정수리를 검출기에 밀착. 정중시상면(MSP)은 검출기에 수직 정렬(회전·기울임 금지).',
+                cr: 'IOML 및 검출기에 수직, 양쪽 관골궁 사이 중앙(하악결합 약 4cm 아래)으로 입사.',
+                collimation: '양측 관골궁 외측 경계까지 좁게 조사.',
+                respiration: '호흡 정지 (움직임 금지)',
+                criteria: '• 양측 관골궁(Zygomatic arch)이 하악지(Mandibular ramus) 외측으로 대칭 투영될 것.\n• 회전 없이 두개저·하악과두가 좌우 대칭일 것.\n• 얇은 피질골 함몰·골절선이 과다노출 없이 선명히 보일 것.'
+            },
+            {
+                id: 'zygoma-tangential', category: '두부', part: 'Zygomatic Arch', projection: 'Tangential (Oblique Inferosuperior, 편측)',
+                kVp: 66, mA: 100, ms: 64, grid: 'Non-Grid', sid: 100, focal: 'Small',
+                patientPos: '선 자세(Erect) 또는 앙와위(Supine). 경추(C-Spine) 손상이 배제된 경우에만 시행한다.',
+                partPos: 'SMV 기본 자세(IOML-검출기 평행)에서 환측으로 머리 약 15° 회전, 턱도 약간 기울여 해당 관골궁을 두개골·하악골에서 분리. 좌우(R/L) 마커 필수.',
+                cr: 'IOML에 수직, 관심 측 관골궁 접선 방향으로 중앙 입사.',
+                collimation: '해당 측 관골궁에 최대한 좁게 조사.',
+                respiration: '호흡 정지 (움직임 금지)',
+                criteria: '• 관심 측 관골궁 전체가 겹침 없이 단독 투영될 것.\n• 피질골 연속성과 함몰 골절 유무가 선명할 것.'
             },
             {
                 id: 'cspine-ap', category: '복부 외', part: 'C-Spine', projection: 'AP',
@@ -1390,6 +1442,7 @@
         };
         const UPDATE_20261223_FLAG = 'xray_master_update_20261223_v1';
         const UPDATE_20261225_FLAG = 'xray_master_update_20261225_v1';
+        const UPDATE_20261231_FLAG = 'xray_master_update_20261231_v1';
         const CATEGORIES = ['두부', '복부 외', '상지', '하지', '전체'];
 
         let protocols = [];
@@ -1408,11 +1461,13 @@
             renderCalcSelectors();
             renderGrid();
             lucide.createIcons();
+            initExitGuard();
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
-                    closeDetailModal();
-                    closeAddModal();
+                    if (isDetailModalOpen()) closeDetailModal();
+                    else if (isAddModalOpen()) closeAddModal();
+                    else if (isExitModalOpen()) closeExitModal();
                 }
             });
 
@@ -1446,6 +1501,36 @@
             migrateSternumOrder();
             migrateUpdate20261223();
             migrateUpdate20261225();
+            migrateUpdate20261231();
+        }
+
+        // 2026-12-31 일괄 업데이트 마이그레이션
+        // 두부 Zygomatic Arch 신규 프로토콜 2종(zygoma-smv, zygoma-tangential)만 기존 localStorage 데이터에 병합 추가.
+        // 기존 사용자 수정값·직접 추가 항목(Mandible 등)은 그대로 보존한다.
+        function migrateUpdate20261231() {
+            try {
+                if (localStorage.getItem(UPDATE_20261231_FLAG) === '1') return;
+                const newItems = DEFAULT_PROTOCOLS.filter(p => p.id === 'zygoma-smv' || p.id === 'zygoma-tangential');
+                const missing = newItems.filter(d => !protocols.some(p => p && p.id === d.id));
+                if (missing.length > 0) {
+                    const partKey = p => String((p && p.part) || '').trim().toLowerCase();
+                    let insertAt = -1;
+                    protocols.forEach((p, i) => { if (partKey(p) === 'nasal bone') insertAt = i; });
+                    if (insertAt === -1) {
+                        protocols.forEach((p, i) => { if (p && p.category === '두부') insertAt = i; });
+                    }
+                    const copies = JSON.parse(JSON.stringify(missing));
+                    if (insertAt === -1) {
+                        protocols.push(...copies);
+                    } else {
+                        protocols.splice(insertAt + 1, 0, ...copies);
+                    }
+                    saveProtocolsToStorage();
+                }
+                localStorage.setItem(UPDATE_20261231_FLAG, '1');
+            } catch (e) {
+                // localStorage를 사용할 수 없는 환경에서는 조용히 넘어간다.
+            }
         }
 
         // 2026-12-25 일괄 업데이트 마이그레이션 (기존 localStorage 데이터 보존·호환)
@@ -1712,6 +1797,25 @@
             return groups;
         }
 
+        // 두부 카테고리에서 사용자가 직접 추가한 Mandible(맨디블/하악) 항목은 항상 맨 아래로 정렬
+        function isMandiblePart(part) {
+            const key = String(part || '').trim().toLowerCase();
+            return key === 'mandible' || key === '맨디블' || key === '하악' ||
+                key.indexOf('mandible') !== -1 || key.indexOf('맨디블') !== -1 || key.indexOf('하악') !== -1;
+        }
+
+        function sortHeadMandibleLast(groups) {
+            const headPositions = [];
+            groups.forEach((g, i) => { if (g.category === '두부') headPositions.push(i); });
+            if (headPositions.length < 2) return groups;
+            const headGroups = headPositions.map(i => groups[i]);
+            const ordered = headGroups.filter(g => !isMandiblePart(g.part))
+                .concat(headGroups.filter(g => isMandiblePart(g.part)));
+            const result = groups.slice();
+            headPositions.forEach((pos, k) => { result[pos] = ordered[k]; });
+            return result;
+        }
+
         // 한 부위 안에서 AP → OBL → LAT 순서로 앞줄, 나머지(4번째 이상·Axial·Skyline·Towne's·Waters'·RAO 등)는 아랫줄
         // 단, PART_MAIN_ORDER_OVERRIDE에 지정된 부위(Sternum: RAO → LAT)는 지정 순서대로 앞줄에 표시
         function splitPartProjections(items, partName) {
@@ -1803,7 +1907,7 @@
                 return matchCat && matchQuery;
             });
 
-            const groups = groupProtocols(filtered);
+            const groups = sortHeadMandibleLast(groupProtocols(filtered));
 
             document.getElementById('protocolCount').textContent = `총 ${filtered.length}개 프로토콜 (${groups.length}개 부위)`;
 
@@ -1877,6 +1981,7 @@
             const p = protocols.find(item => item.id === id);
             if (!p) return;
 
+            const wasOpen = isDetailModalOpen();
             currentModalId = id;
             document.getElementById('modalCategoryBadge').textContent = p.category;
             document.getElementById('modalCustomBadge').classList.toggle('hidden', !p.isModified && !p.isCustom);
@@ -1899,19 +2004,31 @@
             document.getElementById('guideRespiration').textContent = p.respiration || '-';
             document.getElementById('guideCriteria').textContent = p.criteria || '-';
 
+            const noteEl = document.getElementById('modalNote');
+            if (noteEl) {
+                noteEl.textContent = p.note || '';
+                noteEl.classList.toggle('hidden', !p.note);
+            }
+
             const modal = document.getElementById('detailModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            if (!wasOpen) pushModalHistory('detail');
             lucide.createIcons();
         }
 
         function closeDetailModal() {
+            closeDetailModalInternal();
+            popModalHistoryIfNeeded('detail');
+        }
+
+        function closeDetailModalInternal() {
             const modal = document.getElementById('detailModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             modal.classList.remove('sid180');
-            document.body.style.overflow = '';
+            if (!isAddModalOpen() && !isExitModalOpen()) document.body.style.overflow = '';
             currentModalId = null;
         }
 
@@ -2015,16 +2132,23 @@
         function openAddModal() {
             document.getElementById('addProtocolForm').reset();
             const modal = document.getElementById('addModal');
+            const wasOpen = isAddModalOpen();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            if (!wasOpen) pushModalHistory('add');
         }
 
         function closeAddModal() {
+            closeAddModalInternal();
+            popModalHistoryIfNeeded('add');
+        }
+
+        function closeAddModalInternal() {
             const modal = document.getElementById('addModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            document.body.style.overflow = '';
+            if (!isDetailModalOpen() && !isExitModalOpen()) document.body.style.overflow = '';
         }
 
         function submitNewProtocol(e) {
@@ -2079,7 +2203,7 @@
                 seen.add(key);
                 list.push(name);
             });
-            return list;
+            return list.filter(n => !isMandiblePart(n)).concat(list.filter(n => isMandiblePart(n)));
         }
 
         function getCalcProtocols() {
@@ -2219,6 +2343,146 @@
             document.getElementById('calcResultMs').textContent = resMs;
             document.getElementById('calcNote').innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5 text-xr-warn shrink-0"></i> ${note} 보정 후 mAs: ${calculateMas(resMa, resMs)}.`;
             lucide.createIcons();
+        }
+
+        // ---- 상단 종료 버튼 · 뒤로가기 가드 ----
+        let lastBackWarningAt = 0;
+        let allowExitBack = false;
+
+        function isDetailModalOpen() {
+            const modal = document.getElementById('detailModal');
+            return !!modal && !modal.classList.contains('hidden');
+        }
+
+        function isAddModalOpen() {
+            const modal = document.getElementById('addModal');
+            return !!modal && !modal.classList.contains('hidden');
+        }
+
+        function isExitModalOpen() {
+            const modal = document.getElementById('exitModal');
+            return !!modal && !modal.classList.contains('hidden');
+        }
+
+        function initExitGuard() {
+            try {
+                history.pushState({ xrayGuard: true }, '', location.href);
+                window.addEventListener('popstate', handlePopState);
+            } catch (e) {}
+        }
+
+        function pushModalHistory(type) {
+            try { history.pushState({ xrayModal: type }, '', location.href); } catch (e) {}
+        }
+
+        function popModalHistoryIfNeeded(type) {
+            if (history.state && history.state.xrayModal === type) {
+                try { history.back(); } catch (e) {}
+            }
+        }
+
+        function handlePopState() {
+            // 상세 보기·모달이 열려 있으면 먼저 닫는다
+            if (isDetailModalOpen()) { closeDetailModalInternal(); return; }
+            if (isAddModalOpen()) { closeAddModalInternal(); return; }
+            if (isExitModalOpen()) { closeExitModalInternal(); return; }
+            if (allowExitBack) { allowExitBack = false; return; }
+            // 가드 항목으로 복귀한 경우는 조용히 넘어간다
+            if (history.state && history.state.xrayGuard) return;
+
+            const now = Date.now();
+            if (now - lastBackWarningAt < 2500) {
+                // 2.5초 안에 한 번 더 누른 경우: 앱 종료 시도 (PWA에서 안 닫히면 히스토리 한 칸 더 이동)
+                lastBackWarningAt = 0;
+                try { window.close(); } catch (e) {}
+                setTimeout(() => {
+                    allowExitBack = true;
+                    try { history.back(); } catch (e) { allowExitBack = false; }
+                }, 150);
+                return;
+            }
+            lastBackWarningAt = now;
+            showToast('한 번 더 누르거나 상단 종료 버튼을 누르세요');
+            try { history.pushState({ xrayGuard: true }, '', location.href); } catch (e) {}
+        }
+
+        function openExitModal() {
+            const modal = document.getElementById('exitModal');
+            if (!modal) return;
+            document.getElementById('exitModalMessage').textContent = '앱을 종료할까요?';
+            document.getElementById('exitModalButtons').classList.remove('hidden');
+            document.getElementById('exitModalOkWrap').classList.add('hidden');
+            document.getElementById('exitModalOkWrap').classList.remove('flex');
+            if (!isExitModalOpen()) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                pushModalHistory('exit');
+                lucide.createIcons();
+            }
+        }
+
+        function closeExitModal() {
+            closeExitModalInternal();
+            popModalHistoryIfNeeded('exit');
+        }
+
+        function closeExitModalInternal() {
+            const modal = document.getElementById('exitModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (!isDetailModalOpen() && !isAddModalOpen()) document.body.style.overflow = '';
+        }
+
+        function confirmExitApp() {
+            try { window.close(); } catch (e) {}
+            // PWA 보안 제한으로 창이 닫히지 않으면 안내 문구를 표시한다
+            setTimeout(() => {
+                if (isExitModalOpen()) {
+                    document.getElementById('exitModalMessage').textContent = '홈 버튼이나 앱 전환 버튼으로 닫아 주세요';
+                    document.getElementById('exitModalButtons').classList.add('hidden');
+                    document.getElementById('exitModalOkWrap').classList.remove('hidden');
+                    document.getElementById('exitModalOkWrap').classList.add('flex');
+                }
+            }, 350);
+        }
+
+        // ---- 현재 조건 복사 (localStorage 사용자 수정값 + 직접 추가 항목 포함) ----
+        function copyCurrentConditions() {
+            const json = JSON.stringify(protocols);
+            const done = (ok) => {
+                if (ok) showToast('현재 촬영조건을 복사했어요. 채팅에 붙여 넣어 주세요.');
+                else showToast('복사에 실패했어요. 다시 시도해 주세요.');
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(json)
+                    .then(() => done(true))
+                    .catch(() => done(legacyCopyText(json)));
+            } else {
+                done(legacyCopyText(json));
+            }
+        }
+
+        function legacyCopyText(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
         }
 
         let toastTimer;
